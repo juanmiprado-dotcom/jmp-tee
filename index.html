@@ -640,32 +640,9 @@ html.noanim #view-shop .a-done{min-height:760px}
 #view-avatar .b-sno{font-size:var(--fs-l);font-weight:300;font-variant-numeric:tabular-nums}
 #view-avatar .b-sof{color:var(--faint);font-size:var(--fs-s)}
 #view-avatar .b-slab{font-size:12px;color:var(--muted);margin:0 0 28px;min-height:18px}
-#view-avatar .b-tee{display:none}
-#view-avatar.b-teeon .b-tee{display:block}
-#view-avatar .b-fits{display:flex;gap:22px;margin:0 0 6px}
-#view-avatar .b-fit{background:none;border:0;padding:4px 0;cursor:pointer;font-size:var(--fs-xs);letter-spacing:var(--track);text-transform:uppercase;color:var(--faint);position:relative;transition:color var(--t-fast)}
-#view-avatar .b-fit::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform var(--t-fast) var(--ease)}
-#view-avatar .b-fit:hover{color:var(--ink-2)}
-#view-avatar .b-fit.b-sel{color:var(--ink)}
-#view-avatar .b-fit.b-sel::after{transform:scaleX(1)}
-#view-avatar .b-fitd{font-size:12px;color:var(--muted);margin:0 0 20px;min-height:18px}
-#view-avatar .b-sws{display:flex;gap:14px;align-items:center;margin:0 0 6px}
-#view-avatar .b-sw{width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;position:relative;background:var(--c)}
-#view-avatar .b-sw[data-c=white]{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
-#view-avatar .b-sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--ink);opacity:0;transform:scale(.85);transition:opacity var(--t-fast),transform var(--t-fast) var(--ease)}
-#view-avatar .b-sw.b-sel::after{opacity:1;transform:none}
-#view-avatar .b-swn{font-size:12px;color:var(--muted);margin:0 0 20px}
-#view-avatar .b-name{display:block;margin:0 0 26px}
-#view-avatar .b-name .u{color:var(--ink-2)}
-#view-avatar .b-name input{display:block;width:100%;border:0;border-bottom:1px solid rgba(17,17,17,.2);background:transparent;padding:8px 0 7px;font-size:var(--fs-m);outline:none;border-radius:0;transition:border-color var(--t-fast)}
-#view-avatar .b-name input:focus{border-bottom-color:var(--ink)}
-#view-avatar .b-name input::placeholder{color:var(--faint)}
 #view-avatar .b-acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 #view-avatar .b-link{background:none;border:0;padding:4px 0;cursor:pointer;font-size:var(--fs-xs);letter-spacing:var(--track);text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;transition:color var(--t-fast),border-color var(--t-fast)}
 #view-avatar .b-link:hover{color:var(--ink);border-bottom-color:var(--ink)}
-#view-avatar .b-only-tee{display:none}
-#view-avatar.b-teeon .b-only-tee{display:inline-flex}
-#view-avatar.b-teeon .b-no-tee{display:none}
 #view-avatar .b-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:var(--gut);text-align:center;color:var(--muted)}
 #view-avatar.b-nogl .b-fallback{display:flex}
 @media (max-width:900px){
@@ -1139,13 +1116,8 @@ footer#foot .nav-tag{color:rgba(246,237,222,.55);border-color:rgba(246,237,222,.
 #nav #bag-count{margin:0;padding:0}
 @media (max-width:760px){.h-tiles .h-tile:first-child{max-width:340px;justify-self:center;width:100%}}
 
-/* Your Fit: FIT and INITIALS rows always visible (the reference order), show/hide t-shirt is a small secondary link */
-#view-avatar .b-tee{display:block!important}
-#view-avatar #b-show,#view-avatar #b-hide{background:none!important;border:0!important;color:var(--muted)!important;font-size:12px!important;padding:0!important;min-width:0!important;height:auto!important;text-decoration:underline;text-underline-offset:3px;order:3}
-#view-avatar.b-teeon #b-show{display:none!important}
-#view-avatar:not(.b-teeon) #b-hide{display:none!important}
+/* Your Fit (t116): avatar only, no garment controls */
 #view-avatar .b-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
-#view-avatar .b-only-tee#b-bag{display:inline-flex!important}
 
 /* Your Fit: the lower legs fade into the paper, like the reference */
 @media (min-width:901px){#view-avatar #b-cv{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 74%,transparent 95%)!important;mask-image:linear-gradient(to bottom,#000 0,#000 74%,transparent 95%)!important}}
@@ -1261,10 +1233,12 @@ footer#foot .f-tagline{color:#EFE4D1!important}
 @media (max-width:760px){#view-avatar .b-hint{bottom:auto!important;top:14px!important;font-size:12px!important;gap:12px!important}#view-avatar .b-hint span{flex-direction:row!important}}
 
 /* r4: tee switch hidden while the 3D tee is off; footer straight after content on short pages */
-#view-avatar.b-teeoff #b-show,#view-avatar.b-teeoff #b-hide{display:none!important}
 .view{min-height:0!important}
 html{background:#141210!important}
 body{background:#1B1917}
+
+#view-avatar #b-bag{display:inline-flex}
+#view-avatar .b-body{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid rgba(239,228,209,.12)}
 </style><!--/BRAND-->
 </head>
 <body>
@@ -1308,7 +1282,7 @@ body{background:#1B1917}
   <div class="b-stage" id="b-stage">
     <canvas id="b-cv" aria-label="Your body in 3D. Drag to turn."></canvas>
     <div class="b-hs" id="b-hs">
-      <button class="b-h b-l" data-m="back" aria-label="Back width, drag to adjust"><span class="b-tip">Back</span></button>
+      <button class="b-h b-l" data-m="back" aria-label="Shoulder width, drag to adjust"><span class="b-tip">Shoulders</span></button>
       <button class="b-h b-r" data-m="biceps" aria-label="Biceps, drag to adjust"><span class="b-tip">Biceps</span></button>
       <button class="b-h b-l" data-m="waist" aria-label="Waist, drag to adjust"><span class="b-tip">Waist</span></button>
     </div>
@@ -1320,29 +1294,17 @@ body{background:#1B1917}
     <p class="u b-kick" hidden>Your fit</p>
     <h1 class="b-title">Your Fit</h1>
     <div class="b-meas">
+      <label class="b-row" data-m="back"><span class="b-lab"><span>Shoulders</span><span class="b-val"><span id="b-v-back">47</span> cm</span></span>
+        <input type="range" id="b-r-back" step="1" aria-label="Total shoulder width in cm"><span class="b-guide">Total width across the shoulders, arms relaxed against the body, arms included.</span></label>
+      <label class="b-row" data-m="waist"><span class="b-lab"><span>Waist</span><span class="b-val"><span id="b-v-waist">88</span> cm</span></span>
+        <input type="range" id="b-r-waist" step="1" aria-label="Waist at the navel in cm"><span class="b-guide">Round the waist at the navel, tape level, relaxed.</span></label>
       <label class="b-row" data-m="biceps"><span class="b-lab"><span>Biceps</span><span class="b-val"><span id="b-v-biceps">31</span> cm</span></span>
         <input type="range" id="b-r-biceps" step="1" aria-label="Biceps in cm"><span class="b-guide">Round the relaxed upper arm, at its widest.</span></label>
-      <label class="b-row" data-m="back"><span class="b-lab"><span>Back width</span><span class="b-val"><span id="b-v-back">45</span> cm</span></span>
-        <input type="range" id="b-r-back" step="1" aria-label="Back width in cm"><span class="b-guide">Across the upper back, shoulder tip to shoulder tip.</span></label>
-      <label class="b-row" data-m="waist"><span class="b-lab"><span>Waist</span><span class="b-val"><span id="b-v-waist">88</span> cm</span></span>
-        <input type="range" id="b-r-waist" step="1" aria-label="Waist in cm"><span class="b-guide">Round the belly at its widest, tape level, relaxed.</span></label>
     </div>
     <div class="b-size"><span class="u">Size</span><span class="b-sno" id="b-sno"></span><span class="b-sof" id="b-sof"></span></div>
     <p class="b-slab" id="b-slab"></p>
-    <div class="b-tee" id="b-tee">
-      <div class="b-fits" role="tablist" aria-label="Fit">
-        <button class="b-fit" data-f="slim" type="button">Slim</button>
-        <button class="b-fit" data-f="normal" type="button">Normal</button>
-      </div>
-      <p class="b-fitd" id="b-fitd"></p>
-      <div class="b-sws" aria-label="Colour"></div>
-      <p class="b-swn" id="b-swn"></p>
-      <label class="b-name"><span class="u">Initials</span><input id="b-name" maxlength="5" autocomplete="off" spellcheck="false" placeholder="J.M.P."></label>
-    </div>
     <div class="b-acts">
-      <button class="btn b-no-tee" id="b-show" type="button">Show t-shirt</button>
-      <button class="btn btn-go b-only-tee" id="b-bag" type="button"><span>Save &amp; continue</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
-      <button class="b-link b-only-tee" id="b-hide" type="button">Hide t-shirt</button>
+      <button class="btn btn-go" id="b-bag" type="button"><span>Save &amp; continue</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
       <button class="b-link" id="b-reset" type="button">Reset</button>
     </div>
   </aside>
@@ -2023,42 +1985,38 @@ window.addEventListener('jmp:change',e=>{
 <!--/A:SCRIPT-->
 <!--B:SCRIPT-->
 <script type="module" id="b-script">
-/* Your Fit 3D (v4): sculpted mannequin GLB (MakeHuman CC0 base, built in Blender) + cloth-simulated tee per fit.
-   Measures drive calibrated morph targets on the GPU; nothing is rebuilt per frame.
-   three.js is self-hosted and loaded on the first visit to #avatar (and preloaded in idle time). */
+/* Your Fit 3D (t116): body_B avatar (Blender Studio Human Base Meshes, CC0), no garment. Three measures only:
+     shoulders = total width across the shoulders, arms against the body (arms included)   -> state key "back"
+     waist     = girth at the navel
+     biceps    = relaxed upper-arm girth
+   The build is inferred from those three: a regularised least-squares solve over the blend shapes, where the
+   whole-body shapes are cheap and the local ones are expensive, so the figure is explained first by
+     fat  (fat+/fat-: belly, flanks, chest, back, hips, thighs, arms, neck, chin, cheeks together) and
+     muscle (mus+/mus-: delts, pecs, traps, lats, arms, glutes, quads, neck together),
+   and the local shapes (waist, back, biceps) only take what is left. A wide waist with thin arms reads as soft,
+   wide shoulders + big arms + a narrow waist read as athletic. Each measure is taken on the morphed mesh itself,
+   so the slider value is what the tape would read on the figure. */
 let THREE=null,GLTFLoader=null,MeshoptDecoder=null,RoomEnvironment=null,CORE=null,LOADING=null,IN_VIEW=false;const QUEUE=[];
 const AV='assets/avatar/';
 function load3(){if(!LOADING)LOADING=Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/environments/RoomEnvironment.js')])
   .then(([t,g,m,r])=>{THREE=t;GLTFLoader=g.GLTFLoader;MeshoptDecoder=m.MeshoptDecoder;RoomEnvironment=r.RoomEnvironment;CORE=core();QUEUE.splice(0).forEach(f=>f(CORE.api));return CORE;});return LOADING;}
 const ASSETS={};function fetchAsset(f){if(!ASSETS[f])ASSETS[f]=fetch(AV+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return f.endsWith('.json')?r.json():r.arrayBuffer();});return ASSETS[f];}
-function preloadAssets(){['body.glb','body_cal.json','tee_normal.glb','tee_slim.glb'].forEach(f=>fetchAsset(f).catch(()=>{}));}
+function preloadAssets(){['body.glb','body_cal.json'].forEach(f=>fetchAsset(f).catch(()=>{}));}
 
 function core(){
 const JMP=window.JMP;const PI=Math.PI,TAU=2*PI;
 const clamp=(x,a,b)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
-const MK=['biceps','back','waist'];
-const TEE_HEX={grey:'#77787a',navy:'#1c2233',black:'#19191b',white:'#d9d8d3'};
-const SHEEN={grey:'#9a9b9d',navy:'#3a4258',black:'#3a3a3e',white:'#e8e7e2'};
-const FIT_D={slim:'Close to the body, 4 cm of ease.',normal:'Clean and easy, 10 cm of ease.'};
-const ST={active:false,gl:true,ready:false,teeOn:false,fit:'normal',colour:'navy',name:'',measTgt:{biceps:31,back:45,waist:88},measCur:{biceps:31,back:45,waist:88},
+const MK=['back','waist','biceps'];
+const RANGE={back:[38,60],waist:[64,140],biceps:[23,46]};  // realistic adult ranges (cm)
+const MEAS_DEF={back:47,waist:86,biceps:32};
+/* solver parameters: p = [fat, muscle, local waist, local biceps, local back], each in blend-shape units (+/- side by sign) */
+const PK=['f','m','lw','lb','ls'];
+const P0={f:.1,m:-.1,lw:0,lb:0,ls:0},TAU_P={f:.9,m:.7,lw:.32,lb:.32,ls:.32},LIM={f:[-1.1,1.15],m:[-1.1,1.15],lw:[-1,1],lb:[-1,1],ls:[-1,1]};
+const ST={active:false,gl:true,ready:false,meas:{...MEAS_DEF},p:{...P0},pc:{...P0},
   angle:0,vel:0,auto:true,resumeAt:0,drag:null,dirty:true,raf:0,last:0,shot:false,tapeOn:null,pr:1,prMax:2,slow:0,frames:0,fpsT:0};
-let R3,scene,cam,root,bodyM=null,tees={},CAL=null,bands={},hEls={},matBody,matTee,label=null;
+let R3,scene,cam,root,bodyM=null,CAL=null,bands={},hEls={},matBody,SHV=null,FRV=null;
 
 function hashParams(){const h=location.hash||'';const q=h.indexOf('?');const o={};if(q<0)return o;h.slice(q+1).split('&').forEach(kv=>{const [k,v]=kv.split('=');if(k)o[decodeURIComponent(k)]=decodeURIComponent(v||'');});return o;}
-
-/* ---------------- textures ---------------- */
-function cottonNormal(){ // knit normal map from the brand cotton photo (tiled); falls back to a generated rib
-  const tex=new THREE.TextureLoader().load('assets/brand/photos/cotton-texture.png',t=>{
-    const c=document.createElement('canvas'),W=t.image.width,H=t.image.height;c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(t.image,0,0);
-    const src=x.getImageData(0,0,W,H).data,out=x.createImageData(W,H),L=(i,j)=>{i=(i+W)%W;j=(j+H)%H;const k=(j*W+i)*4;return (src[k]*.3+src[k+1]*.59+src[k+2]*.11)/255;};
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const dx=(L(i+1,j)-L(i-1,j))*2.2,dy=(L(i,j+1)-L(i,j-1))*2.2;const n=Math.hypot(dx,dy,1);const k=(j*W+i)*4;
-      out.data[k]=(-dx/n*.5+.5)*255;out.data[k+1]=(-dy/n*.5+.5)*255;out.data[k+2]=(1/n*.5+.5)*255;out.data[k+3]=255;}
-    x.putImageData(out,0,0);tex.image=c;tex.needsUpdate=true;ST.dirty=true;});
-  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(9,9);tex.colorSpace=THREE.NoColorSpace;tex.anisotropy=4;return tex;}
-function labelCanvas(name){const W=256,H=112,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  x.fillStyle='#F2EBDD';x.fillRect(0,0,W,H);x.strokeStyle='#1B1917';x.lineWidth=4;
-  for(let k=0;k<11;k++){const X=28+k*20,L=k%5===0;x.beginPath();x.moveTo(X,18);x.lineTo(X,L?62:40);x.stroke();}
-  x.fillStyle='#1B1917';x.font='600 26px "Barlow Condensed", Arial Narrow, sans-serif';x.textAlign='center';x.fillText((name||'').toUpperCase().slice(0,5),W/2,96);return c;}
 
 /* ---------------- scene ---------------- */
 function initScene(){
@@ -2069,35 +2027,25 @@ function initScene(){
   scene=new THREE.Scene();
   const pm=new THREE.PMREMGenerator(R3);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();
   cam=new THREE.PerspectiveCamera(22,1,.1,20);
-  // studio: strong key from the upper left, weak fill, a cool rim from behind (the reference's contrasty clay look)
+  // studio: strong key from the upper left, soft fill, two rims from behind for a clean silhouette on the dark page
   R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
-  const key=new THREE.DirectionalLight('#ffffff',4.8);key.position.set(-1.6,2.8,2.0);key.castShadow=true;
+  const key=new THREE.DirectionalLight('#ffffff',4.6);key.position.set(-1.6,2.8,2.0);key.castShadow=true;
   key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.012;key.shadow.radius=4;
-  Object.assign(key.shadow.camera,{left:-.6,right:.6,top:1.95,bottom:.6,near:.5,far:6});key.target.position.set(0,1.25,0);scene.add(key,key.target);
-  const fill=new THREE.DirectionalLight('#eef0f2',.2);fill.position.set(2.4,1.0,1.8);scene.add(fill);
-  const rim=new THREE.DirectionalLight('#ffffff',2.1);rim.position.set(1.2,2.4,-2.4);scene.add(rim);
-  scene.add(new THREE.HemisphereLight('#eceff1','#262626',.14));
+  Object.assign(key.shadow.camera,{left:-.8,right:.8,top:2.0,bottom:.5,near:.5,far:6});key.target.position.set(0,1.25,0);scene.add(key,key.target);
+  const fill=new THREE.DirectionalLight('#eef0f2',.35);fill.position.set(2.4,1.0,1.8);scene.add(fill);
+  const rim=new THREE.DirectionalLight('#ffffff',2.2);rim.position.set(1.4,2.4,-2.4);scene.add(rim);
+  const rim2=new THREE.DirectionalLight('#f3efe8',1.1);rim2.position.set(-1.8,1.6,-2.0);scene.add(rim2);
+  scene.add(new THREE.HemisphereLight('#eceff1','#262626',.16));
   root=new THREE.Group();scene.add(root);
-  matBody=new THREE.MeshStandardMaterial({color:'#7a7a79',roughness:.56,metalness:0,vertexColors:true,envMapIntensity:.16});
-  // dressed: pull the body 7 mm in under the cloth (torso hem..neck, upper arms above the sleeve end) so it never pokes through the tee
-  ST.uDress={value:0};
-  matBody.onBeforeCompile=sh=>{sh.uniforms.uDress=ST.uDress;
-    sh.vertexShader=`uniform float uDress;`+String.fromCharCode(10)+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-      { float y=transformed.y, ax=abs(transformed.x);
-        float top=mix(1.505,1.57,smoothstep(.065,.10,ax)); float band=smoothstep(.90,.95,y)*(1.-smoothstep(top-.025,top,y));
-        float arm=smoothstep(.155,.185,ax);
-        float sleeve=smoothstep(1.26,1.29,y);
-        float m=band*mix(1.,sleeve,arm);
-        transformed-=normalize(objectNormal)*.009*m*uDress; }`);};
-  matTee=new THREE.MeshPhysicalMaterial({color:TEE_HEX.navy,roughness:1,metalness:0,sheen:.25,sheenRoughness:.9,sheenColor:new THREE.Color(SHEEN.navy),
-    normalMap:cottonNormal(),normalScale:new THREE.Vector2(.45,.45),side:THREE.DoubleSide,envMapIntensity:.12});
+  // clay-skin: soft sheen on the forms, baked cavity in the vertex colours
+  matBody=new THREE.MeshPhysicalMaterial({color:'#7e7d7b',roughness:.52,metalness:0,vertexColors:true,envMapIntensity:.18,sheen:.35,sheenRoughness:.55,sheenColor:new THREE.Color('#b8b4ad')});
   return true;}
 
 /* gltfpack quantises positions (KHR_mesh_quantization): bake the node transform into float attributes so all maths is in metres */
-function dequantize(mesh){const g=mesh.geometry;mesh.updateWorldMatrix(true,false);const M=mesh.matrixWorld.clone();
-  const L=new THREE.Matrix3().setFromMatrix4(M),N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3();
+function dequantize(mesh){const g=mesh.geometry;mesh.updateWorldMatrix(true,false);const Mx=mesh.matrixWorld.clone();
+  const L=new THREE.Matrix3().setFromMatrix4(Mx),N=new THREE.Matrix3().getNormalMatrix(Mx),v=new THREE.Vector3();
   const conv=(attr,fn)=>{const out=new Float32Array(attr.count*3);for(let i=0;i<attr.count;i++){v.fromBufferAttribute(attr,i);fn(v);out[i*3]=v.x;out[i*3+1]=v.y;out[i*3+2]=v.z;}return new THREE.BufferAttribute(out,3);};
-  g.setAttribute('position',conv(g.attributes.position,q=>q.applyMatrix4(M)));
+  g.setAttribute('position',conv(g.attributes.position,q=>q.applyMatrix4(Mx)));
   if(g.attributes.normal)g.setAttribute('normal',conv(g.attributes.normal,q=>q.applyMatrix3(N).normalize()));
   if(g.morphAttributes.position)g.morphAttributes.position=g.morphAttributes.position.map(a=>conv(a,q=>q.applyMatrix3(L)));
   if(g.morphAttributes.normal)g.morphAttributes.normal=g.morphAttributes.normal.map(a=>conv(a,q=>q.applyMatrix3(N)));
@@ -2105,57 +2053,87 @@ function dequantize(mesh){const g=mesh.geometry;mesh.updateWorldMatrix(true,fals
   g.computeBoundingBox();g.computeBoundingSphere();return mesh;}
 function loadGLB(file){return fetchAsset(file).then(buf=>new Promise((res,rej)=>{const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);l.parse(buf.slice(0),'',g=>{
   let mesh=null;g.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o;});res(dequantize(mesh));},rej);}));}
-
-/* morph weight per key from the calibration: base cm, and cm reached at key = 1 (never more than 1.15x) */
-function weights(m){const w={};for(const k of MK){const d=m[k]-CAL.base[k];const up=CAL.per_unit[k+'+'],dn=CAL.per_unit[k+'-'];
-  w[k+'+']=d>0?clamp(d/up,0,1.15):0;w[k+'-']=d<0?clamp(d/dn,0,1.15):0;}return w;}
 function applyMorph(mesh,w){if(!mesh||!mesh.morphTargetDictionary)return;const D=mesh.morphTargetDictionary,I=mesh.morphTargetInfluences;for(const k in w)if(D[k]!==undefined)I[D[k]]=w[k];}
 
-/* ---------------- measuring bands (dashed white rings + nodes), recomputed on the CPU from the morphed surface ---------------- */
+/* ---------------- parameters -> blend-shape weights ---------------- */
+function weights(p){const pm=(v,a,b,o)=>{o[a]=v>0?v:0;o[b]=v<0?-v:0;};const w={};
+  pm(p.f,'fat+','fat-',w);pm(p.m,'mus+','mus-',w);pm(p.lw,'waist+','waist-',w);pm(p.lb,'biceps+','biceps-',w);pm(p.ls,'back+','back-',w);return w;}
+
+/* ---------------- measuring (on the morphed mesh) ---------------- */
 function morphedPos(mesh,idx,w,out){const g=mesh.geometry,p=g.attributes.position,ma=g.morphAttributes.position||[],D=mesh.morphTargetDictionary;
   out.set(p.getX(idx),p.getY(idx),p.getZ(idx));for(const k in w){const t=D[k];if(t===undefined||!w[k])continue;const a=ma[t];out.x+=a.getX(idx)*w[k];out.y+=a.getY(idx)*w[k];out.z+=a.getZ(idx)*w[k];}return out;}
-function sliceLoop(mesh,pred,axis,center,e1,e2,N,inner){ // per angle bin, the outermost (or innermost) vertex of the slice: an ordered ring of indices
+function sliceLoop(mesh,pred,center,e1,e2,N,inner){ // per angle bin, the outermost (or innermost) vertex of the slice: an ordered ring of indices
   const p=mesh.geometry.attributes.position,best=new Array(N).fill(-1),br=new Float32Array(N),v=new THREE.Vector3();
   for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(!pred(v))continue;const r=v.clone().sub(center);const a=Math.atan2(r.dot(e2),r.dot(e1));const b=Math.floor((a+PI)/TAU*N)%N;const rr=r.length();if(best[b]<0||(inner?rr<br[b]:rr>br[b])){br[b]=rr;best[b]=i;}}
   const ring=[];for(let b=0;b<N;b++)if(best[b]>=0)ring.push(best[b]);return ring;}
-function buildBands(){const g=bodyM.geometry;g.computeBoundingBox();const bb=g.boundingBox,p=g.attributes.position;
-  /* body B ends at the thighs: band heights come from the full-figure height in body_cal, not the bounding box */
-  const LMK=CAL&&CAL.landmarks_m,H=LMK?LMK.full_height:bb.max.y-bb.min.y,y0=LMK?LMK.floor:bb.min.y;
+/* a level tape round a ring: same height all round, convex-ish (smoothed outer radius), like a real tape */
+function tapeRing(k,w){const B=bands[k];const P=B.ring.map(i=>morphedPos(bodyM,i,w,new THREE.Vector3()));const c=new THREE.Vector3();P.forEach(q=>c.add(q));c.multiplyScalar(1/P.length);
+  // in the tape's own plane (waist: horizontal; biceps: across the arm axis): one level ring, outer radius smoothed
+  const e1=B.e1,e2=B.e2,n=P.length,D=P.map(q=>q.clone().sub(c)),R=D.map(d=>Math.hypot(d.dot(e1),d.dot(e2))),A=D.map(d=>Math.atan2(d.dot(e2),d.dot(e1)));
+  const hw=k==='waist'?4:3;const Rs=R.map((_,i)=>{let s_=0,ws=0;for(let d=-hw;d<=hw;d++){const w_=hw+1-Math.abs(d);s_+=R[(i+d+n)%n]*w_;ws+=w_;}return Math.max(R[i]*(k==='waist'?1:.0),s_/ws);});
+  P.forEach((q,i)=>q.copy(c).addScaledVector(e1,Math.cos(A[i])*Rs[i]).addScaledVector(e2,Math.sin(A[i])*Rs[i]));
+  return {P,c};}
+function girth(P,u){let s=0;const n=P.length;for(let i=0;i<n;i++){const a=P[i].clone(),b=P[(i+1)%n].clone();a.sub(u.clone().multiplyScalar(a.dot(u)));b.sub(u.clone().multiplyScalar(b.dot(u)));s+=a.distanceTo(b);}return s*100;}
+/* shoulders: the widest point across the deltoids (arms included), both sides */
+function shoulderPts(w){let L=null,R=null,lx=9,rx=-9;const v=new THREE.Vector3();
+  for(const i of SHV){morphedPos(bodyM,i,w,v);if(v.x>rx){rx=v.x;R=v.clone();}if(v.x<lx){lx=v.x;L=v.clone();}}return {L,R};}
+function measure(p){const w=weights(p);const o={};
+  o.waist=girth(tapeRing('waist',w).P,bands.waist.up);o.biceps=girth(tapeRing('biceps',w).P,bands.biceps.up);
+  const s=shoulderPts(w);o.back=(s.R.x-s.L.x)*100;return o;}
+
+/* ---------------- inference: regularised Gauss-Newton over the five parameters ---------------- */
+function solve(T,pInit){let p={...pInit};const SIG=.25;
+  const res=q=>{const m=measure(q);const r=MK.map(k=>(m[k]-T[k])/SIG);PK.forEach(k=>r.push((q[k]-P0[k])/TAU_P[k]));return r;};
+  for(let it=0;it<7;it++){const r0=res(p);const J=[];
+    for(const k of PK){const h=.02;const q={...p};q[k]=p[k]+h;const r1=res(q);J.push(r1.map((v,i)=>(v-r0[i])/h));}
+    // normal equations (5x5): (J^T J) dp = -J^T r
+    const n=PK.length,A=Array.from({length:n},()=>new Array(n).fill(0)),b=new Array(n).fill(0);
+    for(let i=0;i<n;i++){for(let j=0;j<n;j++){let s=0;for(let t=0;t<r0.length;t++)s+=J[i][t]*J[j][t];A[i][j]=s+(i===j?1e-6:0);}let s=0;for(let t=0;t<r0.length;t++)s+=J[i][t]*r0[t];b[i]=-s;}
+    for(let i=0;i<n;i++){let mx=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[mx][i]))mx=r;[A[i],A[mx]]=[A[mx],A[i]];[b[i],b[mx]]=[b[mx],b[i]];
+      for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i];}}
+    const dp=new Array(n).fill(0);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*dp[c];dp[i]=s/A[i][i];}
+    let moved=0;PK.forEach((k,i)=>{const v=clamp(p[k]+dp[i],LIM[k][0],LIM[k][1]);moved+=Math.abs(v-p[k]);p[k]=v;});if(moved<1e-3)break;}
+  return p;}
+
+/* ---------------- bands (dashed white rings + nodes) ---------------- */
+function buildBands(){const p=bodyM.geometry.attributes.position;
+  const LMK=CAL.landmarks_m,H=LMK.full_height,y0=LMK.floor||0;
   const up=new THREE.Vector3(0,1,0),ex=new THREE.Vector3(1,0,0),ez=new THREE.Vector3(0,0,1);
-  const yChest=y0+.735*H,yWaist=y0+.595*H;
-  bands.back={ring:sliceLoop(bodyM,v=>Math.abs(v.y-yChest)<.006&&Math.abs(v.x)<.158,up,new THREE.Vector3(0,yChest,0),ex,ez,120),offset:.004};
-  bands.waist={ring:sliceLoop(bodyM,v=>Math.abs(v.y-yWaist)<.006&&Math.abs(v.x)<.17,up,new THREE.Vector3(0,yWaist,0),ex,ez,96),offset:.004};
+  const yWaist=LMK.waist_tape||y0+.595*H,ySh=LMK.shoulder_top||1.49;
+  bands.waist={ring:sliceLoop(bodyM,v=>Math.abs(v.y-yWaist)<.006&&Math.abs(v.x)<.17,new THREE.Vector3(0,yWaist,0),ex,ez,96),offset:.004,up:up.clone(),e1:ex.clone(),e2:ez.clone()};
   // biceps: the wearer's left upper arm (+x), slice perpendicular to its axis (PCA of the arm points)
-  const pts=[];const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(v.x>(LMK?.22:.15)&&v.y>y0+(LMK?.66:.67)*H&&v.y<y0+(LMK?.76:.78)*H)pts.push(v.clone());}
+  const pts=[];const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(v.x>.22&&v.y>y0+.66*H&&v.y<y0+.76*H)pts.push(v.clone());}
   const c=pts.reduce((a,b)=>a.add(b),new THREE.Vector3()).multiplyScalar(1/pts.length);
   let ax=new THREE.Vector3(.1,1,0).normalize();for(let it=0;it<20;it++){const n=new THREE.Vector3();for(const q of pts){const d=q.clone().sub(c);n.addScaledVector(d,d.dot(ax));}ax=n.normalize();}
   if(ax.y<0)ax.negate();const e1=new THREE.Vector3().crossVectors(ax,ez).normalize(),e2=new THREE.Vector3().crossVectors(ax,e1).normalize();
-  bands.biceps={ring:sliceLoop(bodyM,q=>{const d=q.clone().sub(c);const rad=d.clone().sub(ax.clone().multiplyScalar(d.dot(ax))).length();return Math.abs(d.dot(ax))<.006&&rad>.022&&rad<.095&&q.x>.08&&d.length()<.11;},ax,c,e1,e2,48,true),offset:.004};
+  bands.biceps={ring:sliceLoop(bodyM,q=>{const d=q.clone().sub(c);const rad=d.clone().sub(ax.clone().multiplyScalar(d.dot(ax))).length();return Math.abs(d.dot(ax))<.008&&rad>.022&&rad<.095&&q.x>.08&&d.length()<.11;},c,e1,e2,40,false),offset:.004,up:ax.clone(),e1:e1.clone(),e2:e2.clone()};
+  // shoulders: candidates round the deltoids, from just under the shoulder top to the armpit
+  SHV=[];FRV=[];for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(Math.abs(v.x)>.14&&v.y>ySh-.10&&v.y<ySh+.02)SHV.push(i);
+    if(Math.abs(v.x)<.12&&v.z>0&&v.y>ySh-.12&&v.y<ySh-.02)FRV.push(i);}
+  bands.back={open:true,offset:0,up:up.clone()};
   const ribMat=new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide,transparent:true,opacity:.96,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
   const nodeMat=new THREE.MeshBasicMaterial({color:'#ffffff'});const nodeG=new THREE.SphereGeometry(.0085,20,14);
-  bands.biceps.up=ax.clone();bands.back.up=up.clone();bands.waist.up=up.clone();
-  for(const k of MK){const B=bands[k],n=B.ring.length;B.geo=new THREE.BufferGeometry();
+  for(const k of MK){const B=bands[k],n=k==='back'?64:B.ring.length;B.n=n;B.geo=new THREE.BufferGeometry();
     B.geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*4*3),3));const idx=[];for(let q=0;q<n;q++){const o=q*4;idx.push(o,o+1,o+2,o+2,o+1,o+3);}B.geo.setIndex(idx);
-    B.line=new THREE.Mesh(B.geo,ribMat.clone());B.line.renderOrder=3;B.line.frustumCulled=false;root.add(B.line);B.node=new THREE.Mesh(nodeG,nodeMat);root.add(B.node);B.anchor=new THREE.Vector3();}
+    B.line=new THREE.Mesh(B.geo,ribMat.clone());B.line.renderOrder=3;B.line.frustumCulled=false;root.add(B.line);B.node=new THREE.Mesh(nodeG,nodeMat);root.add(B.node);B.anchor=new THREE.Vector3();
+    if(k==='back'){B.node2=new THREE.Mesh(nodeG,nodeMat);root.add(B.node2);}}
   updateBands();}
-function updateBands(){if(!bodyM||!bands.back)return;const w=weights(ST.measCur),v=new THREE.Vector3();
-  for(const k of MK){const B=bands[k];if(!B.ring.length)continue;const c=new THREE.Vector3();const P=B.ring.map(i=>morphedPos(bodyM,i,w,new THREE.Vector3()));
-    P.forEach(q=>c.add(q));c.multiplyScalar(1/P.length);
-    if(k!=='biceps'){ // a tape is level and smooth: same height all round, radius smoothed around the ring
-      const n=P.length,R=P.map(q=>Math.hypot(q.x-c.x,q.z-c.z)),A=P.map(q=>Math.atan2(q.z-c.z,q.x-c.x));
-      const Rs=R.map((_,i)=>{let s_=0,ws=0;for(let d=-4;d<=4;d++){const w_=5-Math.abs(d);s_+=Math.max(R[(i+d+n)%n],0)*w_;ws+=w_;}return Math.max(R[i],s_/ws);});
-      P.forEach((q,i)=>{q.set(c.x+Math.cos(A[i])*Rs[i],c.y,c.z+Math.sin(A[i])*Rs[i]);});}
-    let bi=0,bz=-9;P.forEach((q,i)=>{const o=q.clone().sub(c);const L=o.length()||1;q.addScaledVector(o,B.offset/L);
-      const score=k==='biceps'?q.x+q.z*.4:q.z-Math.abs(q.x-c.x)*6;if(score>bz){bz=score;bi=i;}});
-    // dashed ribbon, 3.5 mm wide, dashes by arc length (16 mm on / 10 mm off)
+function updateBands(){if(!bodyM||!bands.back)return;const w=weights(ST.pc);
+  for(const k of MK){const B=bands[k];let P,bi=0;
+    if(k==='back'){ // a caliper across the front of the shoulders, end to end at the widest points
+      const {L,R}=shoulderPts(w);const y=(L.y+R.y)/2;let zf=-9;const q_=new THREE.Vector3();for(const i of FRV){morphedPos(bodyM,i,w,q_);if(q_.z>zf)zf=q_.z;}zf+=.025;
+      P=[];for(let i=0;i<B.n;i++){const t=i/(B.n-1),s_=Math.pow(Math.sin(t*PI),.35);P.push(new THREE.Vector3(lerp(L.x,R.x,t),y,lerp(L.z,R.z,t)*(1-s_)+zf*s_));}
+      B.node2.position.copy(L);bi=P.length-1;P[bi].copy(R);P[0].copy(L);}
+    else{const r=tapeRing(k,w);P=r.P;const c=r.c;
+      P.forEach((q,i)=>{const o=q.clone().sub(c);const Lq=o.length()||1;q.addScaledVector(o,B.offset/Lq);});let bz=-9;
+      P.forEach((q,i)=>{const score=k==='biceps'?q.x+q.z*.4:q.z-Math.abs(q.x-c.x)*6;if(score>bz){bz=score;bi=i;}});}
     const pos=B.geo.attributes.position.array,n=P.length,hw=.00175,u=B.up;let acc=0;pos.fill(0);
-    for(let q=0;q<n;q++){const a_=P[q],b_=P[(q+1)%n];const L=a_.distanceTo(b_);const mid=(acc+L/2)%.026;acc+=L;if(mid>.016||L>.05)continue;
+    for(let q=0;q<(B.open?n-1:n);q++){const a_=P[q],b_=P[(q+1)%n];const L=a_.distanceTo(b_);const mid=(acc+L/2)%.026;acc+=L;if(mid>.016||L>.05)continue;
       const o=q*12;const put=(off,p_,sg)=>{pos[o+off]=p_.x+u.x*hw*sg;pos[o+off+1]=p_.y+u.y*hw*sg;pos[o+off+2]=p_.z+u.z*hw*sg;};
       put(0,a_,1);put(3,a_,-1);put(6,b_,1);put(9,b_,-1);}
     B.geo.attributes.position.needsUpdate=true;B.geo.computeBoundingSphere();
-    B.node.position.copy(P[bi]);B.anchor.copy(P[bi]);}
-  const vis=!ST.teeOn||!!ST.tapeOn;for(const k of MK){if(!bands[k].line)continue;const on=!!(vis&&(!ST.tapeOn||ST.tapeOn===k||!ST.teeOn));bands[k].line.visible=on;bands[k].node.visible=on&&!ST.teeOn;
-    bands[k].line.material.opacity=ST.tapeOn&&ST.tapeOn!==k?.35:.95;}}
+    B.node.position.copy(P[bi]);B.anchor.copy(P[bi]);
+    B.line.material.opacity=ST.tapeOn&&ST.tapeOn!==k?.35:.95;}}
 
 /* ---------------- framing: head to upper thighs, large, next to the panel ---------------- */
 function frame(){if(!R3)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
@@ -2163,9 +2141,9 @@ function frame(){if(!R3)return;const st=document.getElementById('b-stage');const
   const desk=window.innerWidth>900;const pr=document.getElementById('b-panel').getBoundingClientRect(),sr=st.getBoundingClientRect();
   const room=desk?Math.max(300,pr.left-sr.left-24):w;const avail=desk?Math.min(room,900):w;const cx=desk?room/2:w/2;
   const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||62;
-  const top=1.84,bot=desk?.93:.95;const span=(top-bot);const A=h-navH; // head to waistband: no thighs in view
-  const sc=A*(desk?.74:.8)/span; // px per metre: head..waistband fills ~74% of the visible area
-  let vspan=h/sc;const needW=.78;if(vspan*cam.aspect*(avail/w)<needW)vspan=needW/(cam.aspect*(avail/w));
+  const top=1.84,bot=desk?.93:.95;const span=(top-bot);const A=h-navH;
+  const sc=A*(desk?.74:.8)/span;
+  let vspan=h/sc;const needW=.9;if(vspan*cam.aspect*(avail/w)<needW)vspan=needW/(cam.aspect*(avail/w));
   const fov=cam.fov*PI/180,dist=vspan/2/Math.tan(fov/2);const canvasTop=top+(navH+A*.07)*(vspan/h);const cy=canvasTop-vspan/2;
   cam.position.set(0,cy,dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();
   const shift=(cx-w/2)/(w/2);cam.projectionMatrix.elements[8]=-shift;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
@@ -2174,64 +2152,49 @@ function frame(){if(!R3)return;const st=document.getElementById('b-stage');const
 /* ---------------- handles (screen-space buttons on the band nodes) ---------------- */
 function updateHandles(){if(!bands.back)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;const v=new THREE.Vector3();
   for(const k of MK){const el=hEls[k];if(!el)continue;v.copy(bands[k].anchor).applyMatrix4(root.matrixWorld);
-    const nrm=v.clone().setY(0).normalize(),toCam=cam.position.clone().sub(v).setY(0).normalize();const vis=nrm.dot(toCam)>.15&&!ST.teeOn;
+    const nrm=v.clone().setY(0).normalize(),toCam=cam.position.clone().sub(v).setY(0).normalize();const vis=k==='back'?toCam.z>.2&&Math.cos(ST.angle)>.3:nrm.dot(toCam)>.15;
     v.project(cam);el.style.transform='translate3d('+((v.x*.5+.5)*w).toFixed(1)+'px,'+((-v.y*.5+.5)*h).toFixed(1)+'px,0)';
     el.classList.toggle('b-vis',vis);el.classList.toggle('b-hid',!vis);el._sx=(v.x*.5+.5)*w;}
   ST.centerX=w/2;}
 
 /* ---------------- loop ---------------- */
+function applyBody(){applyMorph(bodyM,weights(ST.pc));updateBands();}
 function tick(t){ST.raf=requestAnimationFrame(tick);const dt=ST.last?Math.min(.05,(t-ST.last)/1000):.016;ST.last=t;let anim=false;
   if(!ST.drag){if(Math.abs(ST.vel)>.002){ST.angle+=ST.vel*dt;ST.vel*=Math.pow(.04,dt);anim=true;}else ST.vel=0;
     if(ST.auto&&!ST.shot&&performance.now()>ST.resumeAt){ST.angle+=.22*dt;anim=true;}}
   root.rotation.y=ST.angle;
-  // measures ease toward their targets: GPU morph weights only
-  let mm=false;const kf=1-Math.exp(-dt/.06);for(const k of MK){const d=ST.measTgt[k]-ST.measCur[k];if(Math.abs(d)>.02){ST.measCur[k]+=d*kf;mm=true;}else if(d){ST.measCur[k]=ST.measTgt[k];mm=true;}}
-  if(mm||ST.shot&&!ST.applied){const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();anim=true;ST.applied=true;}
-  if(!matTee.color.equals(ST.colTgt)){matTee.color.lerp(ST.colTgt,Math.min(1,kf*.7));if(Math.abs(matTee.color.r-ST.colTgt.r)+Math.abs(matTee.color.g-ST.colTgt.g)+Math.abs(matTee.color.b-ST.colTgt.b)<.003)matTee.color.copy(ST.colTgt);anim=true;}
+  // the body eases toward its solved shape: GPU morph weights only, nothing rebuilt
+  let mm=false;const kf=1-Math.exp(-dt/.06);
+  for(const k of PK){const d=ST.p[k]-ST.pc[k];if(Math.abs(d)>.002){ST.pc[k]+=d*kf;mm=true;}else if(d){ST.pc[k]=ST.p[k];mm=true;}}
+  if(mm||ST.shot&&!ST.applied){applyBody();anim=true;ST.applied=true;}
   if(anim||ST.dirty){R3.render(scene,cam);updateHandles();ST.dirty=false;
-    // adaptive resolution: keep >= 55 fps while moving
     ST.frames++;if(!ST.fpsT)ST.fpsT=t;if(t-ST.fpsT>1000){const fps=ST.frames*1000/(t-ST.fpsT);ST.frames=0;ST.fpsT=t;window.__bFps=fps;
       if(fps<52&&ST.pr>1){ST.pr=Math.max(1,ST.pr-.25);R3.setPixelRatio(ST.pr);frame();}else if(fps>58&&ST.pr<ST.prMax){ST.pr=Math.min(ST.prMax,ST.pr+.25);R3.setPixelRatio(ST.pr);frame();}}}}
 function start(){if(!ST.raf&&ST.gl&&ST.active&&!document.hidden&&ST.onScreen!==false){ST.last=0;ST.raf=requestAnimationFrame(tick);}}
 function stop(){if(ST.raf){cancelAnimationFrame(ST.raf);ST.raf=0;}}
 
 /* ---------------- UI ---------------- */
-let saveT=0,selfSet=false;
-function setColour(c){if(!TEE_HEX[c])c='navy';ST.colour=c;ST.colTgt=(ST.colTgt||new THREE.Color()).set(TEE_HEX[c]);
-  if(matTee){matTee.sheenColor.set(SHEEN[c]);matTee.sheen=c==='white'?.12:c==='black'?.35:.22;}
-  document.querySelectorAll('#view-avatar .b-sw').forEach(s=>s.classList.toggle('b-sel',s.dataset.c===c));
-  const sn=document.getElementById('b-swn');if(sn)sn.textContent=(JMP.COLOURS[c]||{}).name||'';ST.dirty=true;}
-function setFit(f){if(f!=='slim')f='normal';ST.fit=f;
-  document.querySelectorAll('#view-avatar .b-fit').forEach(b=>{b.classList.toggle('b-sel',b.dataset.f===f);b.setAttribute('aria-selected',b.dataset.f===f);});
-  const d=document.getElementById('b-fitd');if(d)d.textContent=FIT_D[f];showTee();ST.dirty=true;}
-function setName(n){ST.name=(n||'').slice(0,14);if(label){label.material.map.image=labelCanvas(ST.name);label.material.map.needsUpdate=true;ST.dirty=true;}
-  const inp=document.getElementById('b-name');if(inp&&document.activeElement!==inp)inp.value=ST.name;}
-function showTee(){for(const f in tees)tees[f].visible=ST.teeOn&&f===ST.fit;if(label)label.visible=ST.teeOn;if(ST.uDress)ST.uDress.value=ST.teeOn&&tees[ST.fit]?1:0;updateBands();ST.dirty=true;}
-const TEE_LIVE=true;/* 10 Dec: body_B sim installed and checked (front / 3/4 / back, 1440 + 390) */
-function teeAllowed(){return TEE_LIVE||hashParams().tee==='1';}
-function setTee(on){if(!teeAllowed())on=false;document.getElementById('view-avatar').classList.toggle('b-teeoff',!teeAllowed());ST.teeOn=!!on;document.getElementById('view-avatar').classList.toggle('b-teeon',ST.teeOn);showTee();}
-function syncSliders(){const m=ST.measTgt;for(const k of MK){const r=document.getElementById('b-r-'+k);const rg=JMP.RANGES[k];
-  r.min=rg[0];r.max=rg[1];r.value=Math.round(m[k]);const pct=((m[k]-rg[0])/(rg[1]-rg[0])*100).toFixed(1)+'%';r.style.setProperty('--p',pct);r.style.setProperty('--pct',pct);document.getElementById('b-v-'+k).textContent=Math.round(m[k]);}
-  updateSize();}
-function updateSize(){const m={biceps:Math.round(ST.measTgt.biceps),back:Math.round(ST.measTgt.back),waist:Math.round(ST.measTgt.waist)};const s=JMP.sizeFor(m);
+let saveT=0,selfSet=false,solveT=0;
+function syncSliders(){for(const k of MK){const r=document.getElementById('b-r-'+k);const rg=RANGE[k];r.min=rg[0];r.max=rg[1];r.value=Math.round(ST.meas[k]);
+  const pct=((ST.meas[k]-rg[0])/(rg[1]-rg[0])*100);const p=clamp(pct,0,100).toFixed(1)+'%';r.style.setProperty('--p',p);r.style.setProperty('--pct',p);
+  document.getElementById('b-v-'+k).textContent=Math.round(ST.meas[k]);}updateSize();}
+const roundM=()=>({biceps:Math.round(ST.meas.biceps),back:Math.round(ST.meas.back),waist:Math.round(ST.meas.waist)});
+function updateSize(){const s=JMP.sizeFor(roundM());
   document.getElementById('b-sno').textContent=s.code;const so=document.getElementById('b-sof');if(so)so.textContent='No. '+s.no;const sl=document.getElementById('b-slab');sl.textContent=s.label+(s.flags.length?' · outside the usual grid':'');}
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const m=ST.measTgt;selfSet=true;JMP.set({measures:{biceps:Math.round(m.biceps),back:Math.round(m.back),waist:Math.round(m.waist)},measured:true});selfSet=false;},300);}
-function setMeasure(k,v,doSave){const rg=JMP.RANGES[k];ST.measTgt[k]=clamp(v,rg[0],rg[1]);syncSliders();if(doSave)save();ST.dirty=true;}
-function showTape(k){ST.tapeOn=k;document.querySelectorAll('#view-avatar .b-row').forEach(r=>r.classList.toggle('b-act',r.dataset.m===k));updateBands();ST.dirty=true;}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{selfSet=true;JMP.set({measures:roundM(),measured:true});selfSet=false;},300);}
+function resolve(now){const go=()=>{if(!bodyM)return;ST.p=solve(ST.meas,ST.p);if(ST.shot){ST.pc={...ST.p};ST.applied=false;}ST.dirty=true;};
+  clearTimeout(solveT);if(now)go();else solveT=setTimeout(go,16);}
+function setMeasure(k,v,doSave){const rg=RANGE[k];ST.meas[k]=clamp(v,rg[0],rg[1]);syncSliders();resolve();if(doSave)save();}
+function setAll(m,now){for(const k of MK)if(m&&typeof m[k]==='number')ST.meas[k]=clamp(m[k],RANGE[k][0],RANGE[k][1]);syncSliders();resolve(now);}
+function showTape(k){ST.tapeOn=k;document.querySelectorAll('#view-avatar .b-row').forEach(r=>r.classList.toggle('b-act',!!k&&r.dataset.m===k));updateBands();ST.dirty=true;}
 function bindUI(){
   const rootEl=document.getElementById('view-avatar');
-  const sws=rootEl.querySelector('.b-sws');sws.innerHTML=Object.keys(JMP.COLOURS).map(c=>'<button class="b-sw" type="button" data-c="'+c+'" style="--c:'+JMP.COLOURS[c].hex+'" aria-label="'+JMP.COLOURS[c].name+'"></button>').join('');
-  sws.addEventListener('click',e=>{const b=e.target.closest('.b-sw');if(!b)return;setColour(b.dataset.c);selfSet=true;JMP.set({colour:b.dataset.c});selfSet=false;});
-  rootEl.querySelector('.b-fits').addEventListener('click',e=>{const b=e.target.closest('.b-fit');if(!b)return;setFit(b.dataset.f);selfSet=true;JMP.set({fit:b.dataset.f});selfSet=false;});
-  const nm=document.getElementById('b-name');let nt=0;nm.addEventListener('input',()=>{setName(nm.value);clearTimeout(nt);nt=setTimeout(()=>{selfSet=true;JMP.set({name:nm.value.slice(0,14)});selfSet=false;},250);});
   for(const k of MK){const r=document.getElementById('b-r-'+k);const row=r.closest('.b-row');
     r.addEventListener('input',()=>setMeasure(k,+r.value,true));
     row.addEventListener('pointerenter',()=>showTape(k));row.addEventListener('pointerleave',()=>{if(document.activeElement!==r)showTape(null);});
     r.addEventListener('focus',()=>showTape(k));r.addEventListener('blur',()=>showTape(null));}
-  document.getElementById('b-show').addEventListener('click',()=>setTee(true));
-  document.getElementById('b-hide').addEventListener('click',()=>setTee(false));
-  document.getElementById('b-bag').addEventListener('click',()=>{const m=ST.measTgt;selfSet=true;JMP.set({measures:{biceps:Math.round(m.biceps),back:Math.round(m.back),waist:Math.round(m.waist)},measured:true,fit:ST.fit,colour:ST.colour,name:ST.name});selfSet=false;JMP.go('shop/product');});
-  document.getElementById('b-reset').addEventListener('click',()=>{const d={biceps:31,back:45,waist:88};for(const k in d)ST.measTgt[k]=d[k];syncSliders();save();});
+  document.getElementById('b-bag').addEventListener('click',()=>{selfSet=true;JMP.set({measures:roundM(),measured:true});selfSet=false;JMP.go('shop/product');});
+  document.getElementById('b-reset').addEventListener('click',()=>{ST.p={...P0};setAll(MEAS_DEF);save();});
   const play=document.getElementById('b-play');play.addEventListener('click',()=>{ST.auto=!ST.auto;play.textContent=ST.auto?'Pause':'Turn';ST.resumeAt=0;ST.dirty=true;});
   const stage=document.getElementById('b-stage');
   stage.addEventListener('pointerdown',e=>{if(e.target.closest('.b-h')||e.button>0)return;ST.drag={id:e.pointerId,x:e.clientX,t:performance.now(),rot:true};ST.vel=0;stage.classList.add('b-drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
@@ -2242,57 +2205,45 @@ function bindUI(){
   stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ST.angle-=.15;ST.dirty=true;}if(e.key==='ArrowRight'){ST.angle+=.15;ST.dirty=true;}});
   rootEl.querySelectorAll('.b-h').forEach(el=>{const k=el.dataset.m;hEls[k]=el;
     el.addEventListener('pointerenter',()=>{if(!ST.drag)showTape(k);});el.addEventListener('pointerleave',()=>{if(!ST.drag||ST.drag.m!==k)showTape(null);});
-    el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();ST.drag={m:k,id:e.pointerId,x0:e.clientX,v0:ST.measTgt[k],out:(el._sx<ST.centerX?-1:1)};el.classList.add('b-act');showTape(k);try{el.setPointerCapture(e.pointerId);}catch(_){}});
-    el.addEventListener('pointermove',e=>{const d=ST.drag;if(!d||d.m!==k)return;const dm=(e.clientX-d.x0)*d.out/(ST.pxPerM||900);const f={biceps:628,waist:560,back:300}[k];setMeasure(k,d.v0+dm*f,true);});
+    el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();ST.drag={m:k,id:e.pointerId,x0:e.clientX,v0:ST.meas[k],out:(el._sx<ST.centerX?-1:1)};el.classList.add('b-act');showTape(k);try{el.setPointerCapture(e.pointerId);}catch(_){}});
+    el.addEventListener('pointermove',e=>{const d=ST.drag;if(!d||d.m!==k)return;const dm=(e.clientX-d.x0)*d.out/(ST.pxPerM||900);const f={biceps:628,waist:560,back:200}[k];setMeasure(k,d.v0+dm*f,true);});
     const end=()=>{if(!ST.drag||ST.drag.m!==k)return;ST.drag=null;el.classList.remove('b-act');showTape(null);ST.resumeAt=performance.now()+3000;};
     el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
-    el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){setMeasure(k,ST.measTgt[k]+1,true);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setMeasure(k,ST.measTgt[k]-1,true);e.preventDefault();}});
+    el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){setMeasure(k,ST.meas[k]+1,true);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setMeasure(k,ST.meas[k]-1,true);e.preventDefault();}});
     el.addEventListener('focus',()=>showTape(k));el.addEventListener('blur',()=>showTape(null));});
   new ResizeObserver(()=>frame()).observe(stage);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es){ST.onScreen=e.isIntersecting;if(e.isIntersecting){ST.dirty=true;start();}else stop();}}).observe(stage);
   window.addEventListener('jmp:change',e=>{if(selfSet)return;const keys=(e.detail&&e.detail.keys)||[];const s=JMP.get();
-    if(keys.includes('measures')&&s.measures){for(const k of MK)if(typeof s.measures[k]==='number')ST.measTgt[k]=s.measures[k];syncSliders();}
-    if(keys.includes('sizes'))updateSize();if(keys.includes('fit'))setFit(s.fit);if(keys.includes('colour'))setColour(s.colour);if(keys.includes('name'))setName(s.name);});}
+    if(keys.includes('measures')&&s.measures)setAll(s.measures);
+    if(keys.includes('sizes'))updateSize();});}
 
 /* ---------------- boot / enter ---------------- */
 let booted=false,assetsP=null;
 function boot(){if(booted)return;booted=true;bindUI();
-  const s=JMP.get();ST.measTgt={...{biceps:31,back:45,waist:88},...(s.measures||{})};ST.measCur={...ST.measTgt};
-  ST.colour=s.colour||'navy';ST.name=s.name||'';syncSliders();
-  if(!initScene())return;setColour(ST.colour);matTee.color.copy(ST.colTgt);setFit(s.fit||'normal');setName(ST.name);
-  const first=ST.fit==='slim'?'slim':'normal',other=first==='slim'?'normal':'slim';
-  assetsP=Promise.all([fetchAsset('body_cal.json'),loadGLB('body.glb'),loadGLB('tee_'+first+'.glb').catch(()=>null)]).then(([cal,b,t1])=>{
-    const tn=first==='normal'?t1:null,ts=first==='slim'?t1:null;
-    // the other fit loads after the first view
-    setTimeout(()=>loadGLB('tee_'+other+'.glb').then(m=>{m.material=matTee;m.renderOrder=1;m.castShadow=m.receiveShadow=true;root.add(m);tees[other]=m;applyMorph(m,weights(ST.measCur));showTee();}).catch(()=>{}),300);
+  const s=JMP.get();ST.meas={...MEAS_DEF};if(s.measured&&s.measures)for(const k of MK)if(typeof s.measures[k]==='number')ST.meas[k]=clamp(s.measures[k],RANGE[k][0],RANGE[k][1]);syncSliders();
+  if(!initScene())return;
+  assetsP=Promise.all([fetchAsset('body_cal.json'),loadGLB('body.glb')]).then(([cal,b])=>{
     CAL=cal;bodyM=b;bodyM.material=matBody;bodyM.castShadow=bodyM.receiveShadow=true;root.add(bodyM);
-    for(const [f,m] of [['normal',tn],['slim',ts]])if(m){m.material=matTee;m.renderOrder=1;m.castShadow=m.receiveShadow=true;root.add(m);tees[f]=m;}
-    // the woven neck label, inside the back neck of the tee
-    const lt=tn||ts;if(lt){lt.geometry.computeBoundingBox();const bb=lt.geometry.boundingBox,p=lt.geometry.attributes.position;let bi=-1,bs=-9;
-      for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i),x=p.getX(i);const sc=y*2-z*3-Math.abs(x)*6;if(y>bb.max.y-.05&&z<0&&sc>bs){bs=sc;bi=i;}}
-      const tex=new THREE.CanvasTexture(labelCanvas(ST.name));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
-      label=new THREE.Mesh(new THREE.PlaneGeometry(.042,.018),new THREE.MeshStandardMaterial({map:tex,roughness:.85,side:THREE.DoubleSide}));
-      label.position.set(0,p.getY(bi)-.03,p.getZ(bi)+.006);root.add(label);}
-    buildBands();const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();showTee();ST.ready=true;});
+    buildBands();ST.base=measure(P0);ST.p=solve(ST.meas,P0);ST.pc={...ST.p};applyBody();ST.ready=true;});
   return true;}
 function applyParams(sub){const p=hashParams();ST.shot=!!JMP.shot||p.shot==='1';
-  for(const k of MK)if(p[k]!==undefined&&!isNaN(+p[k]))ST.measTgt[k]=+p[k];
-  if(p.fit)setFit(p.fit);if(p.colour&&TEE_HEX[p.colour])setColour(p.colour);if(p.name!==undefined)setName(p.name);
-  if(p.noshadow==='1'&&R3){R3.shadowMap.enabled=false;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);}});}
+  const m={};for(const k of MK)if(p[k]!==undefined&&!isNaN(+p[k]))m[k]=+p[k];if(p.shoulders!==undefined&&!isNaN(+p.shoulders))m.back=+p.shoulders;
+  for(const k in m)ST.meas[k]=clamp(m[k],RANGE[k][0],RANGE[k][1]);
+  if(p.noshadow==='1'&&R3){R3.shadowMap.enabled=false;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(mt=>mt.needsUpdate=true);}});}
   if(p.angle!==undefined&&!isNaN(+p.angle))ST.angle=+p.angle*PI/180;if(p.tape&&MK.includes(p.tape))ST.tapeOn=p.tape;
-  setTee(p.tee!=='0');
-  if(ST.shot){ST.auto=false;ST.measCur={...ST.measTgt};if(matTee)matTee.color.copy(ST.colTgt);}
+  if(ST.shot){ST.auto=false;}
   syncSliders();}
 function enter(sub){document.body.dataset.hero='light';boot();const load=document.getElementById('b-load'),cv=document.getElementById('b-cv');
   if(!ST.gl){load.classList.add('b-off');return;}applyParams(sub);
-  assetsP.then(()=>{frame();ST.applied=false;const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();
+  assetsP.then(()=>{resolve(true);if(ST.shot)ST.pc={...ST.p};
+    frame();ST.applied=false;applyBody();
     R3.render(scene,cam);updateHandles();cv.classList.add('b-on');load.classList.add('b-off');ST.active=true;start();
     window.__bReady=true;if(!window.__bReadyAt)window.__bReadyAt=performance.now();}).catch(err=>{load.textContent='3D unavailable';console.warn(err);document.getElementById('view-avatar').classList.add('b-nogl');});}
 function leave(){stop();ST.active=false;delete document.body.dataset.hero;showTape(null);}
 return {enter,leave,api:{
-  setMeasures(m){for(const k of MK)if(m&&typeof m[k]==='number')ST.measTgt[k]=m[k];syncSliders();ST.dirty=true;},
-  setShirt(o){o=o||{};if(o.fit)setFit(o.fit);if(o.colour)setColour(o.colour);if(o.name!==undefined)setName(o.name);if(o.visible!==undefined)setTee(o.visible);},
+  setMeasures(m){if(m)setAll(m,true);ST.dirty=true;},
+  getBody(){return bodyM?{meas:{...ST.meas},onMesh:measure(ST.p),params:{...ST.p},weights:weights(ST.p),base:ST.base}:null;},
   setAngle(r){ST.angle=+r||0;ST.vel=0;ST.dirty=true;},
   setAutoRotate(b){ST.auto=!!b;ST.resumeAt=0;const p=document.getElementById('b-play');if(p)p.textContent=ST.auto?'Pause':'Turn';},
   fps(){return window.__bFps||0;}}};
@@ -2305,7 +2256,7 @@ function bEnter(sub){IN_VIEW=true;document.body.dataset.hero='light';
 function bLeave(){IN_VIEW=false;if(CORE)CORE.leave();else delete document.body.dataset.hero;}
 JMP.registerView('avatar',{enter:bEnter,leave:bLeave});
 const call=n=>(...a)=>{if(CORE)return CORE.api[n](...a);QUEUE.push(api=>api[n](...a));};
-window.JMP3D={setMeasures:call('setMeasures'),setShirt:call('setShirt'),setAngle:call('setAngle'),setAutoRotate:call('setAutoRotate'),preload:()=>{preloadAssets();return load3();}};
+window.JMP3D={setMeasures:call('setMeasures'),getBody:()=>CORE?CORE.api.getBody():null,setAngle:call('setAngle'),setAutoRotate:call('setAutoRotate'),preload:()=>{preloadAssets();return load3();}};
 /* three.js + the avatar files are self-hosted; fetch them in idle time after any page loads, and at once on intent */
 {const pre=()=>{preloadAssets();load3().catch(()=>{});};
  const idle=()=>(window.requestIdleCallback||((f)=>setTimeout(f,1)))(pre,{timeout:4000});
