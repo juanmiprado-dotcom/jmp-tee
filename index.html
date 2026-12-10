@@ -19,11 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero_navy.jpg" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&family=Instrument+Serif&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./assets/vendor/three/three.module.min.js",
+  "three/addons/": "./assets/vendor/three/"
 } }
 </script>
 <!-- ===================== CORE STYLE (owner: merge lead) ===================== -->
@@ -935,6 +935,337 @@ html.noanim #view-shop .a-done{min-height:760px}
 </style>
 
 <!--/D:STYLE-->
+<!--BRAND--><style id="brand-style">
+/* ===================== BRAND LAYER (t105, ruler-mark rebrand) =====================
+   Loaded last: overrides every fragment. Tokens from the designer's README.
+   Fonts: Playfair Display italic (display), Barlow Condensed (labels, nav, buttons), Barlow (body), IBM Plex Mono (numbers in tools). */
+:root{
+  --beige:#EFE4D1; --paper-2:#F6EDDE; --charcoal:#1B1917; --stone:#71695E; --accent:#D6F500;
+  --paper:var(--beige); --bg:var(--beige); --studio:var(--paper-2); --studio-2:var(--paper-2);
+  --ink:var(--charcoal); --thread:var(--charcoal); --line:color-mix(in srgb,var(--charcoal) 16%,var(--beige));
+  --ink-2:color-mix(in srgb,var(--charcoal) 86%,var(--beige)); --muted:var(--stone); --faint:color-mix(in srgb,var(--stone) 82%,var(--beige));
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --font:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --track:.06em; --nav-h:62px;
+  --tex-beige:url("assets/brand/textures/beige-paper.png");
+  --tex-char:url("assets/brand/textures/charcoal-paper.png");
+  --ruler:url("assets/brand/textures/ruler-border.svg");
+  --stitch:repeating-linear-gradient(90deg,var(--stone) 0 5px,transparent 5px 10px);
+}
+html,body{background:var(--beige) var(--tex-beige) repeat;background-size:512px 512px;color:var(--ink);font-family:var(--font)}
+body{-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--charcoal)}
+
+/* ---- type ---- */
+.u,.b-lab,.a-ik,.a-cap,.a-inav a,.a-ileg a{font-family:var(--label);letter-spacing:var(--track);text-transform:uppercase;font-weight:600}
+h1,h2,.a-h,.a-ih,.a-listhead h1,.b-title,.c-title,.d-title{font-family:var(--display);font-style:italic;font-weight:400;letter-spacing:-.005em}
+#view-backend h1,#view-supplier h1,#view-style h1{font-family:var(--display);font-style:italic;font-weight:400}
+
+/* ---- buttons and links ---- */
+.btn,button.btn,a.btn{font-family:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--charcoal);color:var(--paper-2);border:1px solid var(--charcoal);border-radius:0}
+.btn:hover{background:#000}
+.a-link,.b-link{font-family:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink)}
+.btn-arrow,#view-shop a.btn-arrow{display:inline-flex;align-items:stretch;height:48px;background:var(--paper-2);color:var(--charcoal);text-decoration:none;font-family:var(--label);font-weight:600;font-size:19px;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn-arrow span,#view-shop a.btn-arrow span{display:flex;align-items:center;padding:0 26px}
+.btn-arrow b,#view-shop a.btn-arrow b{display:flex;align-items:center;justify-content:center;width:52px;background:var(--accent);color:var(--charcoal)}
+.btn-arrow:hover b{filter:brightness(.95)}
+.btn-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---- header: charcoal bar ---- */
+#nav,body[data-hero] #nav{background:var(--charcoal) var(--tex-char) repeat!important;background-size:512px 512px!important;color:var(--paper-2)!important;border-bottom:1px solid #000!important;backdrop-filter:none!important;height:var(--nav-h)}
+#nav::after,#nav::before{display:none!important}
+#nav .logo{color:var(--paper-2)}
+#nav .logo svg{height:24px;width:auto}
+#nav .links{gap:clamp(14px,2.4vw,40px)}
+#nav .links a{font-family:var(--label);font-weight:500;font-size:16px;letter-spacing:.02em;text-transform:none;color:var(--paper-2)}
+#nav .links a::after{background:var(--accent)!important;height:2px!important;bottom:-2px}
+#nav .links a.on::after{transform:scaleX(1)}
+#nav .nav-bag{display:inline-flex;align-items:center;gap:8px;margin-left:clamp(8px,2vw,28px)}
+#nav .nav-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+#nav .nav-int{border-left-color:rgba(246,237,222,.22)!important;gap:clamp(10px,1.4vw,18px)!important}
+#nav .nav-int a{font-size:11px!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:rgba(246,237,222,.62)!important}
+#nav .nav-tag{font-family:var(--label);color:rgba(246,237,222,.5)!important;border-color:rgba(246,237,222,.28)!important;background:none!important}
+@media (max-width:1100px){#nav .nav-x{display:none}}
+@media (max-width:600px){#nav .links a{font-size:14px}#nav .logo svg{height:18px}#nav .nav-bag{margin-left:4px}}
+
+/* ---- home ---- */
+#view-shop #a-home{padding-top:var(--nav-h)}
+.h-hero{background:var(--charcoal) var(--tex-char);background-size:512px 512px}
+.h-frame{position:relative;max-width:1752px;margin:0 auto;aspect-ratio:1752/897;overflow:hidden;color:var(--paper-2)}
+.h-pic,.h-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.h-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,10,.72) 0,rgba(12,11,10,.38) 34%,rgba(12,11,10,0) 56%);pointer-events:none}
+.h-over{position:absolute;right:4.2%;top:9%;width:15.5%;height:auto;opacity:.92;z-index:1;pointer-events:none}
+.h-copy{position:absolute;left:5.5%;top:50%;transform:translateY(-50%);z-index:2;max-width:44%}
+.h-title{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(34px,4.1vw,76px);line-height:1.04;margin:0;color:var(--paper-2)}
+.h-bar{display:block;width:clamp(30px,2.6vw,48px);height:4px;background:var(--accent);margin:clamp(14px,1.6vw,26px) 0}
+.h-sub{font-family:var(--display);font-size:clamp(16px,1.35vw,24px);line-height:1.35;margin:0 0 clamp(20px,2.2vw,38px);color:var(--paper-2)}
+.h-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1752px;margin:12px auto 0;padding:0 12px}
+.h-tile{margin:0;aspect-ratio:1/1;max-height:512px;overflow:hidden;background:var(--charcoal) var(--tex-char);background-size:512px 512px;display:grid;place-items:center;border-radius:2px}
+.h-tile img{display:block;width:100%;height:100%;max-width:512px;max-height:512px;object-fit:cover}
+.h-tile .h-native{width:256px;height:258px;max-width:100%;object-fit:cover;object-position:0 0}
+.h-strip{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;max-width:1752px;margin:12px auto 0;padding:0 12px}
+.h-card{background:var(--paper-2) var(--tex-beige);background-size:512px 512px;border:1px solid var(--line);border-radius:2px;display:flex;align-items:center;gap:clamp(16px,2.4vw,40px);padding:clamp(18px,2vw,30px) clamp(18px,2.4vw,36px);color:var(--ink);text-decoration:none;min-height:128px}
+.h-h2{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(26px,2.5vw,42px);margin:0;white-space:nowrap}
+.h-steps{display:flex;list-style:none;margin:0;padding:0;flex:1;justify-content:space-around}
+.h-steps li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(8px,1.4vw,24px);border-left:1px solid var(--line)}
+.h-steps li:first-child{border-left:0}
+.h-steps img{width:clamp(56px,5vw,84px);height:auto}
+.h-steps span{font-family:var(--label);font-weight:600;font-size:clamp(14px,1.1vw,18px);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.h-steps b{font-weight:600;margin-right:1.1em}
+.h-coll .h-tees{display:flex;gap:clamp(6px,.8vw,14px);flex:1}
+.h-tees a{flex:1;max-width:120px;aspect-ratio:1/1;display:block}
+.h-tees img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px rgba(27,25,23,.18))}
+.h-more{color:var(--ink);display:flex}
+.h-more svg{width:30px;height:30px;color:var(--charcoal)}
+.h-more:hover svg{color:#000}
+.h-banner{max-width:1752px;margin:12px auto 0;padding:0 12px}
+.h-banner img{display:block;width:100%;max-width:1501px;height:auto;margin:0 auto;background:var(--charcoal)}
+.h-banner{background:none}
+@media (min-width:1502px){.h-banner{background:var(--charcoal) var(--tex-char);background-size:512px 512px;padding:0;max-width:1728px}.h-banner img{max-width:1501px}}
+@media (max-width:1100px){.h-strip{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .h-frame{aspect-ratio:auto}
+  .h-pic{aspect-ratio:850/897;height:auto}
+  .h-frame::after{display:none}
+  .h-over{display:none}
+  .h-copy{position:static;transform:none;max-width:none;background:var(--paper-2) var(--tex-beige);background-size:512px;color:var(--ink);padding:22px 16px 26px}
+  .h-title,.h-sub{color:var(--ink)}
+  .h-title{font-size:34px}
+  .h-sub{font-size:17px}
+  .btn-arrow{background:var(--paper-2);border:1px solid var(--charcoal)}
+  .h-tiles{grid-template-columns:1fr 1fr;padding:0 8px;gap:8px}
+  .h-tiles .h-tile:first-child{grid-column:1/-1;max-height:none}
+  .h-strip{padding:0 8px;gap:8px}
+  .h-card{flex-direction:column;align-items:flex-start}
+  .h-steps{width:100%}
+  .h-steps li{padding:0 6px}
+  .h-steps span{font-size:13px;white-space:normal;text-align:center}
+  .h-coll .h-tees{width:100%}
+  .h-more{align-self:flex-end}
+  .h-banner{padding:0 8px}
+}
+
+/* ---- shop pages: cards, product, bag, checkout, info ---- */
+#view-shop{--a-st:var(--paper-2)}
+#view-shop .a-card .a-cimg,#view-shop .a-gal>*{background:var(--paper-2)}
+#view-shop .a-info{background:var(--paper-2) var(--tex-beige);background-size:512px;border:1px solid var(--line);padding:clamp(24px,4vw,56px)}
+#view-shop .a-ifig-n img{width:auto!important;max-width:100%!important;height:auto!important;display:block;margin:0 auto}
+#view-shop .a-steps .ico-b{width:84px;height:auto;display:block;margin-bottom:12px}
+#view-shop .a-drawer{background:var(--paper-2) var(--tex-beige);background-size:512px}
+#view-shop input,#view-shop select,#view-shop textarea,footer#foot input{border-radius:0;border-color:var(--ink)!important;background:var(--paper-2);font-family:var(--font)}
+.a-sw.b-sel,.a-fitb.b-sel,[aria-pressed="true"].a-opt{outline-color:var(--charcoal)}
+
+/* the fit switch, everywhere: active = accent */
+#view-shop [role="tablist"] button[aria-selected="true"],#view-shop .a-seg .on,#view-shop .a-fsel .on{background:var(--accent)!important;color:var(--charcoal)!important;border-color:var(--charcoal)!important}
+
+/* ---- Your Fit ---- */
+#view-avatar{background:var(--paper-2) var(--tex-beige);background-size:512px 512px}
+#view-avatar .b-stage{background:radial-gradient(ellipse 46% 54% at 40% 52%,rgba(255,255,255,.55),rgba(246,237,222,0) 70%)}
+#view-avatar .b-panel{background:var(--paper-2) var(--tex-beige);background-size:512px 512px;border:1px solid var(--line);padding:26px 28px!important;bottom:auto!important;top:calc(var(--nav-h) + 24px)!important;max-height:calc(100% - var(--nav-h) - 48px);width:min(400px,34vw)!important;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+#view-avatar .b-title{font-family:var(--label)!important;font-style:normal!important;font-weight:600!important;font-size:30px!important;letter-spacing:.06em;text-transform:uppercase;text-align:right;margin:0 0 22px!important}
+#view-avatar .b-lab{display:flex;justify-content:space-between;font-size:18px;font-weight:600;color:var(--ink)}
+#view-avatar .b-val{font-family:var(--label);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:none;color:var(--ink)}
+#view-avatar .b-row{margin:0 0 16px!important;padding-bottom:6px}
+#view-avatar input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:4px 0 0}
+#view-avatar input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--charcoal) 0 var(--pct,50%),var(--line) var(--pct,50%))}
+#view-avatar input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+#view-avatar input[type=range]::-moz-range-progress{height:2px;background:var(--charcoal)}
+#view-avatar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--paper-2);border:2px solid var(--charcoal);margin-top:-6.5px}
+#view-avatar input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--paper-2);border:2px solid var(--charcoal)}
+#view-avatar input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#view-avatar .b-size{border-top-color:var(--line)!important}
+#view-avatar .b-fits{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;margin:6px 0 8px!important}
+#view-avatar .b-fits::before{content:"Fit";grid-column:1/-1;font-family:var(--label);font-weight:600;font-size:18px;letter-spacing:var(--track);text-transform:uppercase;color:var(--ink)}
+#view-avatar .b-fit{border:1px solid var(--charcoal)!important;padding:9px 0!important;font-family:var(--label);font-weight:600;font-size:16px!important;letter-spacing:.08em;color:var(--ink)!important;background:transparent!important;text-align:center}
+#view-avatar .b-fit::after{display:none!important}
+#view-avatar .b-fit.b-sel{background:var(--accent)!important;color:var(--charcoal)!important}
+#view-avatar .b-name{display:grid!important;grid-template-columns:auto 1fr;align-items:center;gap:16px}
+#view-avatar .b-name .u{font-size:18px;color:var(--ink)}
+#view-avatar .b-name input{border:1px solid var(--charcoal)!important;background:transparent;padding:8px 12px;font-family:var(--label);font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+#view-avatar .btn-go{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-width:260px;height:50px;padding:0 20px;font-size:18px}
+#view-avatar .btn-go svg{color:var(--accent)}
+#view-avatar .b-hint{font-family:var(--label);font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--ink)}
+#view-avatar .b-hint span{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+#view-avatar .b-rot{color:var(--ink)}
+#view-avatar #core-fitcmp figure img{border-color:var(--line)!important}
+@media (max-width:900px){#view-avatar .b-panel{width:auto!important;max-height:none;top:auto!important;border-left:0;border-right:0}}
+
+/* ---- internal tools keep their layout, take the palette ---- */
+#view-backend,#view-supplier,#view-style{background:var(--beige) var(--tex-beige);background-size:512px}
+
+/* ---- footer ---- */
+footer#foot{background:var(--charcoal) var(--tex-char) repeat;background-size:512px 512px;color:rgba(246,237,222,.82);border-top:0}
+footer#foot::before{background:var(--ruler) repeat-x left top!important;background-size:100px 15px!important;filter:invert(.92);opacity:.55;height:15px!important}
+footer#foot a{color:rgba(246,237,222,.82)}
+footer#foot a:hover{color:var(--paper-2)}
+footer#foot .u,footer#foot .f-tagline{color:var(--paper-2)}
+footer#foot .f-tagline{font-family:var(--display);font-style:italic}
+footer#foot .f-logo{color:var(--paper-2)}
+footer#foot .btn{background:var(--accent);color:var(--charcoal);border-color:var(--accent)}
+footer#foot input{background:transparent!important;color:var(--paper-2);border-color:rgba(246,237,222,.5)!important}
+footer#foot .f-bottom{border-top-color:rgba(246,237,222,.16)}
+footer#foot .nav-tag{color:rgba(246,237,222,.55);border-color:rgba(246,237,222,.3)}
+
+/* ---- the measuring-tape border component ---- */
+.tape-rule{height:15px;background:var(--ruler) repeat-x left top;background-size:100px 15px}
+
+#nav #bag-count{font-family:inherit;letter-spacing:0}
+#view-shop a.btn-arrow{color:var(--charcoal)!important;border:0}
+#view-shop a.btn-arrow:hover{color:var(--charcoal)}
+
+/* ---- phone header: logo, bag, menu ---- */
+#nav .nav-mbag,#nav .nav-menu{display:none}
+@media (max-width:760px){
+  #nav{justify-content:flex-start;gap:0}
+  #nav .logo{margin-right:auto}
+  #nav .nav-mbag{display:inline-flex;align-items:center;gap:7px;color:var(--paper-2);font-family:var(--label);font-weight:500;font-size:15px;padding:0 10px;min-height:44px;text-decoration:none}
+  #nav .nav-menu{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:0;padding:0 10px;cursor:pointer}
+  #nav .nav-menu i{display:block;height:2px;background:var(--paper-2);transition:transform var(--t-fast) var(--ease),opacity var(--t-fast)}
+  #nav.m-open .nav-menu i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  #nav.m-open .nav-menu i:nth-child(2){opacity:0}
+  #nav.m-open .nav-menu i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  #nav .links{display:none!important;position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch!important;gap:0!important;background:var(--charcoal) var(--tex-char);background-size:512px;padding:8px 16px 18px;border-bottom:1px solid #000}
+  #nav.m-open .links{display:flex!important}
+  #nav .links a{font-size:20px!important;padding:12px 0!important;justify-content:flex-start!important;border-bottom:1px solid rgba(246,237,222,.12)}
+  #nav .links a::after{display:none}
+  #nav .nl-l{display:inline!important}#nav .nl-s{display:none!important}
+  #nav .nav-x{display:flex!important}
+  #nav .nav-bag{display:none!important}
+  #nav .nav-int{display:flex!important;flex-direction:column;align-items:stretch;border-left:0!important;padding:10px 0 0!important;margin:0!important;gap:0!important;position:static!important}
+  #nav .nav-int .nav-tag{position:static!important;transform:none!important;align-self:flex-start;margin:6px 0}
+  #nav .nav-int a{font-size:13px!important;border-bottom:0}
+}
+#nav #bag-count{margin:0;padding:0}
+@media (max-width:760px){.h-tiles .h-tile:first-child{max-width:340px;justify-self:center;width:100%}}
+
+/* Your Fit: FIT and INITIALS rows always visible (the reference order), show/hide t-shirt is a small secondary link */
+#view-avatar .b-tee{display:block!important}
+#view-avatar #b-show,#view-avatar #b-hide{background:none!important;border:0!important;color:var(--muted)!important;font-size:12px!important;padding:0!important;min-width:0!important;height:auto!important;text-decoration:underline;text-underline-offset:3px;order:3}
+#view-avatar.b-teeon #b-show{display:none!important}
+#view-avatar:not(.b-teeon) #b-hide{display:none!important}
+#view-avatar .b-acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+#view-avatar .b-only-tee#b-bag{display:inline-flex!important}
+
+/* Your Fit: the lower legs fade into the paper, like the reference */
+@media (min-width:901px){#view-avatar #b-cv{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 74%,transparent 95%)!important;mask-image:linear-gradient(to bottom,#000 0,#000 74%,transparent 95%)!important}}
+
+/* ===================== DARK, SIMPLE (Juan, 9 Dec): near-black base, cream only for text and hairlines,
+   lime only on the main CTA, no textures or stripes, fewer words, more air ===================== */
+:root{
+  --beige:#1B1917; --paper-2:#211E1B; --bg:#1B1917; --paper:#1B1917; --studio:#211E1B; --studio-2:#211E1B;
+  --ink:#EFE4D1; --ink-2:rgba(239,228,209,.86); --muted:rgba(239,228,209,.58); --faint:rgba(239,228,209,.4);
+  --line:rgba(239,228,209,.14); --thread:#EFE4D1;
+  --tex-beige:none; --tex-char:none;
+}
+html,body{background:#1B1917!important;color:var(--ink)}
+.u,.b-lab,.a-ik,.a-cap,.a-inav a,.a-ileg a{letter-spacing:.14em}
+/* header: flat, one hairline */
+#nav,body[data-hero] #nav{background:#1B1917!important;border-bottom:1px solid rgba(239,228,209,.1)!important}
+#nav .links a::after{background:var(--ink)!important;height:1px!important}
+#nav .nav-dot{background:var(--ink);width:6px;height:6px;opacity:.7}
+#nav .links a{font-weight:400;letter-spacing:.06em}
+/* home */
+.h-hero{background:#1B1917}
+.h-frame::after{background:linear-gradient(90deg,rgba(15,14,13,.82) 0,rgba(15,14,13,.45) 36%,rgba(15,14,13,0) 60%)}
+.h-bar{background:var(--ink);height:1px;width:56px;opacity:.6}
+.h-title{font-size:clamp(34px,3.6vw,66px)}
+.h-sub{font-family:var(--label);font-size:clamp(13px,1vw,15px);letter-spacing:.16em;text-transform:uppercase;opacity:.8;margin-bottom:clamp(22px,2.4vw,40px)}
+.btn-arrow,#view-shop a.btn-arrow{background:transparent!important;color:var(--ink)!important;border:1px solid rgba(239,228,209,.55)!important;box-shadow:none;font-size:15px;letter-spacing:.16em;height:50px}
+.btn-arrow b,#view-shop a.btn-arrow b{background:var(--accent)!important;color:#1B1917!important;width:50px}
+.h-tiles{gap:2px;margin-top:2px;padding:0}
+.h-tile{border-radius:0;background:#211E1B}
+.h-tile img,.h-tile .h-native{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}
+.h-strip{gap:2px;margin-top:2px;padding:0}
+.h-card{background:#1B1917!important;border:0!important;border-radius:0;padding:clamp(40px,5vw,84px) clamp(24px,4vw,64px);min-height:0}
+.h-h2{font-size:clamp(26px,2.2vw,38px)}
+.h-steps li{border-left-color:var(--line)}
+.h-steps img{filter:invert(.92) sepia(.15);opacity:.9;width:clamp(48px,4vw,68px)}
+.h-steps span{font-size:12px;letter-spacing:.2em;font-weight:500;color:var(--ink)}
+.h-tees a{background:#2A2622;border-radius:50%;padding:8px}
+.h-more svg{color:var(--ink)!important}
+#view-shop #a-home{padding-bottom:0}
+@media (max-width:760px){.h-copy{background:#1B1917!important;color:var(--ink)}.h-title,.h-sub{color:var(--ink)}.btn-arrow{background:transparent!important}}
+/* shop pages, info, drawer */
+#view-shop{--a-st:#211E1B}
+#view-shop .a-info{background:#211E1B!important;border-color:var(--line)!important}
+#view-shop .a-drawer{background:#211E1B!important}
+#view-shop input,#view-shop select,#view-shop textarea{background:transparent!important;color:var(--ink);border-color:rgba(239,228,209,.4)!important}
+.btn,button.btn,a.btn{background:var(--ink);color:#1B1917;border-color:var(--ink)}
+.btn:hover{background:#fff}
+/* Your Fit: same dark, simple style; lime only on the save arrow */
+#view-avatar{background:#1B1917!important}
+#view-avatar .b-stage{background:radial-gradient(ellipse 40% 50% at 40% 48%,rgba(239,228,209,.06),rgba(0,0,0,0) 70%)}
+#view-avatar .b-panel{background:#211E1B!important;border:1px solid var(--line)!important;box-shadow:none}
+#view-avatar .b-title{font-weight:500!important;letter-spacing:.18em!important;font-size:22px!important}
+#view-avatar .b-lab,#view-avatar .b-val,#view-avatar .b-name .u,#view-avatar .b-fits::before{font-size:14px!important;letter-spacing:.14em;color:var(--ink)}
+#view-avatar input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--ink) 0 var(--pct,50%),rgba(239,228,209,.2) var(--pct,50%))}
+#view-avatar input[type=range]::-webkit-slider-thumb{background:#211E1B;border-color:var(--ink)}
+#view-avatar .b-fit{border-color:rgba(239,228,209,.45)!important;color:var(--ink)!important;font-size:13px!important;letter-spacing:.16em}
+#view-avatar .b-fit.b-sel{background:var(--ink)!important;color:#1B1917!important;border-color:var(--ink)!important}
+#view-avatar .b-name input{border-color:rgba(239,228,209,.45)!important;color:var(--ink);font-size:15px}
+#view-avatar .btn-go{background:var(--ink)!important;color:#1B1917!important;border-color:var(--ink)!important;font-size:14px;letter-spacing:.16em}
+#view-avatar .btn-go svg{color:#1B1917}
+#view-avatar .btn-go{position:relative}
+#view-avatar .btn-go::after{content:"";position:absolute;right:20px;bottom:12px;width:22px;height:2px;background:var(--accent)}
+#view-avatar .b-hint,#view-avatar .b-rot{color:var(--muted)!important}
+#view-avatar .b-fitd,#view-avatar #core-fitcmp,#view-avatar .b-slab,#view-avatar .b-swn{display:none!important}
+#view-avatar .b-sws{margin:14px 0 18px}
+/* internal tools keep their layout, quiet on dark */
+#view-backend,#view-supplier,#view-style{background:#1B1917!important;color:var(--ink)}
+/* footer: plain, quiet */
+footer#foot{background:#141210!important;color:var(--muted)}
+footer#foot::before{display:none!important}
+footer#foot .f-about p:not(.f-tagline),footer#foot .f-mut{display:none}
+footer#foot .btn{background:var(--ink);color:#1B1917;border-color:var(--ink)}
+/* dark theme: everything that used the paper colour as text now uses cream */
+#nav,#nav .logo,#nav .links a,#nav .nav-mbag,#nav .nav-menu i{color:#EFE4D1!important}
+#nav .nav-menu i{background:#EFE4D1!important}
+#nav .nav-int a,#nav .nav-tag{color:rgba(239,228,209,.5)!important;border-color:rgba(239,228,209,.25)!important}
+.h-frame,.h-title,.h-sub{color:#EFE4D1!important}
+footer#foot .f-logo,footer#foot .u,footer#foot .f-tagline,footer#foot a{color:rgba(239,228,209,.8)!important}
+footer#foot .f-tagline{color:#EFE4D1!important}
+
+/* polish (TOWER qa3): equal thin dark seams, full-bleed phone tiles, left-aligned compact phone footer */
+.h-tiles{background:#1B1917}
+.h-tile img{transform:scale(1.012)}
+@media (max-width:760px){
+  .h-tiles{padding:0!important;gap:2px!important}
+  .h-tiles .h-tile:first-child{max-width:none!important;justify-self:stretch!important}
+  footer#foot .f-col{align-items:flex-start!important;gap:2px!important}
+  footer#foot .f-col a{justify-content:flex-start!important;min-height:34px!important;padding:0!important}
+}
+/* dark theme contrast fixes: product fit toggle, swatches on black, faint form labels */
+#view-shop .a-ft{color:var(--ink)!important;border-color:rgba(239,228,209,.4)!important;background:transparent!important}
+#view-shop .a-ft.on{background:#EFE4D1!important;color:#1B1917!important;border-color:#EFE4D1!important}
+#view-shop .a-sw::before,#view-avatar .b-sw::before{box-shadow:inset 0 0 0 1px rgba(239,228,209,.35)!important}
+:root{--muted:rgba(239,228,209,.66)}
+#view-shop label,#view-shop .a-f .u,#view-shop .a-lab .u{color:rgba(239,228,209,.66)!important}
+
+#view-shop .a-steps .ico-b{filter:invert(.92) sepia(.15)}
+/* info pages: flat, clear of the header; supplier fit switch readable on dark */
+#view-shop .a-info{background:transparent!important;border:0!important;padding:calc(var(--nav-h) + clamp(40px,6vw,88px)) var(--gut) clamp(64px,8vw,112px)!important}
+#view-supplier .d-fit{grid-template-columns:repeat(2,1fr)!important}
+#view-supplier .d-fit button{color:var(--ink)!important}
+#view-supplier .d-fit button[aria-checked="true"]{background:#EFE4D1!important;color:#1B1917!important}
+#view-supplier .d-fit button[aria-checked="true"] span{color:rgba(27,25,23,.6)!important}
+
+:root{--faint:rgba(239,228,209,.52)}
+
+/* r4 polish (t105, 10 Dec 2026): fit row 2 cols, readable checkout labels, delivery row, size-engine tag, phone rotate hint */
+#view-shop .a-fts{grid-template-columns:repeat(2,1fr)!important}
+#view-shop .a-co h2,#view-shop .a-cos h2{font-family:var(--label)!important;font-style:normal!important;font-weight:600!important;font-size:12px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:rgba(239,228,209,.72)!important}
+#view-shop .a-dl>span{display:inline-flex!important;align-items:center;gap:10px}
+#view-shop .a-boxthumb{width:40px!important;height:40px!important;object-fit:cover;flex:none}
+#view-backend .c-seltag{background:#EFE4D1!important;color:#1B1917!important}
+@media (max-width:760px){#view-avatar .b-hint{bottom:auto!important;top:14px!important;font-size:12px!important;gap:12px!important}#view-avatar .b-hint span{flex-direction:row!important}}
+
+/* r4: tee switch hidden while the 3D tee is off; footer straight after content on short pages */
+#view-avatar.b-teeoff #b-show,#view-avatar.b-teeoff #b-hide{display:none!important}
+.view{min-height:0!important}
+html{background:#141210!important}
+body{background:#1B1917}
+</style><!--/BRAND-->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -948,10 +1279,14 @@ html.noanim #view-shop .a-done{min-height:760px}
 </defs></svg>
 <nav id="nav">
   <button class="logo" data-go="shop" aria-label="Home"><span id="logo-slot"></span></button>
-  <div class="links">
+  <a class="nav-mbag" href="#shop/bag" aria-label="Bag"><span>Bag</span><i class="nav-dot" aria-hidden="true"></i></a>
+  <button class="nav-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
+  <div class="links" id="nav-links">
     <a href="#shop/list" data-nav="shop">Shop</a>
-    <a href="#avatar" data-nav="avatar"><span class="nl-l">Your fit</span><span class="nl-s">Fit</span></a>
-    <a href="#shop/bag" data-nav="bag">Bag (<span id="bag-count">0</span>)</a>
+    <a href="#avatar" data-nav="avatar"><span class="nl-l">Your Fit</span><span class="nl-s">Fit</span></a>
+    <a href="#shop/how" data-nav="how" class="nav-x">The Process</a>
+    <a href="#shop/journal" data-nav="journal" class="nav-x">Journal</a>
+    <a href="#shop/bag" data-nav="bag" class="nav-bag">Bag (<span id="bag-count">0</span>)<i class="nav-dot" aria-hidden="true"></i></a>
     <span class="nav-int" role="group" aria-label="Internal tools"><span class="nav-tag" aria-hidden="true">Internal</span>
       <a href="#backend" data-nav="backend"><span class="nl-l">Size engine</span><span class="nl-s">Sizes</span></a>
       <a href="#supplier" data-nav="supplier"><span class="nl-l">Send to supplier</span><span class="nl-s">Supplier</span></a>
@@ -979,11 +1314,11 @@ html.noanim #view-shop .a-done{min-height:760px}
     </div>
     <p class="b-load" id="b-load" aria-label="Loading"></p>
     <div class="b-fallback"><p>Your browser cannot show the 3D view. Your measures and size still work below.</p></div>
-    <div class="b-hint u"><span><i></i>Drag to turn</span><button class="b-play u" id="b-play" type="button">Pause</button></div>
+    <div class="b-hint u"><span><svg class="b-rot" viewBox="0 0 48 20" width="44" height="18" aria-hidden="true"><path d="M8 6c-4 2-5 5-1 7 6 3 28 3 34 0 4-2 3-5-1-7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 9 8 6 11 9M37 9l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Drag to rotate</span><button class="b-play u" id="b-play" type="button">Pause</button></div>
   </div>
   <aside class="b-panel" id="b-panel">
-    <p class="u b-kick">Your fit</p>
-    <h1 class="b-title">Three measures.<br>One shirt.</h1>
+    <p class="u b-kick" hidden>Your fit</p>
+    <h1 class="b-title">Your Fit</h1>
     <div class="b-meas">
       <label class="b-row" data-m="biceps"><span class="b-lab"><span>Biceps</span><span class="b-val"><span id="b-v-biceps">31</span> cm</span></span>
         <input type="range" id="b-r-biceps" step="1" aria-label="Biceps in cm"><span class="b-guide">Round the relaxed upper arm, at its widest.</span></label>
@@ -1002,11 +1337,11 @@ html.noanim #view-shop .a-done{min-height:760px}
       <p class="b-fitd" id="b-fitd"></p>
       <div class="b-sws" aria-label="Colour"></div>
       <p class="b-swn" id="b-swn"></p>
-      <label class="b-name"><span class="u">Name on the tag</span><input id="b-name" maxlength="5" autocomplete="off" spellcheck="false" placeholder="F.S.B"></label>
+      <label class="b-name"><span class="u">Initials</span><input id="b-name" maxlength="5" autocomplete="off" spellcheck="false" placeholder="J.M.P."></label>
     </div>
     <div class="b-acts">
       <button class="btn b-no-tee" id="b-show" type="button">Show t-shirt</button>
-      <button class="btn b-only-tee" id="b-bag" type="button">Add to bag</button>
+      <button class="btn btn-go b-only-tee" id="b-bag" type="button"><span>Save &amp; continue</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
       <button class="b-link b-only-tee" id="b-hide" type="button">Hide t-shirt</button>
       <button class="b-link" id="b-reset" type="button">Reset</button>
     </div>
@@ -1150,11 +1485,10 @@ html.noanim #view-shop .a-done{min-height:760px}
       <p class="f-mut">Atelier · designed in Spain, sewn in Portugal.</p>
     </div>
     <nav class="f-col" aria-label="Shop"><span class="u"><svg class="ico"><use href="#i-ruler"/></svg>Shop</span><a href="#shop/list">The T-shirt</a><a href="#avatar">Size guide · Your fit</a><a href="#shop/how">How it works</a><a href="#shop/about">About</a></nav>
-    <nav class="f-col" aria-label="Help"><span class="u"><svg class="ico"><use href="#i-spool"/></svg>Help</span><a href="#shop/shipping">Shipping &amp; returns</a><a href="#shop/faq">FAQ</a><a href="mailto:hola@example.com">Contact</a></nav>
+    <nav class="f-col" aria-label="Help"><span class="u"><svg class="ico"><use href="#i-spool"/></svg>Help</span><a href="#shop/shipping">Shipping &amp; returns</a><a href="#shop/faq">FAQ</a></nav>
     <div class="f-col f-news"><span class="u"><svg class="ico"><use href="#i-box"/></svg>Newsletter</span>
       <form id="f-news" novalidate><label class="f-sr" for="f-email">Email</label><input id="f-email" type="email" placeholder="Your email" autocomplete="email"><button class="btn" type="submit">Join</button></form>
       <p class="f-mut" id="f-news-msg" aria-live="polite">New colours and drops, a few times a year.</p>
-      <div class="f-social"><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3v11.2a3.3 3.3 0 1 1-2.6-3.2V8.3A6 6 0 1 0 17 14V8.6a6.6 6.6 0 0 0 4 1.3V7.2A4 4 0 0 1 17 3h-3z" fill="currentColor"/></svg></a><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="7" y="10" width="2" height="7" fill="currentColor"/><circle cx="8" cy="7.2" r="1.2" fill="currentColor"/><path d="M11.5 10h1.9v1c.4-.7 1.3-1.2 2.4-1.2 1.9 0 2.7 1.2 2.7 3.2V17h-2v-3.6c0-1.1-.4-1.7-1.3-1.7s-1.6.6-1.6 1.7V17h-2.1z" fill="currentColor"/></svg></a></div>
     </div>
   </div>
   <div class="f-bottom">
@@ -1199,18 +1533,10 @@ const JMP=window.JMP={
     const no=b*6+w*2+c+1;
     return {no,back:b,waist:w,biceps:c,code:BACK_NAMES[b]+'-'+WAIST_NAMES[w][0]+(c?'+':''),label:BACK_NAMES[b]+' · '+WAIST_NAMES[w]+' · '+BICEPS_NAMES[c]+' arm',flags};},
   /* logo: tape ticks only, 1 long every 5 short. returns SVG string */
-  logoSVG(h,n,thread){h=h||18;n=n||11;const gap=h*.34,w=Math.max(1,h*.075);let t='';
-    for(let i=0;i<n;i++){const L=i%5===0;t+='<rect x="'+(i*gap).toFixed(2)+'" y="0" width="'+w.toFixed(2)+'" height="'+(L?h:h*.5).toFixed(2)+'" fill="currentColor"/>';}
-    const x0=(n-1)*gap+w/2, nx=x0+h*.55, ny=h*.86, L=h*1.05, ang=-.32, ex=nx+Math.cos(ang)*L, ey=ny+Math.sin(ang)*L, W=x0+h*1.75;
-    const c=thread||'currentColor', sw=(w*.62).toFixed(2);
-    /* thread: from the foot of the last long tick, one soft loop, into the needle eye */
-    t+='<path d="M'+x0.toFixed(2)+' '+h.toFixed(2)+' C'+(x0+h*.05).toFixed(2)+' '+(h*1.18).toFixed(2)+' '+(nx-h*.3).toFixed(2)+' '+(h*1.12).toFixed(2)+' '+nx.toFixed(2)+' '+ny.toFixed(2)+'" fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linecap="round"/>';
-    /* needle: hairline shaft with a sharp point and an open eye */
-    const px=ex+Math.cos(ang)*h*.12, py=ey+Math.sin(ang)*h*.12;
-    t+='<path d="M'+nx.toFixed(2)+' '+ny.toFixed(2)+' L'+px.toFixed(2)+' '+py.toFixed(2)+'" stroke="currentColor" stroke-width="'+(w*.9).toFixed(2)+'" stroke-linecap="round"/>';
-    t+='<ellipse cx="'+(nx+Math.cos(ang)*h*.16).toFixed(2)+'" cy="'+(ny+Math.sin(ang)*h*.16).toFixed(2)+'" rx="'+(h*.11).toFixed(2)+'" ry="'+(w*.42).toFixed(2)+'" transform="rotate('+(ang*57.3).toFixed(1)+' '+(nx+Math.cos(ang)*h*.16).toFixed(2)+' '+(ny+Math.sin(ang)*h*.16).toFixed(2)+')" fill="var(--bg,#fff)" stroke="currentColor" stroke-width="'+(w*.45).toFixed(2)+'"/>';
-    const H=(h*1.22).toFixed(2);
-    return '<svg class="logo-svg" width="'+W.toFixed(1)+'" height="'+H+'" viewBox="0 0 '+W.toFixed(2)+' '+H+'" aria-hidden="true">'+t+'</svg>';},
+  logoSVG(h,n){h=h||18;n=11;const sc=h/30,w=2.6*sc;let t='';
+    for(let k=0;k<n;k++){const x=(5+k*10)*sc,L=k%5===0;t+='<rect x="'+(x-w/2).toFixed(2)+'" y="0" width="'+w.toFixed(2)+'" height="'+((L?30:15)*sc).toFixed(2)+'" fill="currentColor"/>';}
+    const W=(110*sc).toFixed(1),H=(30*sc).toFixed(1);
+    return '<svg class="logo-svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+t+'</svg>';},
   registerView(id,handlers){views[id]=handlers;if(current===id&&handlers.enter){const r=JMP.route().split('?')[0].split('/');handlers.enter(r.slice(1).join('/'),{changed:true});}},
   go(route){location.hash='#'+route;},
   route(){return (location.hash||'#shop').slice(1);},
@@ -1241,6 +1567,12 @@ window.addEventListener('jmp:change',bagCount);
 /* route immediately (sections are already parsed above this script); views registered later get enter() on registration */
 if(JMP.shot)document.documentElement.classList.add('noanim');
 document.getElementById('logo-slot').innerHTML=JMP.logoSVG(18,11,'var(--thread)');
+{const nav=document.getElementById('nav'),mb=nav.querySelector('.nav-menu');
+ const setOpen=o=>{nav.classList.toggle('m-open',o);mb.setAttribute('aria-expanded',o);};
+ mb.addEventListener('click',()=>setOpen(!nav.classList.contains('m-open')));
+ nav.querySelector('.links').addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
+ window.addEventListener('hashchange',()=>setOpen(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('m-open')){setOpen(false);mb.focus();}});}
 document.getElementById('foot-logo').innerHTML=JMP.logoSVG(16,11,'var(--thread)');
 const fn=document.getElementById('f-news');if(fn)fn.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('f-email').value.trim();const m=document.getElementById('f-news-msg');
   m.textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?'Thanks. You are on the list (demo: nothing is stored or sent).':'Please enter a valid email.';});
@@ -1390,44 +1722,50 @@ const SLIDES=[
   {f:'hero_black_big.jpg',p:'30% 28%',mp:'22% 30%',side:'r',alt:'A man in the black t-shirt, studio portrait'}
 ];
 function renderHome(){
-  const el=$('#a-home'); const s=S();
-  heroIdx=Math.max(0,Math.min(2,parseInt(q().get('slide')||'0',10)||0));
-  const copy=`<span class="u">Made to measure</span><h1 class="a-h">Measured. Cut.<br>Sewn. For one.</h1>
-    <div class="a-hlinks"><a class="a-link" href="#shop/list">Shop</a><a class="a-link" href="#avatar">Find your fit</a></div>`;
+  const el=$('#a-home');
+  const arrow='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
   el.innerHTML=`
-  <header class="a-hero">
-    ${SLIDES.map((x,i)=>`<div class="a-slide ${x.side} ${i===heroIdx?'on':''}" data-i="${i}" ${i===heroIdx?'':'inert aria-hidden="true"'} style="--p:${x.p};--mp:${x.mp}">
-      <img src="${IMG(x.f)}" width="1672" height="941" alt="${esc(x.alt)}" ${i===0?'fetchpriority="high"':'decoding="async"'}><div class="a-hcopy">${copy}</div></div>`).join('')}
-    <div class="a-hdots">${SLIDES.map((x,i)=>`<button data-dot="${i}" aria-label="Image ${i+1} of ${SLIDES.length}" aria-pressed="${i===heroIdx}"></button>`).join('')}</div>
-  </header>
-  <div class="a-rows">
-    <div class="a-row a-r4 reveal">${COLS.map(c=>`
-      <a class="a-tile a-sq" href="#shop/product" data-col="${c}" style="background:${TEE[c].bg}">${teeFig(c,'','The T-shirt in '+cName(c))}<span class="a-cap u"><span>${cName(c)}</span><span>€49</span></span></a>`).join('')}
+  <section class="h-hero" aria-label="The made-to-measure t-shirt">
+    <div class="h-frame">
+      <picture class="h-pic">
+        <source media="(max-width:760px)" srcset="assets/brand/photos/hero-workshop-mobile.png" width="850" height="897">
+        <source type="image/webp" srcset="assets/brand/photos/hero-workshop.webp" width="1752" height="897">
+        <img src="assets/brand/photos/hero-workshop.png" width="1752" height="897" alt="A tailor cutting a t-shirt pattern with shears at a workshop bench, next to a sewing machine" fetchpriority="high">
+      </picture>
+      <img class="h-over" src="assets/brand/textures/pattern-cutting-overlay.svg" width="320" height="240" alt="" aria-hidden="true">
+      <div class="h-copy">
+        <h1 class="h-title">The<br>Made-to-Measure<br>T-Shirt.</h1>
+        <i class="h-bar" aria-hidden="true"></i>
+        <p class="h-sub">Cut to your measurements.</p>
+        <a class="btn-arrow" href="#avatar"><span>Find your fit</span><b>${arrow}</b></a>
+      </div>
     </div>
-    <div class="a-row a-r2 a-fits reveal">${['slim','normal'].map(f=>`
-      <a class="a-tile a-fit3 a-zoom" href="#shop/product" data-fit="${f}"><img src="${IMG('fit_'+f+'.jpg')}" width="976" height="1390" alt="${fName(f)} fit, worn" loading="lazy" decoding="async"><span class="a-cap u"><span>${fName(f)}</span><span>+${JMP.FITS[f].ease} cm</span></span></a>`).join('')}
+  </section>
+  <section class="h-tiles" aria-label="Details">
+    <figure class="h-tile"><img src="assets/brand/photos/tailoring-tools.png" width="512" height="512" alt="Tape measure, pattern paper, thread and an awl on the cutting table" loading="lazy" decoding="async"></figure>
+    <figure class="h-tile"><img src="assets/brand/photos/neck-label-2x.png" width="512" height="520" alt="The ruler-mark label inside the neck of a black t-shirt" loading="lazy" decoding="async"></figure>
+    <figure class="h-tile"><img src="assets/brand/photos/packaging-closed.png" width="512" height="512" alt="The black box with its made-to-measure band" loading="lazy" decoding="async"></figure>
+  </section>
+  <section class="h-strip">
+    <a class="h-card h-proc" href="#shop/how">
+      <h2 class="h-h2">The Process.</h2>
+      <ol class="h-steps">
+        <li><img src="assets/brand/icons/01-you-measure.svg" width="96" height="64" alt=""><span>Measure</span></li>
+        <li><img src="assets/brand/icons/02-we-build.svg" width="96" height="64" alt=""><span>Build</span></li>
+        <li><img src="assets/brand/icons/03-you-wear-it.svg" width="96" height="64" alt=""><span>Wear</span></li>
+      </ol>
+    </a>
+    <div class="h-card h-coll">
+      <h2 class="h-h2">The Collection.</h2>
+      <div class="h-tees">${COLS.map(c=>`<a href="#shop/product" data-col="${c}" aria-label="The T-shirt in ${cName(c)}"><img src="assets/brand/photos/tee-${c}-cut.png" width="512" height="512" alt="" loading="lazy" decoding="async"></a>`).join('')}</div>
+      <a class="h-more" href="#shop/list" aria-label="See the collection">${arrow}</a>
     </div>
-    <div class="a-row a-r2 a-looks reveal">${['white','black'].map(c=>`
-      <a class="a-tile a-mod a-zoom" href="#shop/product" data-col="${c}"><img src="${IMG('model_'+c+'.jpg')}" width="1672" height="941" alt="The T-shirt in ${cName(c)}, worn" loading="eager" decoding="async"><span class="a-cap u"><span>${cName(c)}</span><span>Worn</span></span></a>`).join('')}
-    </div>
-    <div class="a-row a-r2 a-boxed reveal">
-      <a class="a-tile a-sqt" href="#shop/shipping"><img src="${IMG('box.jpg')}" width="1254" height="1254" alt="The t-shirt folded in tissue, in a kraft box tied with twine" loading="lazy" decoding="async"><span class="a-cap u"><span>Boxed, tied, delivered free</span></span></a>
-      <a class="a-tile a-sqt a-tagt" href="#shop/product">${tagShot(s.colour,s.name,'',1).replace('<figure class="a-tagshot ','<figure style="position:absolute;inset:0" class="a-tagshot ')}<span class="a-cap a-capr u"><span>Your initials on the seam</span></span></a>
-    </div>
-  </div>
-  <section class="a-cta">
-    <p>The T-shirt · €49<span>24 sizes from 3 measures · 2 fits · 4 colours</span></p>
-    <div><a class="a-link" href="#avatar">Find your fit</a><a class="btn" href="#shop/list">Shop</a></div>
   </section>`;
-  const hero=$('.a-hero',el);
-  hero.addEventListener('focusin',heroPause);hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget))heroStart();});
-  if(heroIO)heroIO.disconnect();
-  if('IntersectionObserver' in window){heroIO=new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;heroVisible?heroStart():heroPause();},{threshold:.15});heroIO.observe(hero);}
-  requestAnimationFrame(()=>dotOn(heroIdx));
+  el.querySelectorAll('[data-col]').forEach(a=>a.addEventListener('click',()=>JMP.set({colour:a.dataset.col})));
 }
 function dotOn(i){$$('#a-home .a-hdots button').forEach(b=>b.classList.remove('on'));const d=$('#a-home [data-dot="'+i+'"]');if(d){void d.offsetWidth;d.classList.add('on');}}
 function setSlide(i){heroIdx=i;$$('#a-home .a-slide').forEach(s=>{const on=+s.dataset.i===i;s.classList.toggle('on',on);s.inert=!on;if(on)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');});$$('#a-home [data-dot]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.dot===i));dotOn(i);}
-function heroStart(){heroStop();if(JMP.shot||page!=='home'||document.hidden||!heroVisible)return;
+function heroStart(){heroStop();if(!$('#a-home .a-slide'))return;if(JMP.shot||page!=='home'||document.hidden||!heroVisible)return;
   const h=$('#a-home .a-hero');if(h)h.classList.remove('a-paused');dotOn(heroIdx);
   heroTimer=setTimeout(function tick(){setSlide((heroIdx+1)%SLIDES.length);heroTimer=setTimeout(tick,4000);},4000);}
 function heroStop(){if(heroTimer){clearTimeout(heroTimer);heroTimer=null;}}
@@ -1568,18 +1906,22 @@ function renderDone(){
 /* ---------------- INFO pages (linked from the footer) ---------------- */
 const INFO={
  about:{k:'About',t:'A t-shirt cut to your measures.',b:`<p>Three measures, the width of your back, your waist and your arm, pick one of 24 sizes. You choose the fit, the colour and the initials on the side tag, and the t-shirt is cut for you alone.</p><p>Made to measure, made simple: no fitting room, no guessing between two sizes.</p><p class="a-imut">Designed in Spain. Made in Portugal.</p>`,
-   fig:`<figure class="a-ifig"><img src="${IMG('hero_white.jpg')}" width="1672" height="941" alt="A man in the white t-shirt, studio portrait" loading="${JMP.shot?"eager":"lazy"}" decoding="async"></figure>`,
+   fig:`<figure class="a-ifig a-ifig-n"><img src="assets/brand/photos/tailoring-tools.png" width="512" height="512" alt="Tape measure, pattern paper and thread on the cutting table" loading="${JMP.shot?"eager":"lazy"}" decoding="async"></figure>`,
    cta:[['#avatar','Find your fit'],['#shop/list','Shop']]},
- how:{k:'How it works',t:'Three steps to a t-shirt that fits.',b:`<ol class="a-steps">
-   <li><svg class="ico" aria-hidden="true"><use href="#i-tape"/></svg><span class="u">01 · Measure</span><h2>Three points, two minutes.</h2><p>Your back from shoulder to shoulder, your waist at its widest and your relaxed upper arm. A tape is all you need.</p></li>
-   <li><svg class="ico" aria-hidden="true"><use href="#i-scissors"/></svg><span class="u">02 · Cut</span><h2>Fit, colour and initials.</h2><p>Slim or normal; navy, grey, black or white; up to 5 characters woven on the side tag.</p></li>
-   <li><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg><span class="u">03 · Sewn &amp; boxed</span><h2>Cut to order, boxed.</h2><p>Your size is cut and sewn for you, folded into its box and delivered free.</p></li></ol>`,
-   cta:[['#avatar','Start measuring'],['#shop/list','Shop']]},
+ how:{k:'The Process',t:'Three steps to a t-shirt that fits.',b:`<ol class="a-steps">
+   <li><img class="ico-b" src="assets/brand/icons/01-you-measure.svg" width="96" height="64" alt=""><span class="u">01 · You measure.</span><h2>Three points, two minutes.</h2></li>
+   <li><img class="ico-b" src="assets/brand/icons/02-we-build.svg" width="96" height="64" alt=""><span class="u">02 · We build.</span><h2>Cut and sewn for you.</h2></li>
+   <li><img class="ico-b" src="assets/brand/icons/03-you-wear-it.svg" width="96" height="64" alt=""><span class="u">03 · You wear it.</span><h2>Boxed and delivered free.</h2></li></ol>`,
+   fig:`<figure class="a-ifig a-ifig-n"><img src="assets/brand/photos/pattern-paper-tools.png" width="555" height="264" alt="Pattern paper, chalk and a tape measure on the cutting table" loading="lazy" decoding="async"></figure>`,
+   cta:[['#avatar','Find your fit'],['#shop/list','Shop']]},
+ journal:{k:'Journal',t:'Notes from the cutting table.',b:`<p>Stories about cloth, cut and the people we make for. The first entries are being written; this page will carry them.</p>`,
+   fig:`<figure class="a-ifig a-ifig-n"><img src="assets/brand/photos/folded-collection.png" width="377" height="186" alt="The four t-shirts, folded" loading="lazy" decoding="async"></figure>`,
+   cta:[['#shop/how','The Process'],['#shop/list','Shop']]},
  shipping:{k:'Shipping & returns',t:'Delivered boxed, free.',b:`<dl class="a-qa">
    <dt>Delivery</dt><dd>Every t-shirt is cut to order, then folded into its own box. Boxed delivery is free.</dd>
    <dt>If it does not fit</dt><dd>We remake it once, free. Tell us what feels off and we adjust the cut.</dd>
    <dt>Returns</dt><dd>Each piece is cut for one person, so there are no standard returns. The free remake is there instead.</dd></dl>`,
-   fig:`<figure class="a-ibox"><img src="${IMG('box.jpg')}" width="1254" height="1254" alt="The t-shirt folded in its box" loading="${JMP.shot?"eager":"lazy"}" decoding="async"></figure>`,
+   fig:`<figure class="a-ifig a-ifig-n"><img src="assets/brand/photos/packaging-band.png" width="424" height="263" alt="The black box with its made-to-measure band" loading="${JMP.shot?"eager":"lazy"}" decoding="async"></figure>`,
    cta:[['#shop/faq','Read the FAQ'],['#shop/list','Shop']]},
  faq:{k:'FAQ',t:'Short answers.',b:`<dl class="a-qa">
    <dt>Which measures do you need?</dt><dd>Three: the width of your back from shoulder to shoulder, your waist at its widest and your relaxed upper arm.</dd>
@@ -1595,7 +1937,7 @@ const LEGAL={
  cookies:['Cookie policy','The full cookie policy will be published here before sales start. For now, your measures, fit and bag are saved only in this browser\u2019s own storage.'],
  aviso:['Aviso legal','The legal notice, with the company name, registered address and tax number, will be published here before sales start.']
 };
-const INFO_NAV=[['about','About'],['how','How it works'],['shipping','Shipping & returns'],['faq','FAQ']];
+const INFO_NAV=[['about','About'],['how','The Process'],['journal','Journal'],['shipping','Shipping & returns'],['faq','FAQ']];
 function renderInfo(sub){
   const el=$('#a-info'), parts=(sub||'').split('/'), key=parts[0];
   let k,t,b,fig='',cta=[];
@@ -1613,7 +1955,7 @@ function renderInfo(sub){
 }
 
 /* ---------------- routing ---------------- */
-const PAGES=['home','list','product','checkout','done'], INFO_P=['about','how','shipping','faq','legal'];
+const PAGES=['home','list','product','checkout','done'], INFO_P=['about','how','journal','shipping','faq','legal'];
 let infoSub=null; const baseTitle=document.title;
 function show(p,sub){
   if(!$('#a-info')){const d=document.createElement('div');d.className='a-page';d.dataset.p='info';d.id='a-info';$('#a-done').after(d);}
@@ -1681,759 +2023,209 @@ window.addEventListener('jmp:change',e=>{
 <!--/A:SCRIPT-->
 <!--B:SCRIPT-->
 <script type="module" id="b-script">
-/* three.js is loaded lazily, on the first visit to #avatar only: the rest of the site never waits for it */
-let THREE=null,RoomEnvironment=null,CORE=null,LOADING=null,IN_VIEW=false;const QUEUE=[];
-function load3(){if(!LOADING)LOADING=Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')]).then(([t,r])=>{THREE=t;RoomEnvironment=r.RoomEnvironment;CORE=core();QUEUE.splice(0).forEach(f=>f(CORE.api));return CORE;});return LOADING;}
+/* Your Fit 3D (v4): sculpted mannequin GLB (MakeHuman CC0 base, built in Blender) + cloth-simulated tee per fit.
+   Measures drive calibrated morph targets on the GPU; nothing is rebuilt per frame.
+   three.js is self-hosted and loaded on the first visit to #avatar (and preloaded in idle time). */
+let THREE=null,GLTFLoader=null,MeshoptDecoder=null,RoomEnvironment=null,CORE=null,LOADING=null,IN_VIEW=false;const QUEUE=[];
+const AV='assets/avatar/';
+function load3(){if(!LOADING)LOADING=Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/environments/RoomEnvironment.js')])
+  .then(([t,g,m,r])=>{THREE=t;GLTFLoader=g.GLTFLoader;MeshoptDecoder=m.MeshoptDecoder;RoomEnvironment=r.RoomEnvironment;CORE=core();QUEUE.splice(0).forEach(f=>f(CORE.api));return CORE;});return LOADING;}
+const ASSETS={};function fetchAsset(f){if(!ASSETS[f])ASSETS[f]=fetch(AV+f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return f.endsWith('.json')?r.json():r.arrayBuffer();});return ASSETS[f];}
+function preloadAssets(){['body.glb','body_cal.json','tee_normal.glb','tee_slim.glb'].forEach(f=>fetchAsset(f).catch(()=>{}));}
+
 function core(){
+const JMP=window.JMP;const PI=Math.PI,TAU=2*PI;
+const clamp=(x,a,b)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
+const MK=['biceps','back','waist'];
+const TEE_HEX={grey:'#77787a',navy:'#1c2233',black:'#19191b',white:'#d9d8d3'};
+const SHEEN={grey:'#9a9b9d',navy:'#3a4258',black:'#3a3a3e',white:'#e8e7e2'};
+const FIT_D={slim:'Close to the body, 4 cm of ease.',normal:'Clean and easy, 10 cm of ease.'};
+const ST={active:false,gl:true,ready:false,teeOn:false,fit:'normal',colour:'navy',name:'',measTgt:{biceps:31,back:45,waist:88},measCur:{biceps:31,back:45,waist:88},
+  angle:0,vel:0,auto:true,resumeAt:0,drag:null,dirty:true,raf:0,last:0,shot:false,tapeOn:null,pr:1,prMax:2,slow:0,frames:0,fpsT:0};
+let R3,scene,cam,root,bodyM=null,tees={},CAL=null,bands={},hEls={},matBody,matTee,label=null;
 
-const JMP=window.JMP;
-const PI=Math.PI, TAU=2*Math.PI;
-const clamp=(x,a,b)=>x<a?a:x>b?b:x;
-const lerp=(a,b,t)=>a+(b-a)*t;
-const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-const gauss=(x,m,s)=>{const d=(x-m)/s;return Math.exp(-.5*d*d);};
-const band=(x,a,b,w)=>sstep(a-w,a+w,x)*(1-sstep(b-w,b+w,x));
-const sAt=th=>{let u=Math.abs(th);const e=.2;if(u<e)u=(u*u/e+e)/2;else if(u>PI-e){const v=PI-u;u=PI-(v*v/e+e)/2;}return u;};
-const adiff=(a,b)=>{let d=(a-b)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d;};
+function hashParams(){const h=location.hash||'';const q=h.indexOf('?');const o={};if(q<0)return o;h.slice(q+1).split('&').forEach(kv=>{const [k,v]=kv.split('=');if(k)o[decodeURIComponent(k)]=decodeURIComponent(v||'');});return o;}
 
-/* ------------------------------------------------------------------ noise */
-function h3(i,j,k){let h=(Math.imul(i,374761393)+Math.imul(j,668265263)+Math.imul(k,1442695041))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
-function vn3(x,y,z){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);let xf=x-xi,yf=y-yi,zf=z-zi;
-  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
-  const a=h3(xi,yi,zi),b=h3(xi+1,yi,zi),c=h3(xi,yi+1,zi),d=h3(xi+1,yi+1,zi),e=h3(xi,yi,zi+1),f=h3(xi+1,yi,zi+1),g=h3(xi,yi+1,zi+1),h=h3(xi+1,yi+1,zi+1);
-  const x1=a+(b-a)*u,x2=c+(d-c)*u,x3=e+(f-e)*u,x4=g+(h-g)*u;const y1=x1+(x2-x1)*v,y2=x3+(x4-x3)*v;return (y1+(y2-y1)*w)*2-1;}
-const fbm3=(x,y,z)=>vn3(x,y,z)*.65+vn3(x*2.03+7.1,y*2.03,z*2.03+3.3)*.35;
+/* ---------------- textures ---------------- */
+function cottonNormal(){ // knit normal map from the brand cotton photo (tiled); falls back to a generated rib
+  const tex=new THREE.TextureLoader().load('assets/brand/photos/cotton-texture.png',t=>{
+    const c=document.createElement('canvas'),W=t.image.width,H=t.image.height;c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(t.image,0,0);
+    const src=x.getImageData(0,0,W,H).data,out=x.createImageData(W,H),L=(i,j)=>{i=(i+W)%W;j=(j+H)%H;const k=(j*W+i)*4;return (src[k]*.3+src[k+1]*.59+src[k+2]*.11)/255;};
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const dx=(L(i+1,j)-L(i-1,j))*2.2,dy=(L(i,j+1)-L(i,j-1))*2.2;const n=Math.hypot(dx,dy,1);const k=(j*W+i)*4;
+      out.data[k]=(-dx/n*.5+.5)*255;out.data[k+1]=(-dy/n*.5+.5)*255;out.data[k+2]=(1/n*.5+.5)*255;out.data[k+3]=255;}
+    x.putImageData(out,0,0);tex.image=c;tex.needsUpdate=true;ST.dirty=true;});
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(9,9);tex.colorSpace=THREE.NoColorSpace;tex.anisotropy=4;return tex;}
+function labelCanvas(name){const W=256,H=112,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#F2EBDD';x.fillRect(0,0,W,H);x.strokeStyle='#1B1917';x.lineWidth=4;
+  for(let k=0;k<11;k++){const X=28+k*20,L=k%5===0;x.beginPath();x.moveTo(X,18);x.lineTo(X,L?62:40);x.stroke();}
+  x.fillStyle='#1B1917';x.font='600 26px "Barlow Condensed", Arial Narrow, sans-serif';x.textAlign='center';x.fillText((name||'').toUpperCase().slice(0,5),W/2,96);return c;}
 
-/* ------------------------------------------------------------------ monotone cubic */
-function pchip(xs,ys){const n=xs.length,h=[],d=[],m=new Float64Array(n);
-  for(let i=0;i<n-1;i++){h[i]=xs[i+1]-xs[i];d[i]=(ys[i+1]-ys[i])/h[i];}
-  m[0]=d[0];m[n-1]=d[n-2];
-  for(let i=1;i<n-1;i++){if(d[i-1]*d[i]<=0)m[i]=0;else{const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}}
-  return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let lo=0,hi=n-1;while(hi-lo>1){const md=(lo+hi)>>1;if(xs[md]>x)hi=md;else lo=md;}
-    const i=lo,t=(x-xs[i])/h[i],t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h[i]*m[i+1];};}
-
-/* ================================================================== BODY MODEL (metres, y up, faces +z) */
-function makeBody(meas){
-  const B=meas.back,W=meas.waist,C=meas.biceps;
-  const bw=(B-45)/10;
-  const fat=clamp((W-90)/32,0,1.7),fat1=Math.min(fat,1);
-  const lean=clamp((92-W)/20,0,1);
-  const armM=clamp((C-27)/14,0,1.4);
-  const mus=clamp(.5+.32*bw+.25*(armM-.3)-.32*fat1,.12,1.15);
-  const sx=.186*Math.pow(B/45,.82);
-  const b={B,W,C,bw,fat,fat1,lean,armM,mus,sx};
-  b.lat=Math.max(0,.017+.012*bw)*(1-.55*fat1)*(.7+.5*mus);
-  b.ac=.168+.45*(sx-.186)+.016*fat1+.004*fat;
-  b.hipA=.166+.03*fat1+.012*Math.max(0,fat-1)-.012*lean;
-  let lo=.55,hi=1.9;
-  for(let it=0;it<18;it++){const k=(lo+hi)/2;setKeys(b,k);if(maxPerim(b).p<W/100)lo=k;else hi=k;}
-  setKeys(b,(lo+hi)/2);b.yW=maxPerim(b).y;
-  b.arms=[makeArm(b,1),makeArm(b,-1)];
-  return b;
-}
-function setKeys(b,k){
-  const f1=b.fat1;
-  const aW=k*.130,fW=k*(.113+.034*f1),bW=k*(.107+.006*f1),nW=2.25-.18*f1;
-  const ac=b.ac,sx=b.sx;
-  const R=[ // y, a, front, back, n, cz
-    [.60,b.hipA*.95,.090+.02*f1,.105+.02*f1,2.2,0],
-    [.82,b.hipA,.100+.022*f1,.124+.016*f1,2.3,0],
-    [.91,b.hipA*.992,.101+.024*f1,.121+.015*f1,2.3,0],
-    [.975,lerp(b.hipA,aW,.4),lerp(.102,fW,.45),lerp(.116,bW,.45),2.3,0],
-    [1.03,lerp(b.hipA,aW,.8),lerp(.102,fW,.85),lerp(.112,bW,.85),lerp(2.3,nW,.7),0],
-    [1.09,aW,fW,bW,nW,0],
-    [1.17,lerp(aW,ac*.965,.5),lerp(fW,.112+.012*f1,.5),lerp(bW,.101,.5),2.35,0],
-    [1.25,ac*.975,.117+.012*f1,.104+.004*f1,2.45,0],
-    [1.33,ac,.121+.007*b.mus+.01*f1,.107+.003*b.bw,2.55,0],
-    [1.40,ac*1.01+.004*b.bw,.112+.004*f1,.107+.003*b.bw,2.6,-.002],
-    [1.44,sx*.90,.090,.097,2.7,-.006],
-    [1.465,.135+.35*(sx-.186)+.006*f1,.077,.087,2.6,-.009],
-    [1.48,.116+.25*(sx-.186)+.008*f1,.069,.080,2.5,-.011],
-    [1.497,.098+.15*(sx-.186)+.008*f1,.063,.073,2.35,-.013],
-    [1.515,.083+.008*f1,.061,.067,2.2,-.015],
-    [1.535,.0715+.006*f1,.060,.063,2.1,-.016],
-    [1.56,.068+.006*f1,.062,.062,2.05,-.012],
-    [1.62,.070+.005*f1,.064,.062,2.05,-.006],
-    [1.95,.070+.005*f1,.064,.062,2.05,-.006]];
-  const ys=R.map(r=>r[0]);
-  b.KA=pchip(ys,R.map(r=>r[1]));b.KF=pchip(ys,R.map(r=>r[2]));b.KB=pchip(ys,R.map(r=>r[3]));b.KN=pchip(ys,R.map(r=>r[4]));b.KZ=pchip(ys,R.map(r=>r[5]));
-}
-function maxPerim(b){let best=0,by=1.08;for(let y=1.0;y<=1.15;y+=.025){let p=0,px=0,pz=0;const N=96;
-  for(let i=0;i<=N;i++){const t=-PI+TAU*i/N,r=torsoR(t,y,b),x=Math.sin(t)*r,z=Math.cos(t)*r;if(i)p+=Math.hypot(x-px,z-pz);px=x;pz=z;}
-  if(p>best){best=p;by=y;}}return {p:best,y:by};}
-
-let TS=false; // smooth torso (no small grooves) for cloth
-/* torso radius in direction th (0 = front, +PI/2 = wearer's left = +x) at height y */
-function torsoR(th,y,b){
-  const a=b.KA(y),f=b.KF(y),bk=b.KB(y),n=b.KN(y);
-  const s=Math.abs(Math.sin(th)),c=Math.cos(th),d=c>=0?f:bk;
-  let R=1/Math.pow(Math.pow(s/a,n)+Math.pow(Math.abs(c)/d,n),1/n);
-  const at=sAt(th),ar=Math.abs(th),f1=b.fat1,mus=b.mus;
-  let D=0;
-  if(y>.98&&y<1.62){ // chest
-    const py=1.322-.022*f1+.05*sstep(.3,1.05,at),pa=.011+.016*mus+.014*f1;
-    const gy=y<py?gauss(y,py,.026+.03*f1):gauss(y,py,.075);
-    D+=pa*gy*gauss(at,.46,.31);
-    if(!TS)D-=.0026*mus*gauss(ar,0,.10)*band(y,1.25,1.41,.04);
-    if(!TS)D+=.0026*gauss(y,1.461,.0095)*band(at,.14,1.0,.1);
-    D+=(.008+.004*b.bw)*gauss(at,PI-.62,.27)*gauss(y,1.37,.06);
-    D+=.0025*mus*gauss(at,PI-.95,.12)*gauss(y,1.33,.04);
-    D+=b.lat*gauss(at,PI/2+.40,.42)*gauss(y,1.275,.075);
-    D+=.006*gauss(ar,PI,.55)*gauss(y,1.47,.028);
-    // serratus fingers
-    if(mus>.4&&!TS){const sm=(mus-.4)*.0028;for(let k=0;k<3;k++)D+=sm*.8*gauss(at,1.05+.03*k,.08)*gauss(y,1.235+.028*k,.011);}
-  }
-  if(y>.9&&y<1.36){ // abdomen
-    const av=clamp(.2+.95*b.lean,0,1)*(1-f1)*clamp(mus*1.25,0,1);
-    if(av>.01&&!TS){
-      D-=av*.0018*gauss(ar,0,.075)*band(y,1.0,1.25,.035);
-      D-=av*.0018*(gauss(y,1.214,.011)+gauss(y,1.152,.0115)+.8*gauss(y,1.093,.011))*band(at,0,.37,.08);
-      D-=av*.0024*gauss(at,.41,.065)*band(y,1.0,1.235,.04);
-      D+=av*.002*band(at,0,.38,.05)*band(y,1.0,1.24,.02);
-      const tv=.36+(y-.97)*(.65/.10);D-=av*.0028*gauss(at,tv,.065)*band(y,.96,1.07,.025);
-    }
-    if(!TS){D-=.0075*gauss(ar,0,.07)*gauss(y,1.065,.0085);
-    D+=.0025*gauss(ar,0,.09)*gauss(y,1.078,.006);}
-    D+=.03*f1*gauss(ar,0,.78)*gauss(y,1.045,.065);
-    D+=.024*f1*gauss(ar,0,.95)*(y<1.02?gauss(y,1.02,.03):gauss(y,1.02,.05));
-    D+=.022*f1*gauss(at,1.55,.45)*gauss(y,1.03,.035);
-    D+=.006*f1*gauss(at,2.3,.4)*gauss(y,1.05,.04);
-    D+=.0045*(b.lean+.35)*gauss(at,PI-.17,.09)*band(y,.98,1.24,.04);
-  }
-  D-=(.002+.007*f1)*gauss(y,.997,.0095);
-  if(!TS)D-=.0032*gauss(ar,PI,.11)*band(y,.98,1.47,.06);
-  if(y>1.555)D+=(.030*gauss(ar,0,.75)+.016*gauss(at,1.25,.45))*sstep(1.565,1.63,y);
-  if(y>1.47&&y<1.65){const tt=.12+(y-1.49)*(.73/.07);D+=.0035*gauss(at,tt,.13)*band(y,1.485,1.62,.01);
-    if(!TS)D-=.005*gauss(ar,0,.18)*gauss(y,1.487,.012);}
-  return R+D;
-}
-const torsoCZ=(y,b)=>b.KZ(y);
-
-/* ------------------------------------------------------------------ trousers radius (pelvis part) */
-function trouserBase(th,y,b){
-  let e=y>.965?.0028:lerp(.0028,.011,sstep(.965,.89,y));
-  let R=torsoR(th,y,b)+e;
-  const at=sAt(th),ar=Math.abs(th);
-  // pleats
-  R+=.0028*sstep(.86,.95,y)*(1-sstep(.985,1.0,y))*(gauss(at,.30,.045)+.6*gauss(at,.44,.04));
-  // waistband
-  if(y>.958){R+=.0009*band(y,.963,1.0,.002);for(const t of [.62,1.42,PI-.32])R+=.0016*gauss(at,t,.04)*band(y,.962,1.0,.002);}
-  R-=.0008*gauss(y,.961,.0015);
-  // fly
-  R-=.0012*gauss(ar,0,.012)*band(y,.86,.96,.004);R+=.0012*gauss(th,.03,.03)*band(y,.86,.958,.004);
-  // pocket opening
-  const pt=pocketTh(y);
-  if(y<.962&&y>.83)R-=.0016*gauss(at,pt,.010)-.0008*gauss(at,pt-.025,.02);
-  // side seam
-  R+=.0006*gauss(at,PI/2+.05,.02)*(y<.96?1:0);
-  return R;
-}
-const pocketTh=y=>.80+(1.0-y)*(.42/.16);
-function legC(y,b,sgn){return {x:sgn*(.086+.02*b.fat1+(.86-y)*.012),z:.002};}
-function legRad(y,b){let r=(.086+.024*b.fat1+.006*Math.max(0,b.fat-1)-.01*b.lean)*(1-Math.max(0,.86-y)*.32)+.016;
-  return r;}
-function legUnionR(th,y,b){ // soft union of the two trouser legs, as a radius from the pelvis axis
-  const dx=Math.sin(th),dz=Math.cos(th),r=legRad(y,b);const t=[0,0];let i=0;
-  for(const sgn of [1,-1]){const c=legC(y,b,sgn);const bq=dx*c.x+dz*c.z,cq=c.x*c.x+c.z*c.z-r*r,disc=bq*bq-cq;t[i++]=disc>=0?bq+Math.sqrt(disc):bq-Math.sqrt(-disc)*1.4;}
-  const k=.028,h=clamp(.5+.5*(t[0]-t[1])/k,0,1);return lerp(t[1],t[0],h)+k*h*(1-h)*.9;}
-function pelvisR(th,y,b){
-  let R=trouserBase(th,y,b);
-  if(y<.90){const L=legUnionR(th,y,b);R=lerp(R,L,sstep(.90,.785,y));}
-  return R;
-}
-
-/* ================================================================== ARMS */
-const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-function makeArm(b,sgn){
-  const rb0=b.C/TAU/100;
-  const J=V(sgn*(b.sx+.008),1.398,-.016);
-  const yp=.905,thp=sgn*(pocketTh(yp)+.03);
-  const Rp=trouserBase(thp,yp,b);const czp=torsoCZ(yp,b);
-  const P=V(Math.sin(thp)*Rp,yp,czp+Math.cos(thp)*Rp);
-  const Lu=.295,Lf=.255;
-  const dv=P.clone().sub(J);let D=dv.length();const u=dv.clone().divideScalar(D);
-  D=Math.min(D,Lu+Lf-.005);
-  const a=(Lu*Lu-Lf*Lf+D*D)/(2*D),hh=Math.sqrt(Math.max(0,Lu*Lu-a*a));
-  const pole=V(sgn*.85,-.05,-1).normalize();const w=pole.sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
-  const E=J.clone().add(u.clone().multiplyScalar(a)).add(w.multiplyScalar(hh));
-  const dirF=P.clone().sub(E).normalize();
-  const radial=V(Math.sin(thp),0,Math.cos(thp));
-  const H=P.clone().add(V(0,-.6,0).add(radial.clone().multiplyScalar(-.8)).add(dirF.clone().multiplyScalar(.1)).normalize().multiplyScalar(.06));
-  const curve=new THREE.CatmullRomCurve3([J,J.clone().lerp(E,.5).add(V(sgn*.004,0,0)),E,E.clone().lerp(P,.5),P,H],false,'centripetal');
-  const NS=150,pts=curve.getSpacedPoints(NS-1);
-  // keep arm outside torso / trousers
-  const disp=pts.map(()=>0);let acc=0;const sArr=[0];for(let i=1;i<NS;i++){acc+=pts[i].distanceTo(pts[i-1]);sArr.push(acc);}
-  const sP=(()=>{let best=1e9,bi=0;for(let i=0;i<NS;i++){const dd=pts[i].distanceTo(P);if(dd<best){best=dd;bi=i;}}return sArr[bi];})();
-  const sE=(()=>{let best=1e9,bi=0;for(let i=0;i<NS;i++){const dd=pts[i].distanceTo(E);if(dd<best){best=dd;bi=i;}}return sArr[bi];})();
-  const A={sgn,J,E,P,H,sE,sP,rb:rb0,b};
-  buildArmProfile(A,b);
-  for(let i=0;i<NS;i++){const s=sArr[i];if(s<.09||s>sP-.012)continue;const p=pts[i];const cz=torsoCZ(p.y,b);const th=Math.atan2(p.x,p.z-cz);
-    const rho=Math.hypot(p.x,p.z-cz);const Rt=p.y>1.0?torsoR(th,p.y,b):pelvisR(th,p.y,b);const need=Rt+A.prof(s)*.92+.004-rho;
-    const wgt=sstep(.09,.16,s)*(1-sstep(sP-.07,sP-.012,s));if(need>0)disp[i]=need*wgt;}
-  const sm=disp.map((_,i)=>{let t=0,n=0;for(let k=-9;k<=9;k++){const j=i+k;if(j>=0&&j<NS){t+=disp[j];n++;}}return t/n;});
-  for(let i=0;i<NS;i++){const d=Math.max(sm[i],disp[i]*.85);if(d>0){const p=pts[i];const cz=torsoCZ(p.y,b);const th=Math.atan2(p.x,p.z-cz);p.x+=Math.sin(th)*d;p.z+=Math.cos(th)*d;}}
-  // frames + arclength
-  const S=[],T=[],N=[],L=[];acc=0;
-  for(let i=0;i<NS;i++){if(i)acc+=pts[i].distanceTo(pts[i-1]);S.push(acc);
-    const t=(i<NS-1?pts[i+1].clone().sub(pts[Math.max(0,i-1)]):pts[i].clone().sub(pts[i-1])).normalize();T.push(t);}
-  const Z=V(0,0,1);
-  for(let i=0;i<NS;i++){const t=T[i];const n=Z.clone().sub(t.clone().multiplyScalar(Z.dot(t))).normalize();const l=n.clone().cross(t).normalize().multiplyScalar(sgn);N.push(n);L.push(l);}
-  // cap above the joint (deltoid dome)
-  const t0=T[0].clone();const rcap=A.prof(0)*.78;const NC=18;const cap=[];
-  for(let k=NC;k>=1;k--){const s=-rcap*k/NC;cap.push({p:pts[0].clone().add(t0.clone().multiplyScalar(s)),s,t:t0,n:N[0],l:L[0]});}
-  A.samp=cap.concat(pts.map((p,i)=>({p,s:S[i],t:T[i],n:N[i],l:L[i]})));
-  A.rcap=rcap;A.sEnd=S[NS-1];A.capN=NC;
-  // bbox for quick rejects
-  const bb=new THREE.Box3();A.samp.forEach(q=>bb.expandByPoint(q.p));bb.expandByScalar(.09);A.bb=bb;
-  return A;
-}
-function buildArmProfile(A,b){
-  const rb=A.rb,bw=b.bw,sE=A.sE,sP=A.sP;
-  const rd=rb*1.1+.007+.004*bw+.003*b.fat1;
-  const re=.022+rb*.33+.004*b.fat1,rf=.020+rb*.50+.003*b.fat1,rw=.0245+.002*b.fat1,rh=.030;
-  let k=1;
-  const make=()=>pchip([0,.04,.085,.125,.165,.21,sE-.04,sE,sE+.05,sE+.12,sP-.05,sP,sP+.045,sP+.2],
-    [rd*.96,rd,rd*.93,rb*k*.99,rb*k*1.01,rb*k*.95,re*1.12,re,rf,rf*.88,rw*1.1,rw,rh,rh*.9]);
-  A.prof=make();A.rd=rd;A.mus=clamp(.4+.6*b.armM-.3*b.fat1,.1,1.2);
-  // calibrate biceps circumference at s=.165
-  for(let it=0;it<3;it++){let p=0,px=0,py=0;const NN=64;for(let i=0;i<=NN;i++){const ph=-PI+TAU*i/NN,r=armR(A,.165,ph);const x=Math.cos(ph)*r,y=Math.sin(ph)*r;if(i)p+=Math.hypot(x-px,y-py);px=x;py=y;}
-    k*=(b.C/100)/p;A.prof=make();}
-}
-/* arm radius at arclength s (s<0 : shoulder cap), angle ph: 0 anterior, +PI/2 lateral */
-function armR(A,s,ph){
-  if(s<0){const r0=armR(A,0,ph);const q=s/A.rcap;return r0*Math.sqrt(Math.max(.0004,1-q*q));}
-  let r=A.prof(s);const c=Math.cos(ph),sn=Math.sin(ph),mu=A.mus,sE=A.sE,sP=A.sP;
-  r*=1+gauss(s,.03,.05)*(.08*Math.max(0,sn)+.035*c*c);
-  r*=1-.07*Math.max(0,-sn)*sstep(.06,.12,s)*(1-sstep(sE-.04,sE,s));
-  r*=1+gauss(s,.17,.055)*(.09+.10*mu)*Math.pow(Math.max(0,c),2);
-  r*=1+gauss(s,.12,.06)*(.07+.08*mu)*Math.pow(Math.max(0,-c),1.6)+gauss(s,.10,.05)*.05*mu*Math.pow(Math.max(0,Math.cos(ph-2.2)),2);
-  r+=.006*gauss(s,sE+.006,.018)*Math.pow(Math.max(0,-c),6);
-  r*=1+gauss(s,sE+.055,.05)*.10*Math.pow(Math.max(0,Math.cos(ph-.9)),2);
-  r*=1+sstep(sE+.08,sP-.02,s)*.15*Math.cos(2*(ph-.35));
-  return r;
-}
-
-/* ================================================================== GRID GEOMETRY */
-function grid(nu,nv){const g=new THREE.BufferGeometry();const n=(nu+1)*(nv+1);
-  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
-  g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(n*2),2));
-  g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3));
-  const idx=new Uint32Array(nu*nv*6);let k=0;
-  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,bb=a+1,c=a+nu+1,d=c+1;idx[k++]=a;idx[k++]=bb;idx[k++]=c;idx[k++]=bb;idx[k++]=d;idx[k++]=c;}
-  g.setIndex(new THREE.BufferAttribute(idx,1));g.userData={nu,nv,flipChecked:false};return g;}
-function finish(g,wrap,probe){ // probe: [vertexIndex, outward dir vec3]
-  g.attributes.position.needsUpdate=true;g.attributes.uv.needsUpdate=true;g.attributes.color.needsUpdate=true;
-  g.computeVertexNormals();
-  const {nu,nv}=g.userData;const nr=g.attributes.normal.array;
-  if(!g.userData.flipChecked&&probe){const i=probe[0]*3;const dot=nr[i]*probe[1].x+nr[i+1]*probe[1].y+nr[i+2]*probe[1].z;
-    if(dot<0){const ix=g.index.array;for(let k=0;k<ix.length;k+=3){const t=ix[k+1];ix[k+1]=ix[k+2];ix[k+2]=t;}g.index.needsUpdate=true;g.computeVertexNormals();}
-    g.userData.flipChecked=true;}
-  if(wrap){for(let j=0;j<=nv;j++){const a=(j*(nu+1))*3,c=(j*(nu+1)+nu)*3;for(let q=0;q<3;q++){const m=(nr[a+q]+nr[c+q])/2;nr[a+q]=m;nr[c+q]=m;}}}
-  g.attributes.normal.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();}
-
-/* smooth-union push for an outside distance d with blend radius k */
-const filletPush=(d,k)=>{const a=Math.abs(d);return a<k?(k-a)*(k-a)/(4*k):0;};
-function armDist(A,p,sMax){ // distance from point to arm surface (approx), nearest sample info
-  if(!A.bb.containsPoint(p))return {d:1,s:9};
-  let best=1e9,bi=-1;const sm=A.samp,n=sm.length;
-  for(let i=0;i<n;i+=5){const q=sm[i];if(q.s>sMax)break;const dx=p.x-q.p.x,dy=p.y-q.p.y,dz=p.z-q.p.z;const dd=dx*dx+dy*dy+dz*dz;if(dd<best){best=dd;bi=i;}}
-  if(bi>=0){const a=Math.max(0,bi-5),e=Math.min(n-1,bi+5);for(let i=a;i<=e;i++){const q=sm[i];if(q.s>sMax)break;const dx=p.x-q.p.x,dy=p.y-q.p.y,dz=p.z-q.p.z;const dd=dx*dx+dy*dy+dz*dz;if(dd<best){best=dd;bi=i;}}}
-  if(bi<0)return {d:1,s:9};
-  const q=sm[bi];const vx=p.x-q.p.x,vy=p.y-q.p.y,vz=p.z-q.p.z;
-  const ph=Math.atan2(vx*q.l.x+vy*q.l.y+vz*q.l.z,vx*q.n.x+vy*q.n.y+vz*q.n.z);
-  return {d:Math.sqrt(best)-armR(A,q.s,ph),s:q.s,i:bi,ph,q,A};
-}
-const FK=.034;
-function armRayNear(A,th,y,cz){const sm=A.samp;if(y>sm[0].p.y)return 9;let lo=A.capN,hi=sm.length-1;
-  if(y>sm[lo].p.y||y<sm[hi].p.y)return 9;while(hi-lo>1){const m=(lo+hi)>>1;if(sm[m].p.y<y)hi=m;else lo=m;}const q=sm[lo];if(q.s<.06)return 9;
-  const r=A.prof(q.s)*(1/Math.max(.5,Math.sqrt(1-q.t.y*q.t.y)>0?1:1));const ry=Math.abs(q.t.y)>.2?r:r;
-  const dx=Math.sin(th),dz=Math.cos(th),cx=q.p.x,czz=q.p.z-cz;const bq=dx*cx+dz*czz,cq=cx*cx+czz*czz-ry*ry,disc=bq*bq-cq;if(bq<0)return 9;const rr=ry+.032,m2=cx*cx+czz*czz-bq*bq,d2=bq*bq-(cx*cx+czz*czz-rr*rr);if(d2<0)return 9;const m=Math.sqrt(Math.max(0,m2));ARW=sstep(rr,ry*.8,m);const r2=ry+.008,d3=bq*bq-(cx*cx+czz*czz-r2*r2);ARF=d3>0?bq+Math.sqrt(d3):bq;ARW2=sstep(ry+.03,ry*.25,m);return bq-Math.sqrt(d2);}
-let ARW=0,ARF=0,ARW2=0;
-const fkS=s=>lerp(.075,.03,sstep(-.02,.13,s));const fwS=s=>1-sstep(.085,.175,s);
-function torsoFillet(b,p){let push=0,ao=1,near=null;for(const A of b.arms){const r=armDist(A,p,.18);if(r.s>.18)continue;
-  const w=fwS(r.s);push=Math.max(push,filletPush(r.d,fkS(r.s))*w);ao=Math.min(ao,1-.5*(1-sstep(-.005,.05,r.d))*sstep(-.02,.06,r.s));if(!near||r.d<near.d)near=r;}
-  return {push,ao,near};}
-/* outward normal of the arm surface at a nearest-sample hit (cap tilts toward the shoulder) */
-function armNormal(A,q,ph,out){const c=Math.cos(ph),s=Math.sin(ph);out.set(c*q.n.x+s*q.l.x,c*q.n.y+s*q.l.y,c*q.n.z+s*q.l.z);
-  if(q.s<0){const sa=clamp(-q.s/A.rcap,0,1),ca=Math.sqrt(1-sa*sa);out.multiplyScalar(ca).addScaledVector(q.t,-sa);}return out.normalize();}
-/* outward normal of the torso / pelvis surface near point p */
-function torsoNormal(b,p,out){const cz=torsoCZ(p.y,b);const th=Math.atan2(p.x,p.z-cz);const rho=Math.max(.02,Math.hypot(p.x,p.z-cz));
-  const f=p.y>1.0?torsoR:pelvisR;const e=.012,ey=.005;const dth=(f(th+e,p.y,b)-f(th-e,p.y,b))/(2*e),dy=(f(th,p.y+ey,b)-f(th,p.y-ey,b))/(2*ey);
-  const st=Math.sin(th),ct=Math.cos(th);// e_rho=(st,0,ct) e_th=(ct,0,-st)
-  out.set(st-ct*dth/rho,-dy,ct+st*dth/rho);return out.normalize();}
-/* blend stored normals across an intersection seam: list of [vertexIndex, nx,ny,nz, w] */
-function blendNormals(g,list){const nr=g.attributes.normal.array;for(const e of list){const i=e[0]*3,w=e[4];
-  let x=nr[i]*(1-w)+e[1]*w,y=nr[i+1]*(1-w)+e[2]*w,z=nr[i+2]*(1-w)+e[3]*w;const l=Math.hypot(x,y,z)||1;nr[i]=x/l;nr[i+1]=y/l;nr[i+2]=z/l;}
-  g.attributes.normal.needsUpdate=true;}
-const nTmp=new THREE.Vector3(),nTmp2=new THREE.Vector3();
-const SEAMK=.075;
-function armTorsoDist(b,p){const cz=torsoCZ(p.y,b);const th=Math.atan2(p.x,p.z-cz);return Math.hypot(p.x,p.z-cz)-(p.y>1.0?torsoR(th,p.y,b):pelvisR(th,p.y,b));}
-
-/* ================================================================== TEXTURES */
-function cnv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
-function heightToNormal(hgt,W,H,str){const c=cnv(W,H),x=c.getContext('2d'),im=x.createImageData(W,H);
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const l=hgt[j*W+(i-1+W)%W],r=hgt[j*W+(i+1)%W],u=hgt[((j-1+H)%H)*W+i],d=hgt[((j+1)%H)*W+i];
-    let nx=(l-r)*str,ny=(u-d)*str,nz=1;const il=1/Math.hypot(nx,ny,nz);const k=(j*W+i)*4;
-    im.data[k]=(nx*il*.5+.5)*255;im.data[k+1]=(ny*il*.5+.5)*255;im.data[k+2]=(nz*il*.5+.5)*255;im.data[k+3]=255;}
-  x.putImageData(im,0,0);return c;}
-function rng(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
-function skinTextures(){const W=512,H=512,h=new Float32Array(W*H),R=rng(7);
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){h[j*W+i]=.35*vn3(i/6,j/6,1)+.25*vn3(i/2.5,j/2.5,3)+.5*vn3(i/40,j/40,5)*.4;}
-  for(let k=0;k<5200;k++){const cx=R()*W,cy=R()*H,rad=.8+R()*1.4,dep=.5+R()*.8;
-    for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){const d2=(x*x+y*y)/(rad*rad);if(d2<2.5){const ii=((Math.floor(cy)+y+H)%H)*W+(Math.floor(cx)+x+W)%W;h[ii]-=dep*Math.exp(-d2*1.5);}}}
-  // fine crossing lines (skin micro relief)
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){h[j*W+i]+=.12*Math.sin((i+j*.6)*.55+vn3(i/30,j/30,9)*4)+.1*Math.sin((i*.7-j)*.5+vn3(i/25,j/25,2)*4);}
-  const nrm=heightToNormal(h,W,H,1.6);
-  const rc=cnv(256,256),rx=rc.getContext('2d'),ri=rx.createImageData(256,256);
-  for(let j=0;j<256;j++)for(let i=0;i<256;i++){const v=clamp(.9+.08*vn3(i/18,j/18,4)+.04*vn3(i/4,j/4,8),0,1)*255;const k=(j*256+i)*4;ri.data[k]=v;ri.data[k+1]=v;ri.data[k+2]=v;ri.data[k+3]=255;}
-  rx.putImageData(ri,0,0);return {nrm,rough:rc};}
-function twillTexture(){const W=256,H=256,h=new Float32Array(W*H);
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const t=((i+j)%8)/8;h[j*W+i]=.5*Math.sin(t*TAU)+.35*vn3(i/3,j/3,2)+.25*vn3(i/1.2,j/12,6)+.3*vn3(i/60,j/60,1);}
-  return heightToNormal(h,W,H,1.1);}
-function knitFallback(){const W=256,H=256,c=cnv(W,H),x=c.getContext('2d'),im=x.createImageData(W,H);
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const cx=(i%8)-4,cy=(j%6);const v=.5+.35*Math.cos((Math.abs(cx)*1.2-cy*.9)*1.3)+.15*vn3(i/2,j/2,1);const k=(j*W+i)*4;const g=clamp(v,0,1)*255;im.data[k]=g;im.data[k+1]=g;im.data[k+2]=g;im.data[k+3]=255;}
-  x.putImageData(im,0,0);return c;}
-function heatherTexture(strength){const W=512,H=512,c=cnv(W,H),x=c.getContext('2d'),im=x.createImageData(W,H),R=rng(3);
-  const a=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++)a[j*W+i]=.5*vn3(i/2,j/9,1)+.3*vn3(i/1,j/3,2)+.2*vn3(i/20,j/20,7);
-  for(let k=0;k<W*H;k++){const v=clamp(1+strength*a[k],0,1.2);const g=clamp(v*235,0,255);im.data[k*4]=g;im.data[k*4+1]=g;im.data[k*4+2]=g;im.data[k*4+3]=255;}
-  x.putImageData(im,0,0);return c;}
-function ribTexture(){const W=64,H=64,h=new Float32Array(W*H);for(let j=0;j<H;j++)for(let i=0;i<W;i++)h[j*W+i]=Math.sin(i/W*TAU*4)*.8+.15*vn3(i/2,j/2,3);return heightToNormal(h,W,H,2.2);}
-function tapeTexture(){const W=1024,H=64,c=cnv(W,H),x=c.getContext('2d');x.fillStyle='#F2EAD3';x.fillRect(0,0,W,H);
-  x.fillStyle='#2a2a2a';for(let i=0;i<=100;i++){const X=i/100*W;const L=i%10===0?28:i%5===0?20:12;x.fillRect(X,0,1.6,L);x.fillRect(X,H-L,1.6,L);}
-  x.font='600 15px "Inter Tight",sans-serif';x.textAlign='center';for(let i=1;i<10;i++)x.fillText(String(i*10),i/10*W,H/2+5);
-  return c;}
-function tagCanvas(name){const W=200,H=500,c=cnv(W,H),x=c.getContext('2d');
-  x.fillStyle='#E8EDEF';x.fillRect(0,0,W,H);
-  const R=rng(11);for(let k=0;k<5000;k++){x.fillStyle=R()<.5?'rgba(255,255,255,.35)':'rgba(120,135,145,.10)';x.fillRect(R()*W,R()*H,R()*3+1,1);}
-  x.fillStyle='rgba(90,105,115,.25)';x.fillRect(0,0,W,6);x.fillRect(0,H-6,W,6);
-  // ticks: vertical ruler, 1 long every 5
-  x.fillStyle='#2d3236';const n=11,gap=17,y0=H*.13;for(let i=0;i<n;i++){const L=i%5===0?62:34;x.fillRect(W*.5-L/2,y0+i*gap,L,4.5);}
-  x.save();x.translate(W*.5,H*.73);x.rotate(-PI/2);x.font='600 64px "Inter Tight",Georgia,serif';x.textAlign='center';x.textBaseline='middle';
-  let nm=((name||'F.S.B').toUpperCase()).slice(0,5);let fs=64;x.font='500 '+fs+'px "Inter Tight",sans-serif';while(x.measureText(nm).width>H*.42&&fs>18){fs-=2;x.font='500 '+fs+'px "Inter Tight",sans-serif';}
-  x.fillText(nm,0,2);x.restore();return c;}
-
-/* ================================================================== STATE */
-const ST={inited:false,active:false,gl:true,teeOn:false,teeShown:0,clipY:2,measTgt:null,measCur:null,
-  fit:'normal',colour:'navy',name:'',angle:0,vel:0,auto:true,resumeAt:0,drag:null,dirty:true,shot:false,raf:0,last:0,
-  fitCur:null,fitTgt:null,colCur:new THREE.Color(),colTgt:new THREE.Color(),tape:null,tapeA:0,tapeOn:null};
-const FITP={ // ease (cm circumference), hang alpha, hem y, sleeve end s, sleeve ease top/bottom, dropped shoulder, folds
-  slim:    {e:4, a:.28,tuck:.6,hem:.945,se:.150,s0:.0015,s1:.004,drop:0,  fold:.35,ten:1},
-  normal:  {e:10,a:.78,tuck:.45,hem:.928,se:.170,s0:.003,s1:.013,drop:.004,fold:.7,ten:.3},
-  oversize:{e:24,a:.92,tuck:0,hem:.932,se:.232,s0:.016,s1:.040,drop:.014,fold:1.1,ten:0}};
-const FKEYS=['e','a','tuck','hem','se','s0','s1','drop','fold','ten'];
-const TEE_HEX={grey:'#9A9A98',navy:'#1E2A44',black:'#1A1A1B',white:'#EDEDEA'};
-let R3,scene,cam,group,M={},G={},GH=null,GL=null,MAT={},body=null,lights={};
-const LODK=['torso','armL','armR','pelvis','tee','slL','slR','col','tag'];
-function useLOD(lo){const want=lo?1:0;if(ST.lod===want)return false;ST.lod=want;G=lo?GL:GH;G.tape=(lo?GH:GL).tape||G.tape;for(const k of LODK)if(M[k])M[k].geometry=G[k];return true;}
-
-function hashParams(){const h=location.hash||'';const q=h.indexOf('?');const o={};if(q<0)return o;
-  h.slice(q+1).split('&').forEach(kv=>{const [k,v]=kv.split('=');if(k)o[decodeURIComponent(k)]=decodeURIComponent(v||'');});return o;}
-
-/* ================================================================== SCENE */
+/* ---------------- scene ---------------- */
 function initScene(){
   const cv=document.getElementById('b-cv');
-  try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:false});}
-  catch(e){ST.gl=false;document.getElementById('view-avatar').classList.add('b-nogl');return false;}
-  ST.prLo=Math.min(1.5,window.devicePixelRatio||1);ST.prHi=Math.min(2,window.devicePixelRatio||1);R3.setPixelRatio(ST.prLo);ST.pr=ST.prLo;
+  try{R3=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});}catch(e){ST.gl=false;document.getElementById('view-avatar').classList.add('b-nogl');return false;}
+  ST.prMax=Math.min(2,window.devicePixelRatio||1);ST.pr=ST.prMax;R3.setPixelRatio(ST.pr);
   R3.outputColorSpace=THREE.SRGBColorSpace;R3.toneMapping=THREE.ACESFilmicToneMapping;R3.toneMappingExposure=1.0;
-  R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;R3.localClippingEnabled=true;R3.setClearColor(0x000000,0);
   scene=new THREE.Scene();
-  const pm=new THREE.PMREMGenerator(R3);scene.environment=pm.fromScene(new RoomEnvironment(R3),.04).texture;pm.dispose();
-  cam=new THREE.PerspectiveCamera(20,1,.5,20);
-  group=new THREE.Group();scene.add(group);
-  const key=new THREE.DirectionalLight(0xfff3ea,2.25);key.position.set(-3.0,3.4,2.6);key.castShadow=true;
-  key.shadow.mapSize.set(1024,1024);const sc=key.shadow.camera;sc.left=-.75;sc.right=.75;sc.top=.8;sc.bottom=-.8;sc.near=1;sc.far=9;
-  key.shadow.bias=-.0008;key.shadow.normalBias=.022;key.shadow.radius=6;key.shadow.blurSamples=16;key.target.position.set(0,1.15,0);scene.add(key,key.target);
-  const fill=new THREE.DirectionalLight(0xf1f2f8,.55);fill.position.set(3.2,1.2,2.6);fill.target.position.set(0,1.1,0);scene.add(fill,fill.target);
-  const rimL=new THREE.DirectionalLight(0xfff6ee,.6);rimL.position.set(-2.6,2.2,-2.4);rimL.target.position.set(0,1.1,0);scene.add(rimL,rimL.target);
-  const rimR=new THREE.DirectionalLight(0xfff6ee,.45);rimR.position.set(2.8,2.0,-2.2);rimR.target.position.set(0,1.1,0);scene.add(rimR,rimR.target);
-  const hemi=new THREE.HemisphereLight(0xfffaf4,0x8a7a6a,.32);scene.add(hemi);
-  lights={key,fill,rimL,rimR,hemi};
-  
-  buildMaterials();
-  const make=(geo,mat,name)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;m.name=name;group.add(m);return m;};
-  const mk=(q,qt)=>({torso:grid(168/q,236/q),armL:grid(72/q,170/q),armR:grid(72/q,170/q),pelvis:grid(200/q,180/q),
-    tee:grid(Math.round(200/qt),TEE_ROWS().length-1),slL:grid(Math.round(96/qt),SL_ROWS().length-1),slR:grid(Math.round(96/qt),SL_ROWS().length-1),col:grid(Math.round(168/qt),12),tag:grid(6,12)});
-  GH=mk(1,1);GL=mk(2,3);G=GH;ST.lod=0;
-  M.torso=make(G.torso,MAT.skin,'torso');M.armL=make(G.armL,MAT.skin,'armL');M.armR=make(G.armR,MAT.skin,'armR');
-  M.pelvis=make(G.pelvis,MAT.trouser,'pelvis');
-  // tee
-  M.tee=make(G.tee,MAT.tee,'tee');M.slL=make(G.slL,MAT.tee,'slL');M.slR=make(G.slR,MAT.tee,'slR');M.col=make(G.col,MAT.rib,'collar');M.tag=make(G.tag,MAT.tag,'tag');
-  M.tag.castShadow=false;
-  ST.teeMeshes=[M.tee,M.slL,M.slR,M.col,M.tag];ST.teeMeshes.forEach(m=>m.visible=false);
-  // measuring tape
-  G.tape=new THREE.BufferGeometry();GL.tape=G.tape;M.tape=new THREE.Mesh(G.tape,MAT.tape);M.tape.visible=false;M.tape.renderOrder=3;group.add(M.tape);
-  return true;
-}
-function buildMaterials(){
-  const sk=skinTextures();
-  const tN=new THREE.CanvasTexture(sk.nrm);tN.wrapS=tN.wrapT=THREE.RepeatWrapping;tN.repeat.set(26,26);tN.anisotropy=8;
-  const tR=new THREE.CanvasTexture(sk.rough);tR.wrapS=tR.wrapT=THREE.RepeatWrapping;tR.repeat.set(2,2);
-  MAT.skin=new THREE.MeshPhysicalMaterial({color:new THREE.Color('#A27560'),vertexColors:true,roughness:.6,roughnessMap:tR,normalMap:tN,normalScale:new THREE.Vector2(.18,.18),clearcoat:0,
-    sheen:.4,sheenRoughness:.6,sheenColor:new THREE.Color('#d39a80'),specularIntensity:.28,specularColor:new THREE.Color('#ffe9df'),envMapIntensity:.38});
-  MAT.skin.onBeforeCompile=sh=>{ // soft wrap lighting: lifts the terminator like light scattering in skin
-    sh.fragmentShader=sh.fragmentShader.replace('#include <lights_physical_pars_fragment>','#include <lights_physical_pars_fragment>\n')
-      .replace('vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;',
-       'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;\n float bLum=dot(totalDiffuse,vec3(.3,.59,.11));\n outgoingLight += diffuseColor.rgb*vec3(.10,.035,.015)*smoothstep(.0,.35,bLum)*(1.-smoothstep(.35,1.2,bLum));');};
-  const tw=new THREE.CanvasTexture(twillTexture());tw.wrapS=tw.wrapT=THREE.RepeatWrapping;tw.repeat.set(55,55);tw.anisotropy=8;
-  MAT.trouser=new THREE.MeshPhysicalMaterial({color:new THREE.Color('#BFAE97'),vertexColors:true,roughness:.9,normalMap:tw,normalScale:new THREE.Vector2(.35,.35),sheen:.6,sheenRoughness:.7,sheenColor:new THREE.Color('#f4ece2'),envMapIntensity:.42});
-  MAT.trouser.color.multiplyScalar(.93);
-  const knit=new THREE.CanvasTexture(knitFallback());knit.wrapS=knit.wrapT=THREE.RepeatWrapping;knit.repeat.set(30,30);knit.anisotropy=8;
-  MAT.knit=knit;
-  const img=new Image();img.onload=()=>{try{const c=cnv(img.width,img.height),x=c.getContext('2d');x.drawImage(img,0,0);x.getImageData(0,0,1,1);
-      knit.image=c;knit.needsUpdate=true;ST.dirty=true;}catch(e){/* file:// without access: keep the procedural knit */}};
-  /* procedural knit only: loading the bitmap stalled WebGL when served over http */
-  MAT.heatherS=new THREE.CanvasTexture(heatherTexture(.28));MAT.heatherW=new THREE.CanvasTexture(heatherTexture(.12));
-  [MAT.heatherS,MAT.heatherW].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(18,18);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;});
-  ST.clip=new THREE.Plane(new THREE.Vector3(0,1,0),-2);
-  MAT.tee=new THREE.MeshPhysicalMaterial({color:new THREE.Color(TEE_HEX.navy),vertexColors:true,roughness:.93,map:MAT.heatherW,bumpMap:knit,bumpScale:.6,
-    sheen:1,sheenRoughness:.75,sheenColor:new THREE.Color('#5a6478'),envMapIntensity:.4,side:THREE.DoubleSide,clippingPlanes:[ST.clip]});
-  const rib=new THREE.CanvasTexture(ribTexture());rib.wrapS=rib.wrapT=THREE.RepeatWrapping;rib.repeat.set(380,6);
-  MAT.rib=MAT.tee.clone();MAT.rib.normalMap=rib;MAT.rib.normalScale=new THREE.Vector2(.5,.5);MAT.rib.bumpMap=null;MAT.rib.clippingPlanes=[ST.clip];
-  MAT.tagTex=new THREE.CanvasTexture(tagCanvas(''));MAT.tagTex.colorSpace=THREE.SRGBColorSpace;MAT.tagTex.anisotropy=8;
-  MAT.tag=new THREE.MeshStandardMaterial({map:MAT.tagTex,roughness:.75,side:THREE.DoubleSide,envMapIntensity:.6,clippingPlanes:[ST.clip],polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-  const tp=new THREE.CanvasTexture(tapeTexture());tp.wrapS=THREE.RepeatWrapping;tp.colorSpace=THREE.SRGBColorSpace;tp.anisotropy=8;
-  MAT.tape=new THREE.MeshStandardMaterial({map:tp,roughness:.55,transparent:true,opacity:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,envMapIntensity:.7});
-}
+  const pm=new THREE.PMREMGenerator(R3);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();
+  cam=new THREE.PerspectiveCamera(22,1,.1,20);
+  // studio: strong key from the upper left, weak fill, a cool rim from behind (the reference's contrasty clay look)
+  R3.shadowMap.enabled=true;R3.shadowMap.type=THREE.PCFSoftShadowMap;
+  const key=new THREE.DirectionalLight('#ffffff',4.8);key.position.set(-1.6,2.8,2.0);key.castShadow=true;
+  key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.012;key.shadow.radius=4;
+  Object.assign(key.shadow.camera,{left:-.6,right:.6,top:1.95,bottom:.6,near:.5,far:6});key.target.position.set(0,1.25,0);scene.add(key,key.target);
+  const fill=new THREE.DirectionalLight('#eef0f2',.2);fill.position.set(2.4,1.0,1.8);scene.add(fill);
+  const rim=new THREE.DirectionalLight('#ffffff',2.1);rim.position.set(1.2,2.4,-2.4);scene.add(rim);
+  scene.add(new THREE.HemisphereLight('#eceff1','#262626',.14));
+  root=new THREE.Group();scene.add(root);
+  matBody=new THREE.MeshStandardMaterial({color:'#7a7a79',roughness:.56,metalness:0,vertexColors:true,envMapIntensity:.16});
+  // dressed: pull the body 7 mm in under the cloth (torso hem..neck, upper arms above the sleeve end) so it never pokes through the tee
+  ST.uDress={value:0};
+  matBody.onBeforeCompile=sh=>{sh.uniforms.uDress=ST.uDress;
+    sh.vertexShader=`uniform float uDress;`+String.fromCharCode(10)+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      { float y=transformed.y, ax=abs(transformed.x);
+        float top=mix(1.505,1.57,smoothstep(.065,.10,ax)); float band=smoothstep(.90,.95,y)*(1.-smoothstep(top-.025,top,y));
+        float arm=smoothstep(.155,.185,ax);
+        float sleeve=smoothstep(1.26,1.29,y);
+        float m=band*mix(1.,sleeve,arm);
+        transformed-=normalize(objectNormal)*.009*m*uDress; }`);};
+  matTee=new THREE.MeshPhysicalMaterial({color:TEE_HEX.navy,roughness:1,metalness:0,sheen:.25,sheenRoughness:.9,sheenColor:new THREE.Color(SHEEN.navy),
+    normalMap:cottonNormal(),normalScale:new THREE.Vector2(.45,.45),side:THREE.DoubleSide,envMapIntensity:.12});
+  return true;}
 
-/* ================================================================== BUILDERS */
-const tmp=new THREE.Vector3();
-function buildTorso(b){
-  const g=G.torso,{nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  const y0=.935,y1=1.66;const seam=[];const NN=(nu+1)*(nv+1);
-  if(!g.userData.tb||g.userData.tb.length!==NN)g.userData.tb={length:NN,push:new Float32Array(NN),ao:new Float32Array(NN),t:new Float32Array(NN)};
-  const PU=g.userData.tb.push,AO=g.userData.tb.ao,TT=g.userData.tb.t;
-  for(let j=0;j<=nv;j++){const y=y0+(y1-y0)*j/nv;const cz=torsoCZ(y,b);
-    for(let i=0;i<=nu;i++){const th=-PI+TAU*i/nu;const R=torsoR(th,y,b);const k=j*(nu+1)+i;
-      tmp.set(Math.sin(th)*R,y,cz+Math.cos(th)*R);let ao=1,pu=0;
-      if(y>1.2&&Math.abs(tmp.x)>.05){const f=torsoFillet(b,tmp);ao=f.ao;pu=f.push;
-        if(f.near&&f.near.d<SEAMK){const nn=armNormal(f.near.A,f.near.q,f.near.ph,nTmp);seam.push([k,nn.x,nn.y,nn.z,.5*(1-sstep(-.01,SEAMK,f.near.d))]);}}
-      if(Math.abs(tmp.x)>.06&&y<1.45){for(const A of b.arms){const r=armDist(A,tmp,9);if(r.s<9)ao*=1-.42*(1-sstep(-.004,.065,r.d))*sstep(.1,.2,r.s);}}
-      if(y<1.03)ao*=1-.32*(1-sstep(1.0,1.035,y));
-      PU[k]=pu;AO[k]=ao;}}
-  // separable 5-tap blur (wraps around in u) removes row-to-row jitter of the nearest-sample search
-  const blur=(A)=>{const W=nu+1;for(let j=0;j<=nv;j++){const o=j*W;for(let i=0;i<nu;i++){let t=0;for(let d=-2;d<=2;d++)t+=A[o+((i+d+nu)%nu)]*[1,4,6,4,1][d+2];TT[o+i]=t/16;}TT[o+nu]=TT[o];}
-    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){let t=0,w=0;for(let d=-2;d<=2;d++){const jj=j+d;if(jj<0||jj>nv)continue;const ww=[1,4,6,4,1][d+2];t+=TT[jj*W+i]*ww;w+=ww;}A[j*W+i]=t/w;}};
-  blur(PU);blur(AO);
-  for(let j=0;j<=nv;j++){const y=y0+(y1-y0)*j/nv;const cz=torsoCZ(y,b);
-    for(let i=0;i<=nu;i++){const th=-PI+TAU*i/nu;let R=torsoR(th,y,b);const k=j*(nu+1)+i;let yy=y;const ao=AO[k],pu=PU[k];
-      if(pu>0){const dR=(torsoR(th,y+.004,b)-torsoR(th,y-.004,b))/.008;const il=1/Math.sqrt(1+dR*dR);R+=pu*il;yy=y-pu*dR*il;}
-      const x=Math.sin(th)*R,z=cz+Math.cos(th)*R;P[k*3]=x;P[k*3+1]=yy;P[k*3+2]=z;
-      U[k*2]=(th+PI)/TAU;U[k*2+1]=y;
-      const tone=1+.026*vn3(x*7,y*7,z*7)+.008*vn3(x*31,y*31,z*31);const chest=1+.02*gauss(sAt(th),.4,.5)*gauss(y,1.33,.06);
-      C[k*3]=ao*tone*chest;C[k*3+1]=ao*tone*.995;C[k*3+2]=ao*tone*.99;}}
-  finish(g,true,[Math.round(nv*.5)*(nu+1)+nu/2,V(0,0,1)]);blendNormals(g,seam);
-}
-function armPoint(A,q,ph,extra,out){const r=armR(A,q.s,ph)+extra;const c=Math.cos(ph),s=Math.sin(ph);
-  out.set(q.p.x+r*(c*q.n.x+s*q.l.x),q.p.y+r*(c*q.n.y+s*q.l.y),q.p.z+r*(c*q.n.z+s*q.l.z));return r;}
-const _sl=[];function sampLerp(sm,f){const i0=Math.min(sm.length-2,Math.floor(f)),t=f-i0,a=sm[i0],c=sm[i0+1];
-  if(t<1e-6)return a;const o={p:a.p.clone().lerp(c.p,t),s:lerp(a.s,c.s,t),t:a.t.clone().lerp(c.t,t).normalize(),n:a.n.clone().lerp(c.n,t).normalize(),l:a.l.clone().lerp(c.l,t).normalize()};return o;}
-function buildArm(b,A,g){
-  const {nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array,sm=A.samp;
-  const rows=nv+1;const seam=[];
-  for(let j=0;j<rows;j++){const q=sampLerp(sm,j*(sm.length-1)/nv);
-    for(let i=0;i<=nu;i++){const ph=-PI+TAU*i/nu;const k=j*(nu+1)+i;let r=armPoint(A,q,ph,0,tmp);let ao=1;
-      const dt=armTorsoDist(b,tmp);
-      if(q.s<.27&&dt<SEAMK){const nn=torsoNormal(b,tmp,nTmp);seam.push([k,nn.x,nn.y,nn.z,.5*(1-sstep(-.01,SEAMK,dt))*(1-sstep(.17,.27,q.s))]);}
-      if(q.s<.18){const w=fwS(q.s);const push=filletPush(dt,fkS(q.s))*w;if(push>0){const c=Math.cos(ph),s=Math.sin(ph);const sa=q.s<0?clamp(-q.s/A.rcap,0,1):0,ca=Math.sqrt(1-sa*sa);
-        tmp.set(q.p.x+r*(c*q.n.x+s*q.l.x),q.p.y+r*(c*q.n.y+s*q.l.y),q.p.z+r*(c*q.n.z+s*q.l.z));
-        tmp.x+=push*(ca*(c*q.n.x+s*q.l.x)-sa*q.t.x);tmp.y+=push*(ca*(c*q.n.y+s*q.l.y)-sa*q.t.y);tmp.z+=push*(ca*(c*q.n.z+s*q.l.z)-sa*q.t.z);}}
-      if(q.s>.05)ao*=1-.34*(1-sstep(0,.045,dt))*sstep(.05,.12,q.s);
-      const dP=tmp.distanceTo(A.P);ao*=1-.4*(1-sstep(.0,.07,dP));
-      P[k*3]=tmp.x;P[k*3+1]=tmp.y;P[k*3+2]=tmp.z;U[k*2]=(ph+PI)/TAU*.5;U[k*2+1]=q.s;
-      const tone=1+.026*vn3(tmp.x*7,tmp.y*7,tmp.z*7)+.008*vn3(tmp.x*31,tmp.y*31,tmp.z*31);const fore=sstep(A.sE-.03,A.sE+.06,q.s);const elbow=gauss(q.s,A.sE,.03)*Math.pow(Math.max(0,-Math.cos(ph)),2);
-      C[k*3]=ao*tone*(1-.03*fore+.04*elbow);C[k*3+1]=ao*tone*(1-.06*fore-.02*elbow);C[k*3+2]=ao*tone*(1-.08*fore-.03*elbow);}}
-  const mid=Math.round(nv*.45)*(nu+1)+Math.round(nu*.75);
-  const q=sm[Math.round(.45*(sm.length-1))];
-  finish(g,true,[mid,V(q.l.x,q.l.y,q.l.z)]);blendNormals(g,seam);
-}
-function handPush(b,p){let best=0;for(const A of b.arms){const ab=tmp2.copy(A.H).sub(A.P);const ap=tmp3.copy(p).sub(A.P);const t=clamp(ap.dot(ab)/ab.lengthSq(),0,1);
-  const d=ap.sub(ab.multiplyScalar(t)).length();const tt=.034+.004-d+.006*(1-t);const kk=.022;const push=tt>kk?tt:tt>-kk?(tt+kk)*(tt+kk)/(4*kk):0;if(push>best)best=push;}return best;}
-const tmp2=new THREE.Vector3(),tmp3=new THREE.Vector3();
-function buildPelvis(b){
-  const g=G.pelvis,{nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  // rows: bottom .775 -> top edge 1.007, then 3 turn-in rows
-  const rows=[];const nMain=nv-3;for(let j=0;j<=nMain;j++)rows.push({y:.46+(1.004-.46)*j/nMain,ins:0});
-  rows.push({y:1.0065,ins:.0012},{y:1.0072,ins:.0032},{y:1.0055,ins:.0055});
-  for(let j=0;j<=nv;j++){const {y,ins}=rows[j];const cz=torsoCZ(y,b);
-    for(let i=0;i<=nu;i++){const th=-PI+TAU*i/nu;let R=pelvisR(th,y,b)-ins;const k=j*(nu+1)+i;
-      tmp.set(Math.sin(th)*R,y,cz+Math.cos(th)*R);R+=handPush(b,tmp);
-      R+=.0018*fbm3(Math.sin(th)*14,y*9,Math.cos(th)*14)*sstep(.97,.9,y)+.0026*fbm3(Math.sin(th)*5,y*7,Math.cos(th)*5)*sstep(.9,.8,y);
-      const x=Math.sin(th)*R,z=cz+Math.cos(th)*R;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;U[k*2]=(th+PI)/TAU*(62/55);U[k*2+1]=y;
-      let ao=1;for(const A of b.arms){const d=tmp.set(x,y,z).distanceTo(A.P);ao*=1-.5*(1-sstep(.02,.08,d));}
-      const pt=pocketTh(y);if(y<.962&&y>.85)ao*=1-.35*gauss(Math.abs(th),pt,.016);
-      ao*=1-.25*sstep(.86,.80,y);
-      C[k*3]=ao;C[k*3+1]=ao;C[k*3+2]=ao;}}
-  finish(g,true,[Math.round(nv*.6)*(nu+1)+nu/2,V(0,0,1)]);
-}
-function buildLeg(b,sgn,g){
-  const {nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  for(let j=0;j<=nv;j++){const y=.45+(.93-.45)*j/nv;const c=legC(y,b,sgn);let r0=legRad(y,b)*(1-.35*sstep(.86,.95,y));
-    for(let i=0;i<=nu;i++){const ph=-PI+TAU*i/nu;const k=j*(nu+1)+i;const sx=Math.sin(ph),cz=Math.cos(ph);
-      let r=r0*(1+.04*cz*cz)+.0026*fbm3(sx*2.5+sgn*5,y*7,cz*2.5)+.0008*vn3(sx*8,y*20,cz*8);
-      const med=Math.max(0,-sx*sgn);r-=.006*med*med*sstep(.84,.70,y);
-      tmp.set(c.x+sx*r,y,c.z+cz*r);r+=handPush(b,tmp);
-      const x=c.x+sx*r,z=c.z+cz*r;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;U[k*2]=(ph+PI)/TAU*(31/55);U[k*2+1]=y;
-      let ao=1-.35*med*sstep(.86,.74,y)*.8;for(const A of b.arms){const d=tmp.set(x,y,z).distanceTo(A.P);ao*=1-.45*(1-sstep(.02,.08,d));}
-      C[k*3]=ao;C[k*3+1]=ao;C[k*3+2]=ao;}}
-  finish(g,true,[Math.round(nv*.5)*(nu+1)+Math.round(nu*(sgn>0?.75:.25)),V(sgn,0,0)]);
-}
+/* gltfpack quantises positions (KHR_mesh_quantization): bake the node transform into float attributes so all maths is in metres */
+function dequantize(mesh){const g=mesh.geometry;mesh.updateWorldMatrix(true,false);const M=mesh.matrixWorld.clone();
+  const L=new THREE.Matrix3().setFromMatrix4(M),N=new THREE.Matrix3().getNormalMatrix(M),v=new THREE.Vector3();
+  const conv=(attr,fn)=>{const out=new Float32Array(attr.count*3);for(let i=0;i<attr.count;i++){v.fromBufferAttribute(attr,i);fn(v);out[i*3]=v.x;out[i*3+1]=v.y;out[i*3+2]=v.z;}return new THREE.BufferAttribute(out,3);};
+  g.setAttribute('position',conv(g.attributes.position,q=>q.applyMatrix4(M)));
+  if(g.attributes.normal)g.setAttribute('normal',conv(g.attributes.normal,q=>q.applyMatrix3(N).normalize()));
+  if(g.morphAttributes.position)g.morphAttributes.position=g.morphAttributes.position.map(a=>conv(a,q=>q.applyMatrix3(L)));
+  if(g.morphAttributes.normal)g.morphAttributes.normal=g.morphAttributes.normal.map(a=>conv(a,q=>q.applyMatrix3(N)));
+  mesh.position.set(0,0,0);mesh.quaternion.identity();mesh.scale.set(1,1,1);mesh.updateMatrix();
+  g.computeBoundingBox();g.computeBoundingSphere();return mesh;}
+function loadGLB(file){return fetchAsset(file).then(buf=>new Promise((res,rej)=>{const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);l.parse(buf.slice(0),'',g=>{
+  let mesh=null;g.scene.traverse(o=>{if(o.isMesh&&!mesh)mesh=o;});res(dequantize(mesh));},rej);}));}
 
-/* ---------------------------------------------------------------- tee */
-let _teeRows=null,_slRows=null;
-function TEE_ROWS(){if(_teeRows)return _teeRows;const r=[];
-  r.push({u:0,dy:.0075,ins:.0042},{u:0,dy:.003,ins:.0032},{u:0,dy:.0006,ins:.0016});
-  for(let k=0;k<=34;k++)r.push({u:0,dy:k/34*.030,ins:0,hz:k/34*.030});
-  for(let k=1;k<=150;k++)r.push({u:k/150,dy:.030*(1-k/150),ins:0});
-  _teeRows=r;return r;}
-function SL_ROWS(){if(_slRows)return _slRows;const r=[];
-  for(let k=0;k<=70;k++)r.push({t:k/70});
-  for(let k=1;k<=26;k++)r.push({t:1,ds:-.026+k/26*.026,hz:.026-k/26*.026});
-  r.push({t:1,ds:.0004,ins:.0014},{t:1,ds:-.002,ins:.0032},{t:1,ds:-.0065,ins:.0042});
-  _slRows=r;return r;}
-const neckTop=th=>1.497-.022*Math.cos(th)+.002*Math.cos(2*th);
-function stitch(hz){ // double topstitch grooves inside the 3 cm hem band
-  if(hz===undefined)return 0;return .0008*band(hz,0,.024,.0015)-.00055*(gauss(hz,.0175,.0007)+gauss(hz,.0235,.0007));}
-function teeColumn(b,F,th,out){ // returns arrays of y and R from hem (j=0) upward
-  const rows=TEE_ROWS(),n=rows.length;const top=neckTop(th);const hem=F.hem-.004*Math.cos(th);
-  const eBase=F.e/TAU/100;let run=0;const ys=out.ys,Rs=out.Rs,Rb=out.Rb;
-  for(let j=n-1;j>=0;j--){const rw=rows[j];const y=rw.u>0?hem+.030+rw.u*(top-hem-.030):hem+rw.dy;
-    const cz=torsoCZ(y,b);let rb=torsoR(th,y,b);tmp.set(Math.sin(th)*rb,y,cz+Math.cos(th)*rb);
-    if(y>1.2&&Math.abs(tmp.x)>.05){const pu=torsoFillet(b,tmp).push;if(pu>0){const dR=(torsoR(th,y+.004,b)-torsoR(th,y-.004,b))/.008;rb+=pu*Math.min(3,Math.sqrt(1+dR*dR));}}
-    let e=lerp(.0028,eBase,sstep(top,top-.075,y))*lerp(1,.45,sstep(1.40,1.47,y)*Math.pow(Math.abs(Math.sin(th)),2));
-    const s2=Math.abs(Math.sin(th));
-    let Rc=rb+e+F.drop*Math.pow(s2,5)*band(y,1.26,1.455,.035);
-    if(y<1.36){run=Math.max(run,Rc);Rc=Rc+F.a*(run-Rc);const tuck=F.tuck*s2*s2*gauss(y,1.07,.075);Rc-=tuck*Math.max(0,Rc-rb-e*.6);}
-    if(y<1.012){const tr=pelvisR(th,y,b)+.0026;tmp.set(Math.sin(th)*tr,y,cz+Math.cos(th)*tr);const tr2=tr+handPush(b,tmp);if(Rc<tr2)Rc=tr2;}
-    ys[j]=y;Rs[j]=Rc;Rb[j]=rb;}
-  // folds, seams and hem detail
-  for(let j=0;j<n;j++){const y=ys[j],rw=rows[j];let R=Rs[j];const rb=Rb[j];const loose=Math.max(0,R-rb-.004);
-    const x=Math.sin(th),z=Math.cos(th);
-    const at0=Math.abs(th),side=Math.abs(Math.sin(th));
-    // soft low-frequency drape
-    R+=(.10*loose+.0006*F.fold)*fbm3(x*2.4+3,y*3.2,z*2.4)*sstep(1.32,1.12,y);
-    // diagonal folds running from the armpits toward the hem centre (front and back)
-    {const fb=Math.cos(th)>=0?at0:PI-at0;const arc=(PI/2-fb)*.17;const ang=.62;const ph=(arc*Math.cos(ang)+(1.30-y)*Math.sin(ang))/(.055+.02*F.fold);
-     const env=gauss(fb,1.15,.38)*gauss(y,1.20,.10+.04*F.fold);R+=(.0014+.0016*F.fold+.12*loose)*env*Math.sin(ph*TAU+fbm3(x*3,y*4,z*3)*1.5);}
-    // hem flare + gentle waves for loose fits
-    R+=(.0012*F.fold+.035*loose)*sstep(1.0,.90,y)*Math.sin(th*5+fbm3(x*2,y,z*2)*2);
-    // under-arm drag folds
-    const at=Math.abs(th);R+=(.0012+.0016*F.fold)*gauss(at,PI/2,.35)*gauss(y,1.27,.05)*Math.sin((y*1.0+at*.07)*TAU/.028+at*3);
-    // slim: tension across the chest
-    if(F.ten>0)R-=F.ten*.0009*gauss(at,1.05,.3)*gauss(y,1.29,.06)*Math.pow(Math.max(0,Math.sin((y-at*.035)*TAU/.022)),3);
-    R=Math.max(R,rb+.0016);
-    // side seam
-    R-=.00075*gauss(adiff(th,PI/2)*R,0,.0016)+.00075*gauss(adiff(th,-PI/2)*R,0,.0016);R+=.00035*gauss(adiff(th,PI/2)*R,.0028,.0016)+.00035*gauss(adiff(th,-PI/2)*R,.0028,.0016);
-    R+=stitch(rw.hz);R-=rw.ins||0;
-    // keep cloth between arm and torso: limit radius to where the ray meets the arm
-    const czz=torsoCZ(y,b);
-    if(y<1.37){const wOver=sstep(F.hem+.085,F.hem+.04,y)*sstep(.84,.9,F.a);
-      for(const A of b.arms){const tn=armRayNear(A,th,y,czz);if(tn<R+.003){const lim=Math.max(rb+.0014,tn-.0035);let Rl=R;if(lim<R)Rl=lerp(R,lim,ARW);
-        let Ro=R;if(wOver>0)Ro=Math.max(R,lerp(R,ARF,ARW2));R=lerp(Rl,Ro,wOver);}}}
-    // smooth the armhole seam: cloth blends into the sleeve near the shoulder
-    if(y>1.27){tmp.set(x*R,y,czz+z*R);for(const A of b.arms){const d=armDist(A,tmp,.14);if(d.s<.14){const es=lerp(F.s0,F.s1,sstep(.02,F.se,Math.max(0,d.s)))+.0022;R+=filletPush(d.d-es-.003,.022)*(1-sstep(.06,.14,d.s));}}}
-    // keep cloth out of the arms
-    tmp.set(x*R,y,torsoCZ(y,b)+z*R);
-    Rs[j]=R;}
-}
-function buildTee(b,F){TS=true;try{buildTee2(b,F);}finally{TS=false;}}
-function buildTee2(b,F){
-  const g=G.tee,{nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  const n=nv+1,col={ys:new Float64Array(n),Rs:new Float64Array(n),Rb:new Float64Array(n)};const seam=[];
-  for(let i=0;i<=nu;i++){const th=-PI+TAU*i/nu;teeColumn(b,F,th,col);
-    for(let j=0;j<n;j++){const y=col.ys[j],R=col.Rs[j],cz=torsoCZ(y,b);const k=j*(nu+1)+i;const x=Math.sin(th)*R,z=cz+Math.cos(th)*R;
-      P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;U[k*2]=(th+PI)*.17;U[k*2+1]=y;
-      let ao=1;const gap=R-col.Rb[j];ao*=1-.12*(1-sstep(.002,.02,gap))*sstep(1.3,1.1,y);
-      if(j<3)ao*=.72;
-      tmp.set(x,y,z);if(y<1.5&&Math.abs(x)>.08){let bn=null,bd=9;for(const A of b.arms){const d=armDist(A,tmp,A.sP);if(d.s<9&&d.s>.06&&y<1.42)ao*=1-.35*(1-sstep(0,.05,d.d));
-          if(d.s<.22){const es=lerp(F.s0,F.s1,sstep(.02,F.se,Math.max(0,d.s)))+.0035;const dd=d.d-es;if(dd<bd){bd=dd;bn=d;}}}
-        if(bn&&bd<SEAMK){const nn=armNormal(bn.A,bn.q,bn.ph,nTmp);seam.push([k,nn.x,nn.y,nn.z,.5*(1-sstep(-.01,SEAMK,bd))*(1-sstep(.14,.22,bn.s))]);}}
-      ao*=1-.18*gauss(y,neckTop(th)-.002,.006);
-      C[k*3]=ao;C[k*3+1]=ao;C[k*3+2]=ao;}}
-  finish(g,true,[Math.round(nv*.5)*(nu+1)+nu/2,V(0,0,1)]);blendNormals(g,seam);
-  ST.teeCol=col;
-}
-function buildSleeve(b,F,A,g){
-  const {nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array,sm=A.samp;
-  const rows=SL_ROWS();const s0=-A.rcap*.999,s1=F.se;const seam=[];
-  const sampAt=s=>{let lo=0,hi=sm.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(sm[m].s>s)hi=m;else lo=m;}const a=sm[lo],c=sm[hi];const t=clamp((s-a.s)/((c.s-a.s)||1),0,1);
-    return {p:a.p.clone().lerp(c.p,t),s,t:a.t,n:a.n.clone().lerp(c.n,t).normalize(),l:a.l.clone().lerp(c.l,t).normalize()};};
-  for(let j=0;j<rows.length;j++){const rw=rows[j];const s=lerp(s0,s1,Math.pow(rw.t,1.0))+(rw.ds||0);const q=sampAt(s);
-    const es=lerp(F.s0,F.s1,sstep(.02,s1,s))+.0013;
-    for(let i=0;i<=nu;i++){const ph=-PI+TAU*i/nu;const k=j*(nu+1)+i;let r=armPoint(A,q,ph,0,tmp);
-      const dt=armTorsoDist(b,tmp);let fpu=0;if(s<.18){fpu=filletPush(dt,fkS(s))*fwS(s);}
-      if(s<.22&&dt<SEAMK){const nn=torsoNormal(b,tmp,nTmp);seam.push([k,nn.x,nn.y,nn.z,.5*(1-sstep(-.01,SEAMK,dt))*(1-sstep(.14,.22,s))]);}
-      let fold=(.0010+.0022*F.fold)*fbm3(Math.cos(ph)*2.2+A.sgn*4,s*14,Math.sin(ph)*2.2)*sstep(.0,.08,s);
-      fold+=.0012*F.fold*Math.sin(ph*3+s*40)*gauss(s,s1-.035,.03);
-      r+=es+fold+stitch(rw.hz)-(rw.ins||0);
-      if(s<.03)r+=.0012*(1-sstep(-.02,.03,s));
-      const c=Math.cos(ph),sn=Math.sin(ph);
-      const sa=s<0?clamp(-s/A.rcap,0,1):0,ca=Math.sqrt(1-sa*sa);const ex=c*q.n.x+sn*q.l.x,ey=c*q.n.y+sn*q.l.y,ez=c*q.n.z+sn*q.l.z;const tt=q.t||A.samp[0].t;
-      const x=q.p.x+r*ex+fpu*(ca*ex-sa*tt.x),y=q.p.y+r*ey+fpu*(ca*ey-sa*tt.y),z=q.p.z+r*ez+fpu*(ca*ez-sa*tt.z);
-      P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;U[k*2]=(ph+PI)*.06;U[k*2+1]=s;
-      let ao=1;if(j>=rows.length-3)ao=.7;ao*=1-.28*(1-sstep(0,.04,dt))*sstep(.03,.10,s)*Math.max(0,-sn);
-      C[k*3]=ao;C[k*3+1]=ao;C[k*3+2]=ao;}}
-  const q=sampAt(s1*.6);const mid=Math.round(nv*.6)*(nu+1)+Math.round(nu*.75);
-  finish(g,true,[mid,V(q.l.x,q.l.y,q.l.z)]);blendNormals(g,seam);
-}
-function buildCollar(b,F){
-  const g=G.col,{nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  for(let j=0;j<=nv;j++){const v=j/(nv-2);
-    for(let i=0;i<=nu;i++){const th=-PI+TAU*i/nu;const k=j*(nu+1)+i;const top=neckTop(th);
-      let y,ins=0;if(j<=nv-2){y=top-.004+v*.021;}else{y=top+.0165-(j-(nv-2))*.0035;ins=.0022*(j-(nv-2));}
-      const cz=torsoCZ(y,b);const vv=clamp(v,0,1);let R=torsoR(th,y,b)+.0032+.0016*Math.sin(PI*vv)-ins+.0006*(1-vv);
-      const x=Math.sin(th)*R,z=cz+Math.cos(th)*R;P[k*3]=x;P[k*3+1]=y;P[k*3+2]=z;U[k*2]=(th+PI)/TAU;U[k*2+1]=vv;
-      const ao=(j<=1?.8:1)*(j>=nv-1?.8:1);C[k*3]=ao;C[k*3+1]=ao;C[k*3+2]=ao;}}
-  finish(g,true,[Math.round(nv*.5)*(nu+1)+nu/2,V(0,0,1)]);
-}
-function buildTag(b,F){TS=true;try{buildTag2(b,F);}finally{TS=false;}}
-function buildTag2(b,F){
-  const g=G.tag,{nu,nv}=g.userData,P=g.attributes.position.array,U=g.attributes.uv.array,C=g.attributes.color.array;
-  const rows=TEE_ROWS(),n=rows.length,col={ys:new Float64Array(n),Rs:new Float64Array(n),Rb:new Float64Array(n)};
-  const thc=PI/2+.0,yc=F.hem+.048,Rref=torsoR(thc,yc,b)+.03;
-  for(let i=0;i<=nu;i++){const ac=(i/nu-.5)*.010;const th=thc+ac/Rref;teeColumn(b,F,th,col);
-    for(let j=0;j<=nv;j++){const y=yc-.0125+.025*j/nv;let lo=0;while(lo<n-2&&col.ys[lo+1]<y)lo++;const t=clamp((y-col.ys[lo])/((col.ys[lo+1]-col.ys[lo])||1),0,1);
-      let R=lerp(col.Rs[lo],col.Rs[lo+1],t)+.0011+.0007*Math.cos((i/nu-.5)*PI);const cz=torsoCZ(y,b);const k=j*(nu+1)+i;
-      P[k*3]=Math.sin(th)*R;P[k*3+1]=y;P[k*3+2]=cz+Math.cos(th)*R;U[k*2]=i/nu;U[k*2+1]=j/nv;C[k*3]=C[k*3+1]=C[k*3+2]=1;}}
-  finish(g,false,[Math.round(nv/2)*(nu+1)+nu/2,V(1,0,0)]);
-}
+/* morph weight per key from the calibration: base cm, and cm reached at key = 1 (never more than 1.15x) */
+function weights(m){const w={};for(const k of MK){const d=m[k]-CAL.base[k];const up=CAL.per_unit[k+'+'],dn=CAL.per_unit[k+'-'];
+  w[k+'+']=d>0?clamp(d/up,0,1.15):0;w[k+'-']=d<0?clamp(d/dn,0,1.15):0;}return w;}
+function applyMorph(mesh,w){if(!mesh||!mesh.morphTargetDictionary)return;const D=mesh.morphTargetDictionary,I=mesh.morphTargetInfluences;for(const k in w)if(D[k]!==undefined)I[D[k]]=w[k];}
 
-/* ---------------------------------------------------------------- measuring tape */
-function buildTape(which){
-  if(!body)return;const b=body;const pts=[],nrm=[];const F=curFit();const ease=ST.teeShown>.5?F.e/TAU/100+.004:0;
-  let width=.016;
-  if(which==='waist'){const y=b.yW,cz=torsoCZ(y,b);for(let i=0;i<=128;i++){const th=-PI+TAU*i/128;const R=torsoR(th,y,b)+.0025+ease*1.2;pts.push(V(Math.sin(th)*R,y,cz+Math.cos(th)*R));nrm.push(V(0,1,0));}}
-  else if(which==='biceps'){const A=b.arms[0];const sm=A.samp;let q=sm[0];for(const s of sm){if(s.s>=.165){q=s;break;}}
-    const t=q.t;for(let i=0;i<=96;i++){const ph=-PI+TAU*i/96;const p=V(0,0,0);armPoint(A,q,ph,.0025+(ST.teeShown>.5&&curFit().se>.17?.02:0),p);pts.push(p);nrm.push(t.clone());}}
-  else{const y=1.405,cz=torsoCZ(y,b);for(let i=0;i<=80;i++){const th=PI/2+.18+(PI-.36)*i/80;let R=torsoR(th,y,b)+.0035+ease;tmp.set(Math.sin(th)*R,y,cz+Math.cos(th)*R);R+=torsoFillet(b,tmp).push;
-      pts.push(V(Math.sin(th)*R,y,cz+Math.cos(th)*R));nrm.push(V(0,1,0));}}
-  const n=pts.length,pos=new Float32Array(n*2*3),uv=new Float32Array(n*2*2),idx=[];let L=0;
-  for(let i=0;i<n;i++){if(i)L+=pts[i].distanceTo(pts[i-1]);const w=nrm[i].clone().multiplyScalar(width/2);
-    pos.set([pts[i].x-w.x,pts[i].y-w.y,pts[i].z-w.z,pts[i].x+w.x,pts[i].y+w.y,pts[i].z+w.z],i*6);uv.set([L/1.0,0,L/1.0,1],i*4);
-    if(i<n-1){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
-  G.tape.dispose();G.tape=new THREE.BufferGeometry();GH.tape=GL.tape=G.tape;G.tape.setAttribute('position',new THREE.BufferAttribute(pos,3));G.tape.setAttribute('uv',new THREE.BufferAttribute(uv,2));G.tape.setIndex(idx);G.tape.computeVertexNormals();
-  M.tape.geometry=G.tape;ST.tapeBuilt=which;
-}
+/* ---------------- measuring bands (dashed white rings + nodes), recomputed on the CPU from the morphed surface ---------------- */
+function morphedPos(mesh,idx,w,out){const g=mesh.geometry,p=g.attributes.position,ma=g.morphAttributes.position||[],D=mesh.morphTargetDictionary;
+  out.set(p.getX(idx),p.getY(idx),p.getZ(idx));for(const k in w){const t=D[k];if(t===undefined||!w[k])continue;const a=ma[t];out.x+=a.getX(idx)*w[k];out.y+=a.getY(idx)*w[k];out.z+=a.getZ(idx)*w[k];}return out;}
+function sliceLoop(mesh,pred,axis,center,e1,e2,N,inner){ // per angle bin, the outermost (or innermost) vertex of the slice: an ordered ring of indices
+  const p=mesh.geometry.attributes.position,best=new Array(N).fill(-1),br=new Float32Array(N),v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(!pred(v))continue;const r=v.clone().sub(center);const a=Math.atan2(r.dot(e2),r.dot(e1));const b=Math.floor((a+PI)/TAU*N)%N;const rr=r.length();if(best[b]<0||(inner?rr<br[b]:rr>br[b])){br[b]=rr;best[b]=i;}}
+  const ring=[];for(let b=0;b<N;b++)if(best[b]>=0)ring.push(best[b]);return ring;}
+function buildBands(){const g=bodyM.geometry;g.computeBoundingBox();const bb=g.boundingBox,p=g.attributes.position;
+  /* body B ends at the thighs: band heights come from the full-figure height in body_cal, not the bounding box */
+  const LMK=CAL&&CAL.landmarks_m,H=LMK?LMK.full_height:bb.max.y-bb.min.y,y0=LMK?LMK.floor:bb.min.y;
+  const up=new THREE.Vector3(0,1,0),ex=new THREE.Vector3(1,0,0),ez=new THREE.Vector3(0,0,1);
+  const yChest=y0+.735*H,yWaist=y0+.595*H;
+  bands.back={ring:sliceLoop(bodyM,v=>Math.abs(v.y-yChest)<.006&&Math.abs(v.x)<.158,up,new THREE.Vector3(0,yChest,0),ex,ez,120),offset:.004};
+  bands.waist={ring:sliceLoop(bodyM,v=>Math.abs(v.y-yWaist)<.006&&Math.abs(v.x)<.17,up,new THREE.Vector3(0,yWaist,0),ex,ez,96),offset:.004};
+  // biceps: the wearer's left upper arm (+x), slice perpendicular to its axis (PCA of the arm points)
+  const pts=[];const v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.set(p.getX(i),p.getY(i),p.getZ(i));if(v.x>(LMK?.22:.15)&&v.y>y0+(LMK?.66:.67)*H&&v.y<y0+(LMK?.76:.78)*H)pts.push(v.clone());}
+  const c=pts.reduce((a,b)=>a.add(b),new THREE.Vector3()).multiplyScalar(1/pts.length);
+  let ax=new THREE.Vector3(.1,1,0).normalize();for(let it=0;it<20;it++){const n=new THREE.Vector3();for(const q of pts){const d=q.clone().sub(c);n.addScaledVector(d,d.dot(ax));}ax=n.normalize();}
+  if(ax.y<0)ax.negate();const e1=new THREE.Vector3().crossVectors(ax,ez).normalize(),e2=new THREE.Vector3().crossVectors(ax,e1).normalize();
+  bands.biceps={ring:sliceLoop(bodyM,q=>{const d=q.clone().sub(c);const rad=d.clone().sub(ax.clone().multiplyScalar(d.dot(ax))).length();return Math.abs(d.dot(ax))<.006&&rad>.022&&rad<.095&&q.x>.08&&d.length()<.11;},ax,c,e1,e2,48,true),offset:.004};
+  const ribMat=new THREE.MeshBasicMaterial({color:'#ffffff',side:THREE.DoubleSide,transparent:true,opacity:.96,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
+  const nodeMat=new THREE.MeshBasicMaterial({color:'#ffffff'});const nodeG=new THREE.SphereGeometry(.0085,20,14);
+  bands.biceps.up=ax.clone();bands.back.up=up.clone();bands.waist.up=up.clone();
+  for(const k of MK){const B=bands[k],n=B.ring.length;B.geo=new THREE.BufferGeometry();
+    B.geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*4*3),3));const idx=[];for(let q=0;q<n;q++){const o=q*4;idx.push(o,o+1,o+2,o+2,o+1,o+3);}B.geo.setIndex(idx);
+    B.line=new THREE.Mesh(B.geo,ribMat.clone());B.line.renderOrder=3;B.line.frustumCulled=false;root.add(B.line);B.node=new THREE.Mesh(nodeG,nodeMat);root.add(B.node);B.anchor=new THREE.Vector3();}
+  updateBands();}
+function updateBands(){if(!bodyM||!bands.back)return;const w=weights(ST.measCur),v=new THREE.Vector3();
+  for(const k of MK){const B=bands[k];if(!B.ring.length)continue;const c=new THREE.Vector3();const P=B.ring.map(i=>morphedPos(bodyM,i,w,new THREE.Vector3()));
+    P.forEach(q=>c.add(q));c.multiplyScalar(1/P.length);
+    if(k!=='biceps'){ // a tape is level and smooth: same height all round, radius smoothed around the ring
+      const n=P.length,R=P.map(q=>Math.hypot(q.x-c.x,q.z-c.z)),A=P.map(q=>Math.atan2(q.z-c.z,q.x-c.x));
+      const Rs=R.map((_,i)=>{let s_=0,ws=0;for(let d=-4;d<=4;d++){const w_=5-Math.abs(d);s_+=Math.max(R[(i+d+n)%n],0)*w_;ws+=w_;}return Math.max(R[i],s_/ws);});
+      P.forEach((q,i)=>{q.set(c.x+Math.cos(A[i])*Rs[i],c.y,c.z+Math.sin(A[i])*Rs[i]);});}
+    let bi=0,bz=-9;P.forEach((q,i)=>{const o=q.clone().sub(c);const L=o.length()||1;q.addScaledVector(o,B.offset/L);
+      const score=k==='biceps'?q.x+q.z*.4:q.z-Math.abs(q.x-c.x)*6;if(score>bz){bz=score;bi=i;}});
+    // dashed ribbon, 3.5 mm wide, dashes by arc length (16 mm on / 10 mm off)
+    const pos=B.geo.attributes.position.array,n=P.length,hw=.00175,u=B.up;let acc=0;pos.fill(0);
+    for(let q=0;q<n;q++){const a_=P[q],b_=P[(q+1)%n];const L=a_.distanceTo(b_);const mid=(acc+L/2)%.026;acc+=L;if(mid>.016||L>.05)continue;
+      const o=q*12;const put=(off,p_,sg)=>{pos[o+off]=p_.x+u.x*hw*sg;pos[o+off+1]=p_.y+u.y*hw*sg;pos[o+off+2]=p_.z+u.z*hw*sg;};
+      put(0,a_,1);put(3,a_,-1);put(6,b_,1);put(9,b_,-1);}
+    B.geo.attributes.position.needsUpdate=true;B.geo.computeBoundingSphere();
+    B.node.position.copy(P[bi]);B.anchor.copy(P[bi]);}
+  const vis=!ST.teeOn||!!ST.tapeOn;for(const k of MK){if(!bands[k].line)continue;const on=!!(vis&&(!ST.tapeOn||ST.tapeOn===k||!ST.teeOn));bands[k].line.visible=on;bands[k].node.visible=on&&!ST.teeOn;
+    bands[k].line.material.opacity=ST.tapeOn&&ST.tapeOn!==k?.35:.95;}}
 
-/* ================================================================== REBUILD */
-function curFit(){const o={};FKEYS.forEach((k,i)=>o[k]=ST.fitCur[i]);return o;}
-function fitVec(f){return FKEYS.map(k=>FITP[f][k]);}
-function rebuildBody(){body=makeBody(ST.measCur);buildTorso(body);buildArm(body,body.arms[0],G.armL);buildArm(body,body.arms[1],G.armR);
-  buildPelvis(body);ST.teeStale=true;placeAnchors();}
-function rebuildTee(){if(!body)return;const F=curFit();buildTee(body,F);buildSleeve(body,F,body.arms[0],G.slL);buildSleeve(body,F,body.arms[1],G.slR);buildCollar(body,F);buildTag(body,F);ST.teeStale=false;placeAnchors();}
-
-/* ================================================================== ANCHORS / HANDLES */
-const anchors={back:{p:V(0,0,0),n:V(0,0,0)},biceps:{p:V(0,0,0),n:V(0,0,0)},waist:{p:V(0,0,0),n:V(0,0,0)}};
-function placeAnchors(){if(!body)return;const b=body;const F=ST.fitCur?curFit():FITP.normal;const on=ST.teeOn;
-  { // biceps: wearer's left arm (screen right), front-lateral
-    const A=b.arms[0];let q=A.samp[0];for(const s of A.samp){if(s.s>=.165){q=s;break;}}const ph=1.05;
-    const r=armR(A,q.s,ph)+(on?F.s1+.004:0);const c=Math.cos(ph),s=Math.sin(ph);
-    anchors.biceps.n.set(c*q.n.x+s*q.l.x,c*q.n.y+s*q.l.y,c*q.n.z+s*q.l.z);anchors.biceps.p.copy(q.p).addScaledVector(anchors.biceps.n,r);}
-  { // back: wearer's right shoulder tip (screen left)
-    const A=b.arms[1];const q=A.samp[Math.round(18*.55)];const ph=1.3;const r=armR(A,q.s,ph)+(on?.006:0);const c=Math.cos(ph),s=Math.sin(ph);
-    anchors.back.n.set(c*q.n.x+s*q.l.x,c*q.n.y+s*q.l.y,c*q.n.z+s*q.l.z);anchors.back.p.copy(q.p).addScaledVector(anchors.back.n,r);}
-  { // waist: belly side, wearer's right (screen left)
-    const th=-.78,y=b.yW,cz=torsoCZ(y,b);const R=torsoR(th,y,b)+(on?F.e/TAU/100*1.6+.004:0);
-    anchors.waist.p.set(Math.sin(th)*R,y,cz+Math.cos(th)*R);anchors.waist.n.set(Math.sin(th),0,Math.cos(th));}
-}
-const hEls={};
-function updateHandles(){
-  if(!body)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;group.updateMatrixWorld();
-  const camP=cam.position;
-  for(const k in anchors){const el=hEls[k];if(!el)continue;const a=anchors[k];const p=a.p.clone().applyMatrix4(group.matrixWorld);const n=a.n.clone().transformDirection(group.matrixWorld);
-    const vis=n.dot(camP.clone().sub(p).normalize())>.22||(ST.drag&&ST.drag.m===k);
-    const s=p.clone().project(cam);const x=(s.x*.5+.5)*w,y=(-s.y*.5+.5)*h;
-    el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
-    el.classList.toggle('b-vis',vis&&ST.handlesOn);el.classList.toggle('b-hid',!(vis&&ST.handlesOn));
-    el._sx=x;}
-  const c=V(0,1.15,0).applyMatrix4(group.matrixWorld).project(cam);ST.centerX=(c.x*.5+.5)*w;
-}
-
-/* ================================================================== CAMERA FRAMING */
-function frame(){
-  if(!R3)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
-  R3.setSize(w,h,false);
+/* ---------------- framing: head to upper thighs, large, next to the panel ---------------- */
+function frame(){if(!R3)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;
+  R3.setSize(w,h,false);cam.aspect=w/h;
   const desk=window.innerWidth>900;const pr=document.getElementById('b-panel').getBoundingClientRect(),sr=st.getBoundingClientRect();
-  const room=desk?Math.max(300,pr.left-sr.left-24):w;const avail=desk?Math.min(room,1100):w; // t101: figure area capped at 1100 px, sat next to the panel
-  const cxPx=desk?room-avail/2:w/2;
-  const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||56;
-  const pz=hashParams();const zoom=+pz.zoom||1;
-  const top=1.572,bot=desk?.57:.655,needW=desk?1.0:.84;const hh=Math.max(200,h-navH-(desk?18:6)-(desk?40:44));let span=(top-bot)*(desk?1.08:1.04);
-  if(span*avail/hh<needW)span=needW*hh/avail;
-  span*=h/hh; // span covers the whole canvas height; body sits in the band under the nav
-  let fov=20;cam.aspect=w/h;
-  let cy=top+((navH+(desk?18:6))/h)*span-span/2;if(pz.cy)cy=+pz.cy;const dist=(span/2)/Math.tan(fov/2*PI/180);if(zoom!==1){fov=2*Math.atan(Math.tan(fov/2*PI/180)/zoom)*180/PI;}cam.fov=fov;
+  const room=desk?Math.max(300,pr.left-sr.left-24):w;const avail=desk?Math.min(room,900):w;const cx=desk?room/2:w/2;
+  const navH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||62;
+  const top=1.84,bot=desk?.93:.95;const span=(top-bot);const A=h-navH; // head to waistband: no thighs in view
+  const sc=A*(desk?.74:.8)/span; // px per metre: head..waistband fills ~74% of the visible area
+  let vspan=h/sc;const needW=.78;if(vspan*cam.aspect*(avail/w)<needW)vspan=needW/(cam.aspect*(avail/w));
+  const fov=cam.fov*PI/180,dist=vspan/2/Math.tan(fov/2);const canvasTop=top+(navH+A*.07)*(vspan/h);const cy=canvasTop-vspan/2;
   cam.position.set(0,cy,dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();
-  const shift=(cxPx-w/2)/(w/2);cam.projectionMatrix.elements[8]=-shift;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-  ST.pxPerM=h/span;ST.dirty=true;
-}
+  const shift=(cx-w/2)/(w/2);cam.projectionMatrix.elements[8]=-shift;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+  ST.pxPerM=h/vspan;ST.dirty=true;}
 
-/* ================================================================== LOOP */
-function tick(t){
-  ST.raf=requestAnimationFrame(tick);
-  const dt=ST.last?Math.min(.05,(t-ST.last)/1000):.016;ST.last=t;let anim=false;
-  // rotation
+/* ---------------- handles (screen-space buttons on the band nodes) ---------------- */
+function updateHandles(){if(!bands.back)return;const st=document.getElementById('b-stage');const w=st.clientWidth,h=st.clientHeight;const v=new THREE.Vector3();
+  for(const k of MK){const el=hEls[k];if(!el)continue;v.copy(bands[k].anchor).applyMatrix4(root.matrixWorld);
+    const nrm=v.clone().setY(0).normalize(),toCam=cam.position.clone().sub(v).setY(0).normalize();const vis=nrm.dot(toCam)>.15&&!ST.teeOn;
+    v.project(cam);el.style.transform='translate3d('+((v.x*.5+.5)*w).toFixed(1)+'px,'+((-v.y*.5+.5)*h).toFixed(1)+'px,0)';
+    el.classList.toggle('b-vis',vis);el.classList.toggle('b-hid',!vis);el._sx=(v.x*.5+.5)*w;}
+  ST.centerX=w/2;}
+
+/* ---------------- loop ---------------- */
+function tick(t){ST.raf=requestAnimationFrame(tick);const dt=ST.last?Math.min(.05,(t-ST.last)/1000):.016;ST.last=t;let anim=false;
   if(!ST.drag){if(Math.abs(ST.vel)>.002){ST.angle+=ST.vel*dt;ST.vel*=Math.pow(.04,dt);anim=true;}else ST.vel=0;
-    if(ST.auto&&!ST.shot&&performance.now()>ST.resumeAt){ST.angle+=.17*dt;anim=true;}}
-  group.rotation.y=-ST.angle;
-  // measures morph
-  const mc=ST.measCur,mt=ST.measTgt;let mm=false;const kf=1-Math.exp(-dt/.075);
-  for(const k of ['biceps','back','waist']){const d=mt[k]-mc[k];if(Math.abs(d)>.03){mc[k]+=d*kf;mm=true;}else if(d!==0){mc[k]=mt[k];mm=true;}}
-  const now=performance.now();
-  if(mm){if(!ST.shot)useLOD(true);rebuildBody();anim=true;ST.chg=now;if(ST.tapeOn)buildTape(ST.tapeOn);}
-  // fit morph
-  let fm=false;for(let i=0;i<FKEYS.length;i++){const d=ST.fitTgt[i]-ST.fitCur[i];if(Math.abs(d)>1e-4){ST.fitCur[i]+=d*kf*.9;fm=true;}else ST.fitCur[i]=ST.fitTgt[i];}
-  if(fm&&!ST.shot)useLOD(true);
-  if((fm||ST.teeStale)&&ST.teeShown>0){if(ST.lod&&!mm&&!fm){/* body changed while low-res: tee follows */}rebuildTee();anim=true;ST.chg=now;}
-  if(ST.lod&&!mm&&!fm&&!ST.sliding&&now-(ST.chg||0)>220){useLOD(false);rebuildBody();if(ST.teeShown>0)rebuildTee();if(ST.tapeOn)buildTape(ST.tapeOn);anim=true;}
-  // tee reveal (clip plane slides down from the neck)
-  const tgt=ST.teeOn?1:0;if(ST.teeShown!==tgt){ST.teeShown=clamp(ST.teeShown+(tgt?1:-1)*dt/.75,0,1);if(ST.teeShown>0&&ST.teeStale)rebuildTee();anim=true;}
-  const e=ST.teeShown,ease=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;ST.clip.constant=-lerp(1.66,.80,ease);
-  ST.teeMeshes.forEach(m=>m.visible=ST.teeShown>0);
-  // colour
-  if(!MAT.tee.color.equals(ST.colTgt)){MAT.tee.color.lerp(ST.colTgt,Math.min(1,kf*.8));MAT.rib.color.copy(MAT.tee.color);if(Math.abs(MAT.tee.color.r-ST.colTgt.r)+Math.abs(MAT.tee.color.g-ST.colTgt.g)+Math.abs(MAT.tee.color.b-ST.colTgt.b)<.002){MAT.tee.color.copy(ST.colTgt);MAT.rib.color.copy(ST.colTgt);}anim=true;}
-  // tape fade
-  const ta=ST.tapeOn?1:0;if(MAT.tape.opacity!==ta){MAT.tape.opacity=clamp(MAT.tape.opacity+(ta?1:-1)*dt/.25,0,1);M.tape.visible=MAT.tape.opacity>0;anim=true;}
-  if(anim||ST.dirty){if(ST.pr!==ST.prLo){ST.pr=ST.prLo;R3.setPixelRatio(ST.pr);frame();}R3.render(scene,cam);updateHandles();ST.dirty=false;ST.idleAt=now;}
-  else if(ST.pr!==ST.prHi&&now-(ST.idleAt||0)>900&&!ST.shot){ST.pr=ST.prHi;R3.setPixelRatio(ST.pr);frame();R3.render(scene,cam);ST.dirty=false;}
-}
+    if(ST.auto&&!ST.shot&&performance.now()>ST.resumeAt){ST.angle+=.22*dt;anim=true;}}
+  root.rotation.y=ST.angle;
+  // measures ease toward their targets: GPU morph weights only
+  let mm=false;const kf=1-Math.exp(-dt/.06);for(const k of MK){const d=ST.measTgt[k]-ST.measCur[k];if(Math.abs(d)>.02){ST.measCur[k]+=d*kf;mm=true;}else if(d){ST.measCur[k]=ST.measTgt[k];mm=true;}}
+  if(mm||ST.shot&&!ST.applied){const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();anim=true;ST.applied=true;}
+  if(!matTee.color.equals(ST.colTgt)){matTee.color.lerp(ST.colTgt,Math.min(1,kf*.7));if(Math.abs(matTee.color.r-ST.colTgt.r)+Math.abs(matTee.color.g-ST.colTgt.g)+Math.abs(matTee.color.b-ST.colTgt.b)<.003)matTee.color.copy(ST.colTgt);anim=true;}
+  if(anim||ST.dirty){R3.render(scene,cam);updateHandles();ST.dirty=false;
+    // adaptive resolution: keep >= 55 fps while moving
+    ST.frames++;if(!ST.fpsT)ST.fpsT=t;if(t-ST.fpsT>1000){const fps=ST.frames*1000/(t-ST.fpsT);ST.frames=0;ST.fpsT=t;window.__bFps=fps;
+      if(fps<52&&ST.pr>1){ST.pr=Math.max(1,ST.pr-.25);R3.setPixelRatio(ST.pr);frame();}else if(fps>58&&ST.pr<ST.prMax){ST.pr=Math.min(ST.prMax,ST.pr+.25);R3.setPixelRatio(ST.pr);frame();}}}}
 function start(){if(!ST.raf&&ST.gl&&ST.active&&!document.hidden&&ST.onScreen!==false){ST.last=0;ST.raf=requestAnimationFrame(tick);}}
 function stop(){if(ST.raf){cancelAnimationFrame(ST.raf);ST.raf=0;}}
 
-/* ================================================================== UI */
-const UI={};
-function setColour(c){ST.colour=c;const hex=TEE_HEX[c]||TEE_HEX.navy;ST.colTgt.set(hex);
-  if(MAT.tee){const m=c==='grey'?MAT.heatherS:MAT.heatherW;if(MAT.tee.map!==m){MAT.tee.map=m;MAT.rib.map=m;MAT.tee.needsUpdate=true;MAT.rib.needsUpdate=true;}
-    const sh={grey:'#c9c9c6',navy:'#56627c',black:'#4a4a4e',white:'#ffffff'}[c];MAT.tee.sheenColor.set(sh);MAT.rib.sheenColor.set(sh);
-    MAT.tee.sheen=c==='white'?.35:c==='black'?.8:.55;MAT.rib.sheen=MAT.tee.sheen;MAT.tee.envMapIntensity=c==='white'?.32:c==='black'?.65:.4;MAT.rib.envMapIntensity=MAT.tee.envMapIntensity;}
+/* ---------------- UI ---------------- */
+let saveT=0,selfSet=false;
+function setColour(c){if(!TEE_HEX[c])c='navy';ST.colour=c;ST.colTgt=(ST.colTgt||new THREE.Color()).set(TEE_HEX[c]);
+  if(matTee){matTee.sheenColor.set(SHEEN[c]);matTee.sheen=c==='white'?.12:c==='black'?.35:.22;}
   document.querySelectorAll('#view-avatar .b-sw').forEach(s=>s.classList.toggle('b-sel',s.dataset.c===c));
   const sn=document.getElementById('b-swn');if(sn)sn.textContent=(JMP.COLOURS[c]||{}).name||'';ST.dirty=true;}
-const FIT_D={slim:'Close to the body, 4 cm of ease.',normal:'Clean and easy, 10 cm of ease.',oversize:'Dropped shoulder, relaxed, 24 cm of ease.'};
-function setFit(f){if(!FITP[f]||f==='oversize')f='normal';ST.fit=f;ST.fitTgt=fitVec(f);if(!ST.fitCur)ST.fitCur=fitVec(f);
+function setFit(f){if(f!=='slim')f='normal';ST.fit=f;
   document.querySelectorAll('#view-avatar .b-fit').forEach(b=>{b.classList.toggle('b-sel',b.dataset.f===f);b.setAttribute('aria-selected',b.dataset.f===f);});
-  const d=document.getElementById('b-fitd');if(d)d.textContent=FIT_D[f];ST.dirty=true;}
-function setName(n){ST.name=(n||'').slice(0,14);if(MAT.tagTex){MAT.tagTex.image=tagCanvas(ST.name);MAT.tagTex.needsUpdate=true;ST.dirty=true;}
+  const d=document.getElementById('b-fitd');if(d)d.textContent=FIT_D[f];showTee();ST.dirty=true;}
+function setName(n){ST.name=(n||'').slice(0,14);if(label){label.material.map.image=labelCanvas(ST.name);label.material.map.needsUpdate=true;ST.dirty=true;}
   const inp=document.getElementById('b-name');if(inp&&document.activeElement!==inp)inp.value=ST.name;}
-function setTee(on){ST.teeOn=!!on;document.getElementById('view-avatar').classList.toggle('b-teeon',ST.teeOn);if(ST.teeOn)ST.teeStale=true;placeAnchors();ST.dirty=true;}
-function syncSliders(){const m=ST.measTgt;for(const k of ['biceps','back','waist']){const r=document.getElementById('b-r-'+k);const rg=JMP.RANGES[k];
-  r.min=rg[0];r.max=rg[1];r.value=Math.round(m[k]);r.style.setProperty('--p',((m[k]-rg[0])/(rg[1]-rg[0])*100).toFixed(1)+'%');document.getElementById('b-v-'+k).textContent=Math.round(m[k]);}
+function showTee(){for(const f in tees)tees[f].visible=ST.teeOn&&f===ST.fit;if(label)label.visible=ST.teeOn;if(ST.uDress)ST.uDress.value=ST.teeOn&&tees[ST.fit]?1:0;updateBands();ST.dirty=true;}
+const TEE_LIVE=true;/* 10 Dec: body_B sim installed and checked (front / 3/4 / back, 1440 + 390) */
+function teeAllowed(){return TEE_LIVE||hashParams().tee==='1';}
+function setTee(on){if(!teeAllowed())on=false;document.getElementById('view-avatar').classList.toggle('b-teeoff',!teeAllowed());ST.teeOn=!!on;document.getElementById('view-avatar').classList.toggle('b-teeon',ST.teeOn);showTee();}
+function syncSliders(){const m=ST.measTgt;for(const k of MK){const r=document.getElementById('b-r-'+k);const rg=JMP.RANGES[k];
+  r.min=rg[0];r.max=rg[1];r.value=Math.round(m[k]);const pct=((m[k]-rg[0])/(rg[1]-rg[0])*100).toFixed(1)+'%';r.style.setProperty('--p',pct);r.style.setProperty('--pct',pct);document.getElementById('b-v-'+k).textContent=Math.round(m[k]);}
   updateSize();}
 function updateSize(){const m={biceps:Math.round(ST.measTgt.biceps),back:Math.round(ST.measTgt.back),waist:Math.round(ST.measTgt.waist)};const s=JMP.sizeFor(m);
   document.getElementById('b-sno').textContent=s.code;const so=document.getElementById('b-sof');if(so)so.textContent='No. '+s.no;const sl=document.getElementById('b-slab');sl.textContent=s.label+(s.flags.length?' · outside the usual grid':'');}
-let saveT=0,selfSet=false;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{const m=ST.measTgt;selfSet=true;JMP.set({measures:{biceps:Math.round(m.biceps),back:Math.round(m.back),waist:Math.round(m.waist)},measured:true});selfSet=false;},300);}
-function setMeasure(k,v,doSave){const rg=JMP.RANGES[k];ST.measTgt[k]=clamp(v,rg[0],rg[1]);syncSliders();if(doSave)save();}
-function showTape(k){ST.tapeOn=k;if(k&&body)buildTape(k);document.querySelectorAll('#view-avatar .b-row').forEach(r=>r.classList.toggle('b-act',r.dataset.m===k));ST.dirty=true;}
-
+function setMeasure(k,v,doSave){const rg=JMP.RANGES[k];ST.measTgt[k]=clamp(v,rg[0],rg[1]);syncSliders();if(doSave)save();ST.dirty=true;}
+function showTape(k){ST.tapeOn=k;document.querySelectorAll('#view-avatar .b-row').forEach(r=>r.classList.toggle('b-act',r.dataset.m===k));updateBands();ST.dirty=true;}
 function bindUI(){
-  const root=document.getElementById('view-avatar');
-  const sws=root.querySelector('.b-sws');sws.innerHTML=Object.keys(JMP.COLOURS).map(c=>'<button class="b-sw" type="button" data-c="'+c+'" style="--c:'+JMP.COLOURS[c].hex+'" aria-label="'+JMP.COLOURS[c].name+'"></button>').join('');
+  const rootEl=document.getElementById('view-avatar');
+  const sws=rootEl.querySelector('.b-sws');sws.innerHTML=Object.keys(JMP.COLOURS).map(c=>'<button class="b-sw" type="button" data-c="'+c+'" style="--c:'+JMP.COLOURS[c].hex+'" aria-label="'+JMP.COLOURS[c].name+'"></button>').join('');
   sws.addEventListener('click',e=>{const b=e.target.closest('.b-sw');if(!b)return;setColour(b.dataset.c);selfSet=true;JMP.set({colour:b.dataset.c});selfSet=false;});
-  root.querySelector('.b-fits').addEventListener('click',e=>{const b=e.target.closest('.b-fit');if(!b)return;setFit(b.dataset.f);selfSet=true;JMP.set({fit:b.dataset.f});selfSet=false;});
+  rootEl.querySelector('.b-fits').addEventListener('click',e=>{const b=e.target.closest('.b-fit');if(!b)return;setFit(b.dataset.f);selfSet=true;JMP.set({fit:b.dataset.f});selfSet=false;});
   const nm=document.getElementById('b-name');let nt=0;nm.addEventListener('input',()=>{setName(nm.value);clearTimeout(nt);nt=setTimeout(()=>{selfSet=true;JMP.set({name:nm.value.slice(0,14)});selfSet=false;},250);});
-  for(const k of ['biceps','back','waist']){const r=document.getElementById('b-r-'+k);const row=r.closest('.b-row');
-    r.addEventListener('input',()=>{ST.sliding=true;setMeasure(k,+r.value,true);});
-    const rel=()=>{ST.sliding=false;ST.chg=performance.now();};r.addEventListener('change',rel);r.addEventListener('pointerup',rel);r.addEventListener('pointercancel',rel);r.addEventListener('blur',rel);
+  for(const k of MK){const r=document.getElementById('b-r-'+k);const row=r.closest('.b-row');
+    r.addEventListener('input',()=>setMeasure(k,+r.value,true));
     row.addEventListener('pointerenter',()=>showTape(k));row.addEventListener('pointerleave',()=>{if(document.activeElement!==r)showTape(null);});
     r.addEventListener('focus',()=>showTape(k));r.addEventListener('blur',()=>showTape(null));}
   document.getElementById('b-show').addEventListener('click',()=>setTee(true));
@@ -2441,19 +2233,18 @@ function bindUI(){
   document.getElementById('b-bag').addEventListener('click',()=>{const m=ST.measTgt;selfSet=true;JMP.set({measures:{biceps:Math.round(m.biceps),back:Math.round(m.back),waist:Math.round(m.waist)},measured:true,fit:ST.fit,colour:ST.colour,name:ST.name});selfSet=false;JMP.go('shop/product');});
   document.getElementById('b-reset').addEventListener('click',()=>{const d={biceps:31,back:45,waist:88};for(const k in d)ST.measTgt[k]=d[k];syncSliders();save();});
   const play=document.getElementById('b-play');play.addEventListener('click',()=>{ST.auto=!ST.auto;play.textContent=ST.auto?'Pause':'Turn';ST.resumeAt=0;ST.dirty=true;});
-  // drag to rotate
   const stage=document.getElementById('b-stage');
   stage.addEventListener('pointerdown',e=>{if(e.target.closest('.b-h')||e.button>0)return;ST.drag={id:e.pointerId,x:e.clientX,t:performance.now(),rot:true};ST.vel=0;stage.classList.add('b-drag');try{stage.setPointerCapture(e.pointerId);}catch(_){}});
   stage.addEventListener('pointermove',e=>{const d=ST.drag;if(!d||!d.rot||d.id!==e.pointerId)return;const dx=e.clientX-d.x,now=performance.now();const da=dx*.0085;ST.angle+=da;
     const dtt=Math.max(1,now-d.t)/1000;ST.vel=lerp(ST.vel,da/dtt,.5);d.x=e.clientX;d.t=now;ST.dirty=true;});
-  const endRot=e=>{const d=ST.drag;if(!d||!d.rot)return;ST.drag=null;stage.classList.remove('b-drag');ST.resumeAt=performance.now()+3000;if(performance.now()-d.t>80)ST.vel=0;};
+  const endRot=()=>{const d=ST.drag;if(!d||!d.rot)return;ST.drag=null;stage.classList.remove('b-drag');ST.resumeAt=performance.now()+3000;if(performance.now()-d.t>80)ST.vel=0;};
   stage.addEventListener('pointerup',endRot);stage.addEventListener('pointercancel',endRot);
-  // handles
-  root.querySelectorAll('.b-h').forEach(el=>{const k=el.dataset.m;hEls[k]=el;
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ST.angle-=.15;ST.dirty=true;}if(e.key==='ArrowRight'){ST.angle+=.15;ST.dirty=true;}});
+  rootEl.querySelectorAll('.b-h').forEach(el=>{const k=el.dataset.m;hEls[k]=el;
     el.addEventListener('pointerenter',()=>{if(!ST.drag)showTape(k);});el.addEventListener('pointerleave',()=>{if(!ST.drag||ST.drag.m!==k)showTape(null);});
-    el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();ST.sliding=true;ST.drag={m:k,id:e.pointerId,x0:e.clientX,v0:ST.measTgt[k],out:(el._sx<ST.centerX?-1:1)};el.classList.add('b-act');showTape(k);try{el.setPointerCapture(e.pointerId);}catch(_){}});
+    el.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();ST.drag={m:k,id:e.pointerId,x0:e.clientX,v0:ST.measTgt[k],out:(el._sx<ST.centerX?-1:1)};el.classList.add('b-act');showTape(k);try{el.setPointerCapture(e.pointerId);}catch(_){}});
     el.addEventListener('pointermove',e=>{const d=ST.drag;if(!d||d.m!==k)return;const dm=(e.clientX-d.x0)*d.out/(ST.pxPerM||900);const f={biceps:628,waist:560,back:300}[k];setMeasure(k,d.v0+dm*f,true);});
-    const end=()=>{ST.sliding=false;if(!ST.drag||ST.drag.m!==k)return;ST.drag=null;el.classList.remove('b-act');showTape(null);ST.resumeAt=performance.now()+3000;};
+    const end=()=>{if(!ST.drag||ST.drag.m!==k)return;ST.drag=null;el.classList.remove('b-act');showTape(null);ST.resumeAt=performance.now()+3000;};
     el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
     el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){setMeasure(k,ST.measTgt[k]+1,true);e.preventDefault();}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setMeasure(k,ST.measTgt[k]-1,true);e.preventDefault();}});
     el.addEventListener('focus',()=>showTape(k));el.addEventListener('blur',()=>showTape(null));});
@@ -2461,67 +2252,66 @@ function bindUI(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{for(const e of es){ST.onScreen=e.isIntersecting;if(e.isIntersecting){ST.dirty=true;start();}else stop();}}).observe(stage);
   window.addEventListener('jmp:change',e=>{if(selfSet)return;const keys=(e.detail&&e.detail.keys)||[];const s=JMP.get();
-    if(keys.includes('measures')&&s.measures){for(const k of ['biceps','back','waist'])if(typeof s.measures[k]==='number')ST.measTgt[k]=s.measures[k];syncSliders();}
-    if(keys.includes('sizes'))updateSize();
-    if(keys.includes('fit'))setFit(s.fit);if(keys.includes('colour'))setColour(s.colour);if(keys.includes('name'))setName(s.name);});
-}
+    if(keys.includes('measures')&&s.measures){for(const k of MK)if(typeof s.measures[k]==='number')ST.measTgt[k]=s.measures[k];syncSliders();}
+    if(keys.includes('sizes'))updateSize();if(keys.includes('fit'))setFit(s.fit);if(keys.includes('colour'))setColour(s.colour);if(keys.includes('name'))setName(s.name);});}
 
-/* ================================================================== VIEW */
-let booted=false;
-function boot(){
-  if(booted)return;booted=true;bindUI();
+/* ---------------- boot / enter ---------------- */
+let booted=false,assetsP=null;
+function boot(){if(booted)return;booted=true;bindUI();
   const s=JMP.get();ST.measTgt={...{biceps:31,back:45,waist:88},...(s.measures||{})};ST.measCur={...ST.measTgt};
-  setFit(s.fit||'normal');ST.colour=s.colour||'navy';ST.name=s.name||'';syncSliders();
-  if(!initScene()){return;}
-  setColour(ST.colour);MAT.tee.color.copy(ST.colTgt);MAT.rib.color.copy(ST.colTgt);setName(ST.name);
-  ST.handlesOn=true;
-}
-function applyParams(sub){
-  const p=hashParams();ST.shot=!!JMP.shot||p.shot==='1';
-  for(const k of ['biceps','back','waist'])if(p[k]!==undefined&&!isNaN(+p[k])){ST.measTgt[k]=+p[k];}
-  if(p.fit&&FITP[p.fit])setFit(p.fit);if(p.colour&&TEE_HEX[p.colour])setColour(p.colour);if(p.name!==undefined)setName(p.name);
-  if(p.angle!==undefined&&!isNaN(+p.angle)){ST.angle=+p.angle*PI/180;}
-  if(p.tape&&['biceps','back','waist'].includes(p.tape))ST.tapeOn=p.tape;
-  if(p.handles==='0')ST.handlesOn=false;
-  if(p.nosh==='1'){R3.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true;});}
-  if(p.noknit==='1'){MAT.tee.bumpMap=null;MAT.tee.needsUpdate=true;}
-  setTee(sub==='fit'||p.tee==='1');
-  if(ST.shot){ST.auto=false;ST.measCur={...ST.measTgt};ST.fitCur=ST.fitTgt.slice();ST.teeShown=ST.teeOn?1:0;MAT.tee.color.copy(ST.colTgt);MAT.rib.color.copy(ST.colTgt);if(ST.tapeOn)MAT.tape.opacity=1;}
-  syncSliders();
-}
-let entered=false;
-function enter(sub){
-  entered=true;document.body.dataset.hero='light';boot();
-  const load=document.getElementById('b-load'),cv=document.getElementById('b-cv');
-  if(!ST.gl){load.classList.add('b-off');return;}
-  applyParams(sub);
-  const go=()=>{try{go2();}catch(err){if(ST.shot){load.textContent='ERR '+err.message+' '+(err.stack||'').slice(0,300);}else throw err;}};
-  const go2=()=>{if(!ST.inited){rebuildBody();ST.inited=true;}else ST.measCur=ST.shot?{...ST.measTgt}:ST.measCur;
-    if(ST.shot)rebuildBody();if(ST.teeShown>0)rebuildTee();if(ST.tapeOn)buildTape(ST.tapeOn);
-    frame();R3.render(scene,cam);updateHandles();cv.classList.add('b-on');load.classList.add('b-off');ST.active=true;start();window.__bReady=true;
-    if(hashParams().dbg){const o=[];for(const k in G){const a=G[k].attributes.position;if(!a)continue;let nan=0;for(const v of a.array)if(!isFinite(v))nan++;const bb=G[k].boundingBox;o.push(k+':'+nan+(bb?' '+bb.min.toArray().map(v=>v.toFixed(2))+'/'+bb.max.toArray().map(v=>v.toFixed(2)):''));}
-      {const tm=[];for(const lo of [false,true]){useLOD(lo);let t0=performance.now();rebuildBody();const t1=performance.now();if(ST.teeShown>0)rebuildTee();tm.push((lo?'LO':'HI')+' body '+(t1-t0).toFixed(0)+'ms tee '+(performance.now()-t1).toFixed(0)+'ms');}useLOD(false);rebuildBody();if(ST.teeShown>0)rebuildTee();o.push(tm.join(' '));
-      let p=0,px=0,pz=0;for(let i=0;i<=96;i++){const t=-PI+TAU*i/96,r=torsoR(t,1.56,body),x=Math.sin(t)*r,z=Math.cos(t)*r;if(i)p+=Math.hypot(x-px,z-pz);px=x;pz=z;}o.push('neck '+(p*100).toFixed(1)+'cm');R3.render(scene,cam);}
-      o.push('cam '+cam.position.toArray().map(v=>v.toFixed(2)));o.push('W '+body.W+' yW '+body.yW+' sx '+body.sx);const d=document.createElement('pre');d.style.cssText='position:absolute;left:10px;top:60px;font:11px monospace;z-index:9;color:#000';d.textContent=o.join(' | ');d.style.whiteSpace='pre-wrap';d.style.width='600px';document.getElementById('b-stage').appendChild(d);}};
-  if(ST.inited)go();else requestAnimationFrame(()=>setTimeout(go,0));
-}
-function leave(){entered=false;stop();ST.active=false;delete document.body.dataset.hero;showTape(null);}
+  ST.colour=s.colour||'navy';ST.name=s.name||'';syncSliders();
+  if(!initScene())return;setColour(ST.colour);matTee.color.copy(ST.colTgt);setFit(s.fit||'normal');setName(ST.name);
+  const first=ST.fit==='slim'?'slim':'normal',other=first==='slim'?'normal':'slim';
+  assetsP=Promise.all([fetchAsset('body_cal.json'),loadGLB('body.glb'),loadGLB('tee_'+first+'.glb').catch(()=>null)]).then(([cal,b,t1])=>{
+    const tn=first==='normal'?t1:null,ts=first==='slim'?t1:null;
+    // the other fit loads after the first view
+    setTimeout(()=>loadGLB('tee_'+other+'.glb').then(m=>{m.material=matTee;m.renderOrder=1;m.castShadow=m.receiveShadow=true;root.add(m);tees[other]=m;applyMorph(m,weights(ST.measCur));showTee();}).catch(()=>{}),300);
+    CAL=cal;bodyM=b;bodyM.material=matBody;bodyM.castShadow=bodyM.receiveShadow=true;root.add(bodyM);
+    for(const [f,m] of [['normal',tn],['slim',ts]])if(m){m.material=matTee;m.renderOrder=1;m.castShadow=m.receiveShadow=true;root.add(m);tees[f]=m;}
+    // the woven neck label, inside the back neck of the tee
+    const lt=tn||ts;if(lt){lt.geometry.computeBoundingBox();const bb=lt.geometry.boundingBox,p=lt.geometry.attributes.position;let bi=-1,bs=-9;
+      for(let i=0;i<p.count;i++){const y=p.getY(i),z=p.getZ(i),x=p.getX(i);const sc=y*2-z*3-Math.abs(x)*6;if(y>bb.max.y-.05&&z<0&&sc>bs){bs=sc;bi=i;}}
+      const tex=new THREE.CanvasTexture(labelCanvas(ST.name));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+      label=new THREE.Mesh(new THREE.PlaneGeometry(.042,.018),new THREE.MeshStandardMaterial({map:tex,roughness:.85,side:THREE.DoubleSide}));
+      label.position.set(0,p.getY(bi)-.03,p.getZ(bi)+.006);root.add(label);}
+    buildBands();const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();showTee();ST.ready=true;});
+  return true;}
+function applyParams(sub){const p=hashParams();ST.shot=!!JMP.shot||p.shot==='1';
+  for(const k of MK)if(p[k]!==undefined&&!isNaN(+p[k]))ST.measTgt[k]=+p[k];
+  if(p.fit)setFit(p.fit);if(p.colour&&TEE_HEX[p.colour])setColour(p.colour);if(p.name!==undefined)setName(p.name);
+  if(p.noshadow==='1'&&R3){R3.shadowMap.enabled=false;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true);}});}
+  if(p.angle!==undefined&&!isNaN(+p.angle))ST.angle=+p.angle*PI/180;if(p.tape&&MK.includes(p.tape))ST.tapeOn=p.tape;
+  setTee(p.tee!=='0');
+  if(ST.shot){ST.auto=false;ST.measCur={...ST.measTgt};if(matTee)matTee.color.copy(ST.colTgt);}
+  syncSliders();}
+function enter(sub){document.body.dataset.hero='light';boot();const load=document.getElementById('b-load'),cv=document.getElementById('b-cv');
+  if(!ST.gl){load.classList.add('b-off');return;}applyParams(sub);
+  assetsP.then(()=>{frame();ST.applied=false;const w=weights(ST.measCur);applyMorph(bodyM,w);for(const f in tees)applyMorph(tees[f],w);updateBands();
+    R3.render(scene,cam);updateHandles();cv.classList.add('b-on');load.classList.add('b-off');ST.active=true;start();
+    window.__bReady=true;if(!window.__bReadyAt)window.__bReadyAt=performance.now();}).catch(err=>{load.textContent='3D unavailable';console.warn(err);document.getElementById('view-avatar').classList.add('b-nogl');});}
+function leave(){stop();ST.active=false;delete document.body.dataset.hero;showTape(null);}
 return {enter,leave,api:{
-  setMeasures(m){for(const k of ['biceps','back','waist'])if(m&&typeof m[k]==='number')ST.measTgt[k]=m[k];if(ST.measTgt.biceps)syncSliders();ST.dirty=true;},
+  setMeasures(m){for(const k of MK)if(m&&typeof m[k]==='number')ST.measTgt[k]=m[k];syncSliders();ST.dirty=true;},
   setShirt(o){o=o||{};if(o.fit)setFit(o.fit);if(o.colour)setColour(o.colour);if(o.name!==undefined)setName(o.name);if(o.visible!==undefined)setTee(o.visible);},
   setAngle(r){ST.angle=+r||0;ST.vel=0;ST.dirty=true;},
-  setAutoRotate(b){ST.auto=!!b;ST.resumeAt=0;const p=document.getElementById('b-play');if(p)p.textContent=ST.auto?'Pause':'Turn';}
-}};
+  setAutoRotate(b){ST.auto=!!b;ST.resumeAt=0;const p=document.getElementById('b-play');if(p)p.textContent=ST.auto?'Pause':'Turn';},
+  fps(){return window.__bFps||0;}}};
 }
 
 function bEnter(sub){IN_VIEW=true;document.body.dataset.hero='light';
   const ld=document.getElementById('b-load');if(ld&&!ld.dataset.logo){ld.dataset.logo='1';ld.innerHTML=JMP.logoSVG(16,11);}
-  if(CORE){CORE.enter(sub);return;}
+  preloadAssets();if(CORE){CORE.enter(sub);return;}
   load3().then(c=>{if(IN_VIEW)c.enter(sub);}).catch(()=>{document.getElementById('view-avatar').classList.add('b-nogl');if(ld)ld.classList.add('b-off');});}
 function bLeave(){IN_VIEW=false;if(CORE)CORE.leave();else delete document.body.dataset.hero;}
 JMP.registerView('avatar',{enter:bEnter,leave:bLeave});
-const call=n=>(...a)=>{if(CORE)CORE.api[n](...a);else QUEUE.push(api=>api[n](...a));};
-window.JMP3D={setMeasures:call('setMeasures'),setShirt:call('setShirt'),setAngle:call('setAngle'),setAutoRotate:call('setAutoRotate'),preload:()=>load3()};
+const call=n=>(...a)=>{if(CORE)return CORE.api[n](...a);QUEUE.push(api=>api[n](...a));};
+window.JMP3D={setMeasures:call('setMeasures'),setShirt:call('setShirt'),setAngle:call('setAngle'),setAutoRotate:call('setAutoRotate'),preload:()=>{preloadAssets();return load3();}};
+/* three.js + the avatar files are self-hosted; fetch them in idle time after any page loads, and at once on intent */
+{const pre=()=>{preloadAssets();load3().catch(()=>{});};
+ const idle=()=>(window.requestIdleCallback||((f)=>setTimeout(f,1)))(pre,{timeout:4000});
+ if(document.readyState==='complete')setTimeout(idle,1500);else window.addEventListener('load',()=>setTimeout(idle,1500),{once:true});
+ const intent=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href^="#avatar"]');if(a)pre();};
+ ['pointerover','focusin','touchstart'].forEach(t=>document.addEventListener(t,intent,{passive:true}));}
 </script>
 <!--/B:SCRIPT-->
 <!--C:SCRIPT-->

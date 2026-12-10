@@ -1,0 +1,39 @@
+{
+ "base": {
+  "biceps": 37.043774996547704,
+  "back": 37.873828768730164,
+  "waist": 85.20027741612269
+ },
+ "per_unit": {
+  "biceps+": 8.118342436417215,
+  "biceps-": -6.330515807827226,
+  "back+": 16.563686728477478,
+  "back-": -5.343124151229858,
+  "waist+": 35.611571065264286,
+  "waist-": -3.7559176823427123
+ },
+ "ranges": {
+  "biceps": [
+   22,
+   46
+  ],
+  "back": [
+   34,
+   60
+  ],
+  "waist": [
+   68,
+   140
+  ]
+ },
+ "landmarks_m": {
+  "full_height": 1.7882745265960693,
+  "floor": 0.0,
+  "thigh_end": 0.5746234655380249,
+  "neck": 1.5866196212768557,
+  "shoulder_top": 1.4930943250656128,
+  "waist_tape": 1.0640233433246613,
+  "crotch": 0.8438431285798424
+ },
+ "note": "Avatar B (HBM CC0). Figure levitates: feet would be at y=0, thighs end at landmarks_m.thigh_end. Band heights must use full_height from y=0, not the mesh bounding box."
+}
